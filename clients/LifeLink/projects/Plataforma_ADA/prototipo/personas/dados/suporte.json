@@ -1,0 +1,395 @@
+{
+  "perfil": "suporte",
+  "rotulo": "Suporte técnico",
+  "pessoa_exemplo": "Rafael Lima",
+  "grupo": "Equipe interna",
+  "resumo": "Técnico de suporte: cuida do parque de dispositivos (cadastro, edição, situação, checklist e laudos), dos chamados e comunicados, do cadastro de usuários e da auditoria, sem atender alarmes.",
+  "fonte_perfil": {
+    "arquivo": "app.js",
+    "linha": 182,
+    "trecho": "suporte: { nome: 'Rafael Lima', initials: 'RL', label: 'Suporte técnico' },"
+  },
+  "menu": [
+    {
+      "tela": "painel",
+      "rotulo": "Painel"
+    },
+    {
+      "tela": "suporte",
+      "rotulo": "Suporte"
+    },
+    {
+      "tela": "usuarios",
+      "rotulo": "Usuários"
+    },
+    {
+      "tela": "dispositivos",
+      "rotulo": "Dispositivos"
+    },
+    {
+      "tela": "relatorios",
+      "rotulo": "Relatórios"
+    },
+    {
+      "tela": "auditoria",
+      "rotulo": "Auditoria"
+    },
+    {
+      "tela": "configuracoes",
+      "rotulo": "Configurações"
+    }
+  ],
+  "fonte_menu": {
+    "arquivo": "app.js",
+    "linha": 205,
+    "trecho": "suporte: ['painel', 'dispositivos', 'usuarios', 'relatorios', 'suporte', 'auditoria'],"
+  },
+  "casos_de_uso": [
+    {
+      "id": "SUP-01",
+      "modulo": "Painel",
+      "caso": "Acompanhar no painel os alertas técnicos de dispositivos (sinal fraco, bateria crítica, desconectado) e abrir o chamado ligado",
+      "acesso": "leitura",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 4638,
+        "trecho": "const isMaster = s.role === 'admin' || s.role === 'suporte';"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "isMaster mostra o bloco \"Técnicos\" (template l.597). Cada item abre a tela Suporte já filtrada pelo ticket (app.js l.4670)."
+    },
+    {
+      "id": "SUP-02",
+      "modulo": "Suporte e comunicados",
+      "caso": "Consultar e filtrar a fila de chamados e abrir a ficha de cada chamado e do dispositivo",
+      "acesso": "parcial",
+      "fonte": {
+        "arquivo": "template.html",
+        "linha": 7387,
+        "trecho": "<button sc-camel-on-click=\"{{ setSupTab.tickets }}\">Chamados</button>"
+      },
+      "fonte_tipo": "template",
+      "obs": "Consulta funciona. Os itens \"Atribuir responsável\", \"Responder solicitante\" e \"Marcar como resolvido\" do menu da linha (template l.7776-7778) existem sem ação ligada. \"Meus chamados\" no menu da conta filtra pelo nome da pessoa (app.js l.6422)."
+    },
+    {
+      "id": "SUP-03",
+      "modulo": "Suporte e comunicados",
+      "caso": "Abrir novo chamado técnico",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "template.html",
+        "linha": 7576,
+        "trecho": "<sc-if value=\"{{ podeCriarUsuario }}\" hint-placeholder-val=\"{{ true }}\">"
+      },
+      "fonte_tipo": "template",
+      "obs": "O botão \"+ Novo chamado\" (l.7577) depende de podeCriarUsuario: admin, suporte e gestor B2B (app.js l.7378). O nome da flag engana."
+    },
+    {
+      "id": "SUP-04",
+      "modulo": "Suporte e comunicados",
+      "caso": "Escrever e publicar comunicado (título, tipo, público ou modelo de dispositivo, canais app/e-mail/WhatsApp, agendamento)",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "template.html",
+        "linha": 7494,
+        "trecho": "<button sc-camel-on-click=\"{{ abrirNovoComunicado }}\" title=\"Novo comunicado\">+</button>"
+      },
+      "fonte_tipo": "template",
+      "obs": "A aba Comunicados só aparece para perfil interno (template l.7388); a criação em si não checa perfil (app.js l.6600)."
+    },
+    {
+      "id": "SUP-05",
+      "modulo": "Suporte e comunicados",
+      "caso": "Gerenciar comunicados publicados: ver quem leu, reenviar aos não lidos, editar e republicar, despublicar",
+      "acesso": "parcial",
+      "fonte": {
+        "arquivo": "template.html",
+        "linha": 8018,
+        "trecho": "<div>Ver quem leu</div>"
+      },
+      "fonte_tipo": "template",
+      "obs": "Opções de menu (template l.8017-8020) e ações em massa (l.7845-7846) sem ação ligada; hoje só a lista e a ficha funcionam."
+    },
+    {
+      "id": "SUP-06",
+      "modulo": "Dispositivos",
+      "caso": "Cadastrar novo dispositivo, SIM card, acessório e tipo de acessório",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 7375,
+        "trecho": "podeCadastrar: ['admin', 'suporte'].includes(s.role),"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Botões \"+\" por aba dentro de sc-if podeCadastrar (template l.682-691). Matriz: \"Cadastrar e configurar dispositivo\" = Suporte técnico (l.1073)."
+    },
+    {
+      "id": "SUP-07",
+      "modulo": "Dispositivos",
+      "caso": "Editar dispositivo e seus parâmetros, e registrar observação técnica na ficha",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "template.html",
+        "linha": 6150,
+        "trecho": "<div sc-camel-on-click=\"{{ openFichaEdit }}\">Editar dispositivo</div>"
+      },
+      "fonte_tipo": "template",
+      "obs": "Parâmetros do dispositivo em template l.6152 e observação em l.6303. A ficha não checa perfil; a permissão de edição vem de podeEditar (app.js l.7376), mas essa flag não é usada no template da ficha."
+    },
+    {
+      "id": "SUP-08",
+      "modulo": "Dispositivos",
+      "caso": "Alterar a situação do dispositivo, incluindo dar baixa ou marcar como perdido",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 1970,
+        "trecho": "dispositivo: { titulo: 'Alterar situação do dispositivo', destrutivos: ['Perdido', 'Baixado'] },"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Pela linha da lista (template l.899) ou pela ficha (l.6151). Baixado e Perdido são tratados como destrutivos. Matriz: \"Dar baixa em dispositivo\" = Suporte técnico (app.js l.1074)."
+    },
+    {
+      "id": "SUP-09",
+      "modulo": "Dispositivos",
+      "caso": "Enviar comando remoto ao dispositivo a partir da lista",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "template.html",
+        "linha": 919,
+        "trecho": "<div sc-camel-on-click=\"{{ d.openComandos }}\">Enviar comando</div>"
+      },
+      "fonte_tipo": "template",
+      "obs": "Tela Dispositivos no menu (app.js l.205). O \"Enviar comando\" em massa (template l.734) não tem ação ligada."
+    },
+    {
+      "id": "SUP-10",
+      "modulo": "Dispositivos",
+      "caso": "Executar o checklist de testes do equipamento, que serve de laudo de entrada",
+      "acesso": "parcial",
+      "fonte": {
+        "arquivo": "template.html",
+        "linha": 6264,
+        "trecho": "<span sc-camel-on-click=\"{{ openChecklist }}\">Abrir checklist</span>"
+      },
+      "fonte_tipo": "template",
+      "obs": "Os itens podem ser marcados (template l.12349), mas o botão \"Liberar para estoque\" (l.12365) não tem ação ligada."
+    },
+    {
+      "id": "SUP-11",
+      "modulo": "Dispositivos",
+      "caso": "Emitir laudo técnico avulso (diagnóstico, causa raiz, peças, indenização) e consultar laudos emitidos",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "template.html",
+        "linha": 8877,
+        "trecho": "<button sc-camel-on-click=\"{{ openLaudoFormAvulso }}\" title=\"Novo laudo\">+</button>"
+      },
+      "fonte_tipo": "template",
+      "obs": "A aba Laudos fica em Relatórios, só para interno (template l.8792). \"Emitir laudo\"/\"Emitir N laudos\" em app.js l.4304. O laudo de retorno de mobilização fica em Movimentações, fora do menu do suporte."
+    },
+    {
+      "id": "SUP-12",
+      "modulo": "Dispositivos",
+      "caso": "Ver os equipamentos em estoque junto do parque em campo",
+      "acesso": "leitura",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 3778,
+        "trecho": ".filter(d => d.groupType !== 'estoque' || ['admin', 'operador', 'suporte'].includes(s.role))"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Comercial e pós-venda não veem os itens em estoque."
+    },
+    {
+      "id": "SUP-13",
+      "modulo": "Usuários e grupos",
+      "caso": "Cadastrar usuário do cliente (pessoa monitorada, familiar ou responsável)",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 7787,
+        "trecho": ": ['admin', 'suporte', 'posvenda', 'cliente_b2b_gestor'].includes(s.role)),"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Botão \"+\" na tela Usuários (template l.1523-1524). Matriz: \"Cadastrar usuário do cliente\" = Suporte técnico (l.1076)."
+    },
+    {
+      "id": "SUP-14",
+      "modulo": "Usuários e grupos",
+      "caso": "Editar a ficha do usuário e a ficha médica, e ajustar os parâmetros do usuário",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "template.html",
+        "linha": 5688,
+        "trecho": "<span sc-camel-on-click=\"{{ openFichaMedica }}\">Editar</span>"
+      },
+      "fonte_tipo": "template",
+      "obs": "Editar ficha (template l.5538) e Parâmetros do usuário (l.1720) não checam perfil; a tela vem do menu (app.js l.205)."
+    },
+    {
+      "id": "SUP-15",
+      "modulo": "Usuários e grupos",
+      "caso": "Inativar o acesso de um usuário (reversível), sem poder anonimizar ou excluir",
+      "acesso": "parcial",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 1288,
+        "trecho": "const bloqueado = o.confirma && !ehAdmin;"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Pelo item \"Encerrar registro…\" (template l.1725). Só Inativar fica liberado; Anonimizar e Excluir mostram \"Somente Administração\"."
+    },
+    {
+      "id": "SUP-16",
+      "modulo": "Relatórios",
+      "caso": "Gerar relatórios do catálogo (alarmes, atendimentos, dispositivos, supervisão de dispositivos, mobilizações e laudos) e compartilhar",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "template.html",
+        "linha": 9774,
+        "trecho": "<button sc-camel-on-click=\"{{ rel.gerar }}\">Gerar relatório</button>"
+      },
+      "fonte_tipo": "template",
+      "obs": "O catálogo não filtra por perfil (app.js l.4144). Cada relatório traz um comentário da LIA."
+    },
+    {
+      "id": "SUP-17",
+      "modulo": "Relatórios",
+      "caso": "Consultar a medição dos contratos na aba Medição de Relatórios",
+      "acesso": "parcial",
+      "fonte": {
+        "arquivo": "template.html",
+        "linha": 8790,
+        "trecho": "<button sc-camel-on-click=\"{{ setRelTab.medicao }}\">Medição</button>"
+      },
+      "fonte_tipo": "template",
+      "obs": "A aba e o \"+ Nova medição\" (template l.8981) não checam perfil, mas a matriz nega \"Consultar financeiro e medição\" ao Suporte técnico (app.js l.1078). Classifiquei como parcial porque o código contradiz a regra declarada."
+    },
+    {
+      "id": "SUP-18",
+      "modulo": "Auditoria",
+      "caso": "Consultar casos e registros de auditoria (quem fez o quê) e abrir a ficha de cada registro",
+      "acesso": "leitura",
+      "fonte": {
+        "arquivo": "template.html",
+        "linha": 8103,
+        "trecho": "<button sc-camel-on-click=\"{{ setAudTab.registros }}\">Registros</button>"
+      },
+      "fonte_tipo": "template",
+      "obs": "Auditoria no menu (app.js l.205). Matriz: \"Ler auditoria\" = Suporte técnico (l.1079)."
+    },
+    {
+      "id": "SUP-19",
+      "modulo": "Auditoria",
+      "caso": "Abrir novo caso de auditoria (origem, reclamante, usuário, período, responsável, relato)",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 6667,
+        "trecho": "podeAbrirCasoNovo: ['admin', 'suporte', 'operador'].includes(s.role) && (s.audTab || 'casos') === 'casos',"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Botão \"+\" no template l.8262."
+    },
+    {
+      "id": "SUP-20",
+      "modulo": "Usuários e grupos",
+      "caso": "Consultar as regras de acesso pela seleção em massa de usuários/dispositivos (\"Alterar regras\")",
+      "acesso": "leitura",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 1085,
+        "trecho": "editavel: ehAdmin,"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "O botão leva à tela de regras (template l.1533 e l.735), mas só a Administração altera; para o suporte é consulta."
+    },
+    {
+      "id": "SUP-21",
+      "modulo": "Configurações",
+      "caso": "Consultar configurações: equipe, catálogo de fornecedores/modelos, notificações automáticas, modo demonstração e parâmetros de voz",
+      "acesso": "parcial",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 3501,
+        "trecho": "this._navOrdem = ordemNav.filter(k => k === 'configuracoes' ? ehInterno : (!navPermitido || navPermitido.includes(k)));"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Configurações aparece para todo interno. As seções não checam perfil: cadastrar fornecedor/modelo (template l.2494-2497) e ligar o modo demonstração funcionam para o suporte; só as regras são somente leitura."
+    },
+    {
+      "id": "SUP-22",
+      "modulo": "Mensagens e LIA",
+      "caso": "Pedir à LIA diagnóstico de aparelhos e padrões de falha (sinal fraco, lote com defeito)",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 6821,
+        "trecho": "liaHomeSub: liaInterno ? 'Posso ajudar com uso da plataforma, diagnóstico de aparelhos e apoio durante o atendimento.'"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Sugestões internas como \"Por que o SPTXN0053 está com sinal fraco?\" (app.js l.2119). A conversa de exemplo cruza laudos por modelo/lote (l.2143)."
+    }
+  ],
+  "nao_acessa": [
+    {
+      "o_que": "Conduzir atendimento de alarme (ligar, plano de ação, voz): vê o caso só em modo leitura",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 7372,
+        "trecho": "podeAtender: ['admin', 'operador'].includes(s.role),"
+      }
+    },
+    {
+      "o_que": "Entrar em plantão para receber alarmes",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 6411,
+        "trecho": "podeEntrarEmPlantao: ['admin', 'operador'].includes(s.role),"
+      }
+    },
+    {
+      "o_que": "Anonimizar ou excluir registro de usuário",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 1288,
+        "trecho": "const bloqueado = o.confirma && !ehAdmin;"
+      }
+    },
+    {
+      "o_que": "Alterar as regras de acesso por função",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 1085,
+        "trecho": "editavel: ehAdmin,"
+      }
+    },
+    {
+      "o_que": "Criar cliente e lançar contrato (tela Clientes)",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 7786,
+        "trecho": "? ['admin', 'comercial'].includes(s.role)"
+      }
+    },
+    {
+      "o_que": "Ver Faturamento no menu da conta",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 5686,
+        "trecho": "const showBillingMenuItem = !['admin', 'operador', 'suporte'].includes(s.role);"
+      }
+    }
+  ],
+  "observacoes": [
+    "Suporte é tratado como \"master\" junto com admin (isMaster, app.js l.4638), o que só muda o painel (bloco Técnicos). O nome sugere mais poder do que a flag dá.",
+    "Inconsistência: podeEncerrarAqui inclui suporte (app.js l.8440), mas podeAtender não (l.7372). Pelo painel o suporte abre um atendimento pela lista de Emergências e vê o aviso de só leitura (template l.4102) junto com o botão Encerrar. A matriz nega \"Atender e encerrar alarme\" ao Suporte técnico (l.1070).",
+    "Laudos: dispTabLaudos está fixo em false (app.js l.6372). Por isso o \"Ver todos\" de laudos na ficha do dispositivo (template l.6321) leva a uma aba que não existe em Dispositivos. Os laudos ficam em Relatórios > Laudos.",
+    "Medição: a aba aparece para o suporte em Relatórios, mas a matriz de regras nega financeiro e medição ao Suporte técnico (app.js l.1078).",
+    "A matriz dá \"Abrir mobilização\" ao Suporte técnico (app.js l.1072), mas Movimentações (onde se registra mobilização e o laudo de retorno) não está no menu do suporte (l.205).",
+    "O texto de Inativar diz \"Gestor, Supervisora com permissão, Pós-venda e Administração\" (app.js l.1293), mas o suporte também consegue inativar, porque só as operações irreversíveis são bloqueadas.",
+    "Muitas ações de chamado e comunicado são só visuais (atribuir, responder, resolver, reenviar, despublicar) e \"Liberar para estoque\" do checklist não tem ação. É escopo a fechar na proposta.",
+    "Configurações sem checagem de perfil: o suporte pode convidar nova pessoa da equipe (template l.2415) e ligar o modo demonstração. Isso contradiz \"Criar e inativar login da equipe\" e \"Alterar parâmetros da plataforma\", restritos à Administração (app.js l.1104-1105)."
+  ]
+}

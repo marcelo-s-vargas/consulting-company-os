@@ -1,0 +1,378 @@
+{
+  "perfil": "comercial",
+  "rotulo": "Vendas",
+  "pessoa_exemplo": "Letícia Barros",
+  "grupo": "Equipe interna",
+  "resumo": "Vendedora que cria o cliente, lança o contrato (tipo, plano, licenças, cobrança, serviços e permissões do gestor), acompanha a própria carteira e a medição, e apresenta a plataforma em modo demonstração.",
+  "fonte_perfil": {
+    "arquivo": "app.js",
+    "linha": 183,
+    "trecho": "comercial: { nome: 'Letícia Barros', initials: 'LB', label: 'Vendas' },"
+  },
+  "menu": [
+    {
+      "tela": "painel",
+      "rotulo": "Painel"
+    },
+    {
+      "tela": "usuarios",
+      "rotulo": "Usuários"
+    },
+    {
+      "tela": "clientes",
+      "rotulo": "Clientes"
+    },
+    {
+      "tela": "dispositivos",
+      "rotulo": "Dispositivos"
+    },
+    {
+      "tela": "relatorios",
+      "rotulo": "Relatórios"
+    },
+    {
+      "tela": "configuracoes",
+      "rotulo": "Configurações"
+    }
+  ],
+  "fonte_menu": {
+    "arquivo": "app.js",
+    "linha": 206,
+    "trecho": "comercial: ['painel', 'dispositivos', 'usuarios', 'clientes', 'relatorios'],"
+  },
+  "casos_de_uso": [
+    {
+      "id": "COM-01",
+      "modulo": "Painel",
+      "caso": "Acompanhar o painel operacional (atendimentos, emergências, dispositivos em campo e mapa)",
+      "acesso": "leitura",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 6362,
+        "trecho": "painel: s.screen === 'painel' && isInternalRole,"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Mesmo painel dos internos; o clique numa emergência abre o atendimento só para leitura (\"Ver atendimento\", app.js l.3703). Mapa de dispositivos pelo bloco !isMaster (template l.648)."
+    },
+    {
+      "id": "COM-02",
+      "modulo": "Clientes e contratos",
+      "caso": "Filtrar a lista de clientes pela própria carteira (\"Meus clientes\") ou ver todos",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 5159,
+        "trecho": "const soMinha = (s.cliFiltro || 'Meus clientes') === 'Meus clientes' && ['comercial', 'posvenda'].includes(s.role);"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Padrão é \"Meus clientes\": compara clienteResponsavel com o nome do perfil (app.js l.886-891). Letícia tem Mineração Vale Sul, Família Ramos e Família Nunes. Botões no template l.1482."
+    },
+    {
+      "id": "COM-03",
+      "modulo": "Clientes e contratos",
+      "caso": "Criar novo cliente (nome, tipo, CNPJ/CPF e responsável comercial), ainda sem contrato ativo",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 7786,
+        "trecho": "? ['admin', 'comercial'].includes(s.role)"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Botão \"+\" na tela Clientes (template l.1524). Formulário em app.js l.624: o cliente nasce sem contrato e nenhum dispositivo é ativado antes de Vendas lançar plano e licenças (l.625). Bloqueado em modo demonstração."
+    },
+    {
+      "id": "COM-04",
+      "modulo": "Clientes e contratos",
+      "caso": "Abrir a ficha do cliente e acompanhar etapa do funil, licenças, contrato, cobrança, faturas e histórico",
+      "acesso": "leitura",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 1434,
+        "trecho": "const etapasTipo = g.modelo === 'B2C' ? this.clienteEtapasFamilia : this.clienteEtapasEmpresa;"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Funil empresa: Rascunho (Vendas) > Contrato ou OS > Lançado no ERP (Vendas) > Em preparação > Em trânsito > Em uso (app.js l.857-864). Família tem etapa \"Pago\" via checkout. Botões Suspender/Encerrar contrato aparecem sem ação (template l.2867)."
+    },
+    {
+      "id": "COM-05",
+      "modulo": "Clientes e contratos",
+      "caso": "Lançar ou editar o contrato do cliente num assistente de 7 etapas",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "template.html",
+        "linha": 2846,
+        "trecho": "<span sc-camel-on-click=\"{{ irPara.novoContrato }}\">Lançar ou editar contrato</span>"
+      },
+      "fonte_tipo": "template",
+      "obs": "Etapas: Tipo de cliente, Identificação, Plano e licenças, Cobrança, Serviços, Primeiro acesso, Revisão (app.js l.36). O link fica na aba Contrato e licenças da ficha e não tem regra de perfil."
+    },
+    {
+      "id": "COM-06",
+      "modulo": "Clientes e contratos",
+      "caso": "Definir o tipo de cliente do contrato: Empresa (B2B), Prestador de serviço (B2B2C) ou Família (B2C)",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 3373,
+        "trecho": "escolher: () => this.setState({ tipo: t.id }),"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Tipos em app.js l.2-6. O tipo muda o papel convidado (Gestor do contrato / Gestor do prestador / Responsável, l.3296) e troca CNPJ por CPF na identificação (l.3380)."
+    },
+    {
+      "id": "COM-07",
+      "modulo": "Clientes e contratos",
+      "caso": "Escolher plano, número de licenças, vigência e valor por licença negociado",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 3389,
+        "trecho": "pedeValor: !ehFamilia,"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Empresa/Prestador: Essencial, Completo ou Sob medida, todos exibidos como \"negociado\" (l.3398), com valor por licença digitado. Família: Plano Família R$ 199 fixo, vindo do checkout (l.8). A mensalidade estimada é licenças × valor."
+    },
+    {
+      "id": "COM-08",
+      "modulo": "Financeiro",
+      "caso": "Configurar a cobrança do contrato: forma, dia de vencimento e flags de faturamento",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 3421,
+        "trecho": "toggle: () => this.toggleMapa('flags', f.id),"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Flags (app.js l.24-28): Cobrança por usuário (detalha a medição por usuário), Faturar para outro CNPJ, Carência de 30 dias. Padrão: Faturamento em nota, Dia 10, cobrança por usuário ligada."
+    },
+    {
+      "id": "COM-09",
+      "modulo": "Clientes e contratos",
+      "caso": "Ligar ou desligar os serviços contratados (sensor de queda, bem-estar recorrente, mobilização, LIA)",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 3431,
+        "trecho": "toggle: s.fixo ? () => {} : () => this.toggleMapa('servicos', s.id),"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Monitoramento 24 horas é fixo (\"sempre incluído\", app.js l.17); os demais são opcionais (l.18-21). Padrão: queda, bem-estar e mobilização ligados; LIA desligada."
+    },
+    {
+      "id": "COM-10",
+      "modulo": "Clientes e contratos",
+      "caso": "Indicar o gestor/responsável que recebe o primeiro acesso e marcar as permissões que ele poderá delegar",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 3445,
+        "trecho": "toggle: () => this.toggleMapa('perm', p.id),"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Permissões delegáveis às supervisões do cliente (app.js l.30-34): Cadastrar usuário (sem passar pelo Pós-venda), Convidar Inspetor (leitura), Inativar usuário (reversível). Texto de ajuda em l.3440."
+    },
+    {
+      "id": "COM-11",
+      "modulo": "Clientes e contratos",
+      "caso": "Revisar o contrato e criar o ambiente do cliente, disparando o convite ao gestor",
+      "acesso": "parcial",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 3461,
+        "trecho": "avancar: () => this.setState({ etapa: Math.min(6, etapa + 1) }),"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Na revisão o botão vira \"Criar ambiente\" (l.3462) e lista as consequências (entra na carteira do responsável, convite, licenças livres, primeira fatura; l.3453), mas no protótipo o clique não cria nada: só mantém a etapa 6."
+    },
+    {
+      "id": "COM-12",
+      "modulo": "Financeiro",
+      "caso": "Decidir se a medição do cliente expõe os dispositivos sem uso",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 5155,
+        "trecho": "toggleExpor: () => this.setState({ exporSemUso: { ...s.exporSemUso, [g.nome]: !expor } }),"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Chave \"Expor dispositivos sem uso\" na linha expandida do cliente (template l.2072); a aba Medição lê o mesmo estado (app.js l.5011). Sem regra de perfil."
+    },
+    {
+      "id": "COM-13",
+      "modulo": "Financeiro",
+      "caso": "Consultar as medições mensais por cliente, abrir o detalhe e compartilhar/exportar",
+      "acesso": "parcial",
+      "fonte": {
+        "arquivo": "template.html",
+        "linha": 8790,
+        "trecho": "<button sc-camel-on-click=\"{{ setRelTab.medicao }}\">Medição</button>"
+      },
+      "fonte_tipo": "template",
+      "obs": "Aba Medição dentro de Relatórios (menu do comercial). Detalhe com uso por dispositivo, sem uso e valor ocioso; compartilhar em CSV/PDF (app.js l.7850). Matriz de regras dá a Vendas \"Consultar financeiro e medição\" (l.1078)."
+    },
+    {
+      "id": "COM-14",
+      "modulo": "Financeiro",
+      "caso": "Abrir \"Faturamento\" pelo menu da conta (faturas e contrato)",
+      "acesso": "parcial",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 5686,
+        "trecho": "const showBillingMenuItem = !['admin', 'operador', 'suporte'].includes(s.role);"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "O item aparece para o comercial, mas sem o seletor de carteira (exclusivo do pós-venda) a tela cai no contrato de \"Família Ramos\" (app.js l.4859), com \"Pagar agora\" e \"Solicitar cancelamento\". Parece defeito, não regra."
+    },
+    {
+      "id": "COM-15",
+      "modulo": "Relatórios",
+      "caso": "Gerar relatórios do catálogo e exportar em PDF/CSV, salvar modelo ou agendar envio",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "template.html",
+        "linha": 9774,
+        "trecho": "<button sc-camel-on-click=\"{{ rel.gerar }}\">Gerar relatório</button>"
+      },
+      "fonte_tipo": "template",
+      "obs": "Relatórios está no menu do comercial (app.js l.206). Botões PDF, CSV, Salvar modelo e Agendar em template l.9802-9805. Aba Laudos também visível por ser perfil interno (template l.8791)."
+    },
+    {
+      "id": "COM-16",
+      "modulo": "Usuários e grupos",
+      "caso": "Consultar a lista de usuários (apenas os usuários de demonstração)",
+      "acesso": "leitura",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 4746,
+        "trecho": "const fonteUsuarios = (s.role === 'comercial' ? this.demoUsers : this.users.concat(usuariosEmAtivacao))"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "O comercial nunca vê usuários reais na tela Usuários, nem com o modo demonstração desligado: a fonte são os 5 registros de demoUsers (app.js l.210-216). Sem botão \"+\" (l.7787)."
+    },
+    {
+      "id": "COM-17",
+      "modulo": "Dispositivos",
+      "caso": "Consultar dispositivos em campo e abrir a ficha do dispositivo",
+      "acesso": "leitura",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 3778,
+        "trecho": ".filter(d => d.groupType !== 'estoque' || ['admin', 'operador', 'suporte'].includes(s.role))"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Sem estoque e sem \"+\" de cadastro (podeCadastrar, l.7375). Atenção: o menu da linha oferece Alterar situação, Parâmetros e Enviar comando sem regra de perfil (template l.917-919), o que contraria a matriz (Vendas não dá baixa, l.1074)."
+    },
+    {
+      "id": "COM-18",
+      "modulo": "Configurações",
+      "caso": "Ligar o modo demonstração para apresentar a plataforma com nomes, contatos e mapa mascarados",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 1396,
+        "trecho": "toggleDemo: () => { const on = !s.demoModo; this.aplicarDemo(on); this.setState({ demoModo: on }); },"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Seção \"Modo demonstração\" em Configurações (template l.2698-2701). Alarmes e medição seguem reais; cadastrar, convidar e criar ficam bloqueados (l.1405, l.3184). Banner \"Sair do modo demonstração\" no topo (template l.267). Disponível a qualquer interno."
+    },
+    {
+      "id": "COM-19",
+      "modulo": "Configurações",
+      "caso": "Consultar as regras de acesso por função (somente leitura)",
+      "acesso": "leitura",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 1085,
+        "trecho": "editavel: ehAdmin,"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Só Administração altera; os demais veem a nota \"Somente Administração altera estas regras\" (l.1086-1088)."
+    },
+    {
+      "id": "COM-20",
+      "modulo": "Configurações",
+      "caso": "Consultar a equipe e as carteiras, registrar ausência e realocar contratos entre comerciais",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 986,
+        "trecho": "realocar: () => this.setState({ ctRealocar: c, ctDestino: comerciais[0] || '' }),"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Modal de carteira aberto pelo nome na seção Equipe (template l.2433). Sem regra de perfil no código; a Letícia é também \"Supervisão comercial\" nos dados da equipe (l.788)."
+    },
+    {
+      "id": "COM-21",
+      "modulo": "Mensagens e LIA",
+      "caso": "Conversar com a LIA nas conversas internas da equipe",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 3867,
+        "trecho": "const liaInterno = ['admin', 'operador', 'suporte', 'comercial', 'posvenda'].includes(s.role);"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Balão da LIA global (template l.12698). Mensagens não está no roleNavAllowed do comercial, mas o ícone do cabeçalho não tem regra (template l.373)."
+    }
+  ],
+  "nao_acessa": [
+    {
+      "o_que": "Alarmes, Atendimentos e Bem-estar (fora do menu); não assume nem encerra alarme",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 7372,
+        "trecho": "podeAtender: ['admin', 'operador'].includes(s.role),"
+      }
+    },
+    {
+      "o_que": "Cadastrar dispositivo, SIM card ou acessório",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 7375,
+        "trecho": "podeCadastrar: ['admin', 'suporte'].includes(s.role),"
+      }
+    },
+    {
+      "o_que": "Ver dispositivos em estoque",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 3778,
+        "trecho": ".filter(d => d.groupType !== 'estoque' || ['admin', 'operador', 'suporte'].includes(s.role))"
+      }
+    },
+    {
+      "o_que": "Cadastrar usuário pela tela Usuários (o \"+\" só aparece em Clientes)",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 7787,
+        "trecho": ": ['admin', 'suporte', 'posvenda', 'cliente_b2b_gestor'].includes(s.role)),"
+      }
+    },
+    {
+      "o_que": "Suporte, Movimentações, Operadores e Auditoria (fora do menu)",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 206,
+        "trecho": "comercial: ['painel', 'dispositivos', 'usuarios', 'clientes', 'relatorios'],"
+      }
+    },
+    {
+      "o_que": "Tela de ativação PF/PJ: sem usuários reais, não aparece o atalho \"Ver ativação\"",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 4746,
+        "trecho": "const fonteUsuarios = (s.role === 'comercial' ? this.demoUsers : this.users.concat(usuariosEmAtivacao))"
+      }
+    }
+  ],
+  "observacoes": [
+    "O comercial é dono de várias etapas da ativação (PF: De acordo, Contrato, Teste guiado; PJ: Reunião inicial, Proposta, Pedido do cliente; app.js l.486-503), mas não tem caminho na interface para a tela de ativação. Decidir se Vendas acompanha a ativação.",
+    "A flag modoDemo (app.js l.7380, true só para o comercial) e somenteLeitura (l.7379) não são usadas no template. O modo demonstração real é o interruptor de Configurações, aberto a qualquer perfil interno.",
+    "Os usuários de demonstração reaproveitam IDs de dispositivos reais (EV07B0078, EV040099, SPTXN0053; app.js l.211-215).",
+    "\"Criar ambiente\" no fim do assistente de contrato não cria cliente nem envia convite (l.3461-3462). As consequências descritas na revisão são o requisito a construir.",
+    "Os planos Essencial (R$ 79) e Completo (R$ 119) têm preço no código (l.11-12), mas a tela mostra \"negociado\" para Empresa/Prestador (l.3398). Falta decidir se existe tabela de preço B2B.",
+    "Na ficha do cliente, \"Novo usuário\" e \"Convidar acesso\" (template l.2774-2775) só travam no modo demonstração. O comercial consegue abrir o cadastro de usuário, contrariando a matriz (Vendas não cadastra usuário, l.1076).",
+    "O \"Responsável comercial\" da ficha do cliente está fixo em Letícia Barros (l.1503), mesmo para clientes da carteira do Diego. O filtro \"Meus clientes\" também ignora a cobertura de ausência (l.894).",
+    "Em Configurações não há filtro por perfil: o comercial vê o \"+\" de nova pessoa na equipe (l.1424), embora \"Criar e inativar login da equipe\" seja exclusivo da Administração (l.1104)."
+  ]
+}

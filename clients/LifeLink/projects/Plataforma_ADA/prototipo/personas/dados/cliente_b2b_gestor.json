@@ -1,0 +1,292 @@
+{
+  "perfil": "cliente_b2b_gestor",
+  "rotulo": "Gestor do contrato",
+  "pessoa_exemplo": "Eduardo Salgado",
+  "grupo": "Cliente empresa (B2B)",
+  "resumo": "Responsável pelo contrato da Mineração Vale Sul: acompanha alarmes, bem-estar e frota do contrato, cadastra e inativa usuários, gera relatórios e consulta faturamento, sem operar atendimentos.",
+  "fonte_perfil": {
+    "arquivo": "app.js",
+    "linha": 185,
+    "trecho": "cliente_b2b_gestor: { nome: 'Eduardo Salgado', initials: 'ES', label: 'Gestor do contrato', grupo: 'Mineração Vale Sul' "
+  },
+  "menu": [
+    {
+      "tela": "painel",
+      "rotulo": "Painel"
+    },
+    {
+      "tela": "alarmes",
+      "rotulo": "Alarmes"
+    },
+    {
+      "tela": "atendimento",
+      "rotulo": "Atendimentos"
+    },
+    {
+      "tela": "bemEstar",
+      "rotulo": "Bem-estar"
+    },
+    {
+      "tela": "usuarios",
+      "rotulo": "Usuários"
+    },
+    {
+      "tela": "dispositivos",
+      "rotulo": "Dispositivos"
+    },
+    {
+      "tela": "relatorios",
+      "rotulo": "Relatórios"
+    },
+    {
+      "tela": "mensagens",
+      "rotulo": "Mensagens (ícone no cabeçalho)"
+    }
+  ],
+  "fonte_menu": {
+    "arquivo": "app.js",
+    "linha": 197,
+    "trecho": "cliente_b2b_gestor: ['painel', 'alarmes', 'atendimento', 'bemEstar', 'usuarios', 'dispositivos', 'relatorios', 'mensagen"
+  },
+  "casos_de_uso": [
+    {
+      "id": "GES-01",
+      "modulo": "Painel",
+      "caso": "Acompanhar o painel do contrato (pessoas monitoradas, alarmes do período, bateria baixa, próximo bem-estar)",
+      "acesso": "leitura",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 6363,
+        "trecho": "painelCliente: s.screen === 'painel' && !isInternalRole && s.role !== 'cliente_novo',"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Mesmo painel de cliente (painelCliente) para todos os perfis externos; dados filtrados pelo grupo do perfil (meuGrupo, app.js l.3682-3686). Cartões em app.js l.7603."
+    },
+    {
+      "id": "GES-02",
+      "modulo": "Alarmes e atendimento",
+      "caso": "Consultar alarmes e atendimentos do contrato e acompanhar o atendimento em modo leitura",
+      "acesso": "leitura",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 3703,
+        "trecho": "startLabel: a.triagem === 'Resolvido' ? 'Resolvido' : (['admin', 'operador'].includes(s.role) ? 'Iniciar atendimento' : "
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Botão vira 'Ver atendimento'; listas filtradas pelo grupo (l.3687 alarmes, l.4804 atendimentos). Na tela do caso aparece o aviso de acompanhamento (template l.4102) e as ações ficam ocultas (podeAtender, app.js l.7372)."
+    },
+    {
+      "id": "GES-03",
+      "modulo": "Bem-estar",
+      "caso": "Consultar chamadas de bem-estar dos usuários do contrato e reagendar ou passar a chamada para a LIA",
+      "acesso": "parcial",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 6048,
+        "trecho": "reagendar: () => this.setState({ bemEstarMenu: null, bemEstarStatus: { ...(s.bemEstarStatus || {}), [c.id]: 'Reagendada'"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Não cria chamada nova (podeAgendarBemEstar, l.7695), mas o menu da linha (template l.4040-4043) não tem trava de perfil: Reagendar, Passar para a LIA e até 'Iniciar chamada' ficam disponíveis. Provável lacuna."
+    },
+    {
+      "id": "GES-04",
+      "modulo": "Usuários e grupos",
+      "caso": "Cadastrar novo usuário do contrato (usuário monitorado, familiar, contato de emergência, gestor ou inspetor)",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 7787,
+        "trecho": ": ['admin', 'suporte', 'posvenda', 'cliente_b2b_gestor'].includes(s.role)),"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Botão '+' em Usuários (template l.1523-1524). Formulário em app.js l.632-640; o campo GRUPO lista todos os clientes da base (l.7794), não só a Mineração Vale Sul."
+    },
+    {
+      "id": "GES-05",
+      "modulo": "Usuários e grupos",
+      "caso": "Consultar usuários do contrato e editar a ficha cadastral, a ficha médica e os parâmetros (sensibilidade, cerca virtual, bem-estar)",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "template.html",
+        "linha": 1720,
+        "trecho": "<div sc-camel-on-click=\"{{ abrirParamsUsuario }}\">Parâmetros do usuário</div>"
+      },
+      "fonte_tipo": "template",
+      "obs": "Lista filtrada pelo grupo (app.js l.4799). 'Editar ficha' (template l.5538) e 'Editar' ficha médica (l.5688) não dependem de perfil."
+    },
+    {
+      "id": "GES-06",
+      "modulo": "Usuários e grupos",
+      "caso": "Inativar usuário do próprio contrato (reversível)",
+      "acesso": "parcial",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 1293,
+        "trecho": "quem: bloqueado ? 'Somente Administração. Seu perfil não executa esta operação.' : (o.confirma ? 'Somente Administração."
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Menu 'Encerrar registro…' (template l.1725). Inativar liberado; anonimizar e excluir bloqueados por serem só da Administração (l.1288)."
+    },
+    {
+      "id": "GES-07",
+      "modulo": "Dispositivos",
+      "caso": "Consultar a frota do contrato e os equipamentos 'Disponíveis no contrato' (sem usuário)",
+      "acesso": "parcial",
+      "fonte": {
+        "arquivo": "template.html",
+        "linha": 664,
+        "trecho": "<button sc-camel-on-click=\"{{ setDispTab.contrato }}\">Disponíveis no contrato</button>"
+      },
+      "fonte_tipo": "template",
+      "obs": "Aba exclusiva do gestor (isGestor, app.js l.7377); lista em app.js l.4831-4832 e template l.1437. O botão 'Associar usuário' (l.1457) não tem ação. Menu da linha (l.917-919) expõe Alterar situação, Parâmetros e Enviar comando sem trava de perfil."
+    },
+    {
+      "id": "GES-08",
+      "modulo": "Relatórios",
+      "caso": "Gerar relatórios (operação de alarmes, LIA, frota, bem-estar, suporte, executivo do cliente etc.) e baixar PDF/CSV",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 8147,
+        "trecho": "tipos: Object.keys(perfis),"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Os 8 tipos ficam disponíveis, inclusive 'Desempenho da equipe de monitoramento'. Filtros CLIENTE/USUÁRIO/OPERADOR listam toda a base (l.8102-8104), sem recorte do contrato."
+    },
+    {
+      "id": "GES-09",
+      "modulo": "Relatórios",
+      "caso": "Consultar a medição mensal do contrato (uso × licenças)",
+      "acesso": "leitura",
+      "fonte": {
+        "arquivo": "template.html",
+        "linha": 8790,
+        "trecho": "<button sc-camel-on-click=\"{{ setRelTab.medicao }}\">Medição</button>"
+      },
+      "fonte_tipo": "template",
+      "obs": "A lista de medição é montada para todos os clientes (app.js l.5049), sem filtro de grupo. Botões 'Aprovar em massa'/'Questionar' (template l.9249-9250) não têm ação."
+    },
+    {
+      "id": "GES-10",
+      "modulo": "Financeiro",
+      "caso": "Consultar faturas e dados do contrato e solicitar cancelamento",
+      "acesso": "parcial",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 5686,
+        "trecho": "const showBillingMenuItem = !['admin', 'operador', 'suporte'].includes(s.role);"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Acesso pelo menu da conta 'Faturamento' (template l.432). Contrato da Mineração Vale Sul (app.js l.4857-4860). 'Solicitar cancelamento' (template l.5114) abre o fluxo; 'Pagar agora' e 'Anexar certidão' não têm ação."
+    },
+    {
+      "id": "GES-11",
+      "modulo": "Clientes e contratos",
+      "caso": "Consultar dados do grupo (contrato, membros, período de medição) e transferir a gestão do contrato",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "template.html",
+        "linha": 5502,
+        "trecho": "<span sc-camel-on-click=\"{{ abrirTransferir }}\">Transferir</span>"
+      },
+      "fonte_tipo": "template",
+      "obs": "Aba 'Meu grupo' no Meu perfil (template l.5130). Transferência em 2 etapas com aceite de quem entra (app.js l.7915-7918); candidatos = não-usuários do grupo (l.4841-4843)."
+    },
+    {
+      "id": "GES-12",
+      "modulo": "Suporte e comunicados",
+      "caso": "Abrir chamado de suporte e acompanhar 'Meus chamados'",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 7378,
+        "trecho": "podeCriarUsuario: !s.demoModo && ['admin', 'suporte', 'cliente_b2b_gestor'].includes(s.role),"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "O '+ Novo chamado' (template l.7576-7577) é controlado pela flag podeCriarUsuario, que inclui o gestor. 'Meus chamados' filtra pelo nome (app.js l.6422); lista restrita ao grupo (l.4545-4546)."
+    },
+    {
+      "id": "GES-13",
+      "modulo": "Mensagens e LIA",
+      "caso": "Trocar mensagens com a central sobre usuários do contrato e iniciar nova conversa",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 6173,
+        "trecho": "const meusThreads = this.messageThreadsRaw.filter(noEscopo);"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Conversas filtradas pelo grupo. A 'Nova conversa' (template l.7163) busca contatos em toda a base de usuários (app.js l.6219), inclusive de outros clientes. Da conversa dá para abrir ticket (template l.7252)."
+    },
+    {
+      "id": "GES-14",
+      "modulo": "Mensagens e LIA",
+      "caso": "Tirar dúvidas com a LIA (suporte LifeLink, ajuda e novidades)",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 2124,
+        "trecho": "liaSugestoesCliente = ["
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Versão cliente da LIA (liaInterno falso, app.js l.3867): sugestões de cliente e conversas próprias. Balão em template l.12698."
+    }
+  ],
+  "nao_acessa": [
+    {
+      "o_que": "Conduzir ou registrar atendimento de alarme (só acompanha)",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 7372,
+        "trecho": "podeAtender: ['admin', 'operador'].includes(s.role),"
+      }
+    },
+    {
+      "o_que": "Agendar nova chamada de bem-estar",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 7695,
+        "trecho": "podeAgendarBemEstar: ['admin', 'operador', 'posvenda'].includes(s.role),"
+      }
+    },
+    {
+      "o_que": "Cadastrar dispositivo, SIM card ou acessório (cadastro e baixa ficam com a LifeLink)",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 7375,
+        "trecho": "podeCadastrar: ['admin', 'suporte'].includes(s.role),"
+      }
+    },
+    {
+      "o_que": "Anonimizar ou excluir registro de usuário (somente Administração)",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 1288,
+        "trecho": "const bloqueado = o.confirma && !ehAdmin;"
+      }
+    },
+    {
+      "o_que": "Gerir supervisões e convidar acessos: ficam na ficha do cliente, aberta pela tela Clientes, que não está no menu do gestor",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 5154,
+        "trecho": "abrirFicha: () => { this.setState({ clienteAberto: g.nome }); this.setScreen('clienteFicha'); },"
+      }
+    },
+    {
+      "o_que": "Ver laudos técnicos em Relatórios (aba só para perfis internos)",
+      "fonte": {
+        "arquivo": "template.html",
+        "linha": 8791,
+        "trecho": "<sc-if value=\"{{ isInternalRole }}\" hint-placeholder-val=\"{{ true }}\">"
+      }
+    }
+  ],
+  "observacoes": [
+    "Supervisões (Nova/Realocar/Encerrar, svAberto, app.js l.1033-1038) e o convite com permissões (app.js l.1190-1218) só existem na ficha do cliente (template l.2774-2836). O gestor não tem a tela Clientes no menu. O único atalho é Relatórios > Medição > 'Abrir ficha do cliente' (app.js l.8307), que grava fichaGrupo, mas a ficha lê clienteAberto e por isso abre o primeiro grupo da base (Família Ramos, B2C, sem aba Supervisões). Na prática, o gestor não gerencia supervisões no protótipo, embora o texto do convite diga que ele 'cria supervisão' (app.js l.1164).",
+    "PERM (app.js l.30-34: cadastrar, convidar, inativar) só aparece como checkbox no assistente de novo contrato (app.js l.3439-3448), com o texto 'as que ele pode repassar depois às supervisões'. Nenhuma regra de tela lê st.perm ou cvPerm para liberar ou bloquear ações. É preciso definir o modelo de permissões delegáveis.",
+    "Vazamento entre clientes: relatórios (filtros com todos os clientes, l.8102), medição (todos os clientes, l.5049), formulário de novo usuário (GRUPO com todos os clientes, l.7794) e nova conversa (todos os contatos, l.6219) não respeitam o escopo do contrato.",
+    "A flag somenteLeitura (app.js l.7379) é calculada e não é usada em nenhuma tela. Botões de massa e menus de linha (Alterar situação, Encerrar em massa etc.) aparecem sem trava de perfil.",
+    "A ficha do usuário e a ficha médica podem ser editadas pelo gestor (template l.5538 e l.5688). Falta decidir se o cliente B2B edita dados clínicos."
+  ]
+}

@@ -1,0 +1,257 @@
+{
+  "perfil": "cliente_b2b_supervisor",
+  "rotulo": "Supervisora",
+  "pessoa_exemplo": "Patrícia Andrade",
+  "grupo": "Cliente empresa (B2B)",
+  "resumo": "Supervisora de turno da Mineração Vale Sul: acompanha alarmes, atendimentos e bem-estar e cuida da ficha dos usuários, mas no protótipo enxerga o contrato inteiro e não só a sua supervisão.",
+  "fonte_perfil": {
+    "arquivo": "app.js",
+    "linha": 186,
+    "trecho": "cliente_b2b_supervisor: { nome: 'Patrícia Andrade', initials: 'PA', label: 'Supervisora', grupo: 'Mineração Vale Sul' },"
+  },
+  "menu": [
+    {
+      "tela": "painel",
+      "rotulo": "Painel"
+    },
+    {
+      "tela": "alarmes",
+      "rotulo": "Alarmes"
+    },
+    {
+      "tela": "atendimento",
+      "rotulo": "Atendimentos"
+    },
+    {
+      "tela": "bemEstar",
+      "rotulo": "Bem-estar"
+    },
+    {
+      "tela": "usuarios",
+      "rotulo": "Usuários"
+    },
+    {
+      "tela": "mensagens",
+      "rotulo": "Mensagens (ícone no cabeçalho)"
+    }
+  ],
+  "fonte_menu": {
+    "arquivo": "app.js",
+    "linha": 198,
+    "trecho": "cliente_b2b_supervisor: ['painel', 'alarmes', 'atendimento', 'bemEstar', 'usuarios', 'mensagens'],"
+  },
+  "casos_de_uso": [
+    {
+      "id": "SPV-01",
+      "modulo": "Painel",
+      "caso": "Acompanhar o painel do grupo (pessoas monitoradas, alarmes, bateria baixa, próximo bem-estar)",
+      "acesso": "leitura",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 6363,
+        "trecho": "painelCliente: s.screen === 'painel' && !isInternalRole && s.role !== 'cliente_novo',"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Escopo = grupo inteiro (meuGrupo = 'Mineração Vale Sul', app.js l.3682-3686), sem recorte pela supervisão 'Turno da manhã' de que ela é responsável (l.1016)."
+    },
+    {
+      "id": "SPV-02",
+      "modulo": "Alarmes e atendimento",
+      "caso": "Consultar alarmes e atendimentos e acompanhar o atendimento em modo leitura",
+      "acesso": "leitura",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 3703,
+        "trecho": "startLabel: a.triagem === 'Resolvido' ? 'Resolvido' : (['admin', 'operador'].includes(s.role) ? 'Iniciar atendimento' : "
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Mostra 'Ver atendimento'; ações do caso ocultas (podeAtender, l.7372) e aviso de acompanhamento (template l.4102). Listas filtradas pelo grupo (l.3687, l.4804)."
+    },
+    {
+      "id": "SPV-03",
+      "modulo": "Bem-estar",
+      "caso": "Consultar chamadas de bem-estar e reagendar ou passar a chamada para a LIA",
+      "acesso": "parcial",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 6049,
+        "trecho": "passarParaLia: () => this.setState({ bemEstarMenu: null, bemEstarStatus: { ...(s.bemEstarStatus || {}), [c.id]: 'Conduzi"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Não cria chamada (l.7695), mas o menu da linha (template l.4040-4043) não tem trava de perfil."
+    },
+    {
+      "id": "SPV-04",
+      "modulo": "Usuários e grupos",
+      "caso": "Consultar os usuários do contrato e abrir a ficha (dados, dispositivo, alarmes, localização)",
+      "acesso": "leitura",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 4799,
+        "trecho": "})).filter(noEscopo).filter(u => searchMatch(s.search.usuarios, [u.nome, u.tipo, u.grupo, u.dispositivo, u.status, u.eta"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Filtro por grupo (noEscopo), não por supervisão: ela vê os usuários de todos os turnos. Menu 'Ver ficha do usuário' em template l.1714."
+    },
+    {
+      "id": "SPV-05",
+      "modulo": "Usuários e grupos",
+      "caso": "Editar a ficha cadastral e a ficha médica do usuário",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "template.html",
+        "linha": 5538,
+        "trecho": "<div sc-camel-on-click=\"{{ openUserEdit }}\" title=\"Editar ficha\">"
+      },
+      "fonte_tipo": "template",
+      "obs": "Nenhuma trava de perfil. A ficha médica tem botão 'Editar' em template l.5688. O convite descreve que a supervisora vê 'Ficha médica e plano de ação dos seus usuários' (app.js l.1178)."
+    },
+    {
+      "id": "SPV-06",
+      "modulo": "Usuários e grupos",
+      "caso": "Ajustar parâmetros do usuário (sensibilidade, cerca virtual, frequência de bem-estar)",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "template.html",
+        "linha": 1720,
+        "trecho": "<div sc-camel-on-click=\"{{ abrirParamsUsuario }}\">Parâmetros do usuário</div>"
+      },
+      "fonte_tipo": "template",
+      "obs": "Menu da linha sem trava de perfil; salvar em app.js paramsUsuVals."
+    },
+    {
+      "id": "SPV-07",
+      "modulo": "Usuários e grupos",
+      "caso": "Inativar usuário (reversível)",
+      "acesso": "parcial",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 1293,
+        "trecho": "quem: bloqueado ? 'Somente Administração. Seu perfil não executa esta operação.' : (o.confirma ? 'Somente Administração."
+      },
+      "fonte_tipo": "codigo",
+      "obs": "O texto diz 'Supervisora com permissão', mas o código não lê PERM nem cvPerm: qualquer supervisora inativa. Anonimizar e excluir ficam bloqueados (l.1288)."
+    },
+    {
+      "id": "SPV-08",
+      "modulo": "Suporte e comunicados",
+      "caso": "Acompanhar os próprios chamados de suporte ('Meus chamados')",
+      "acesso": "leitura",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 6422,
+        "trecho": "irMeusTickets: () => this.setState({ showAccountMenu: false, screen: 'suporte', search: { ...s.search, suporte: (this.ro"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Abre a tela Suporte filtrada pelo nome dela; o '+ Novo chamado' fica oculto (podeCriarUsuario, l.7378). Aba Comunicados é só interna (template l.7388)."
+    },
+    {
+      "id": "SPV-09",
+      "modulo": "Financeiro",
+      "caso": "Consultar faturas e dados do contrato da Mineração Vale Sul e solicitar cancelamento",
+      "acesso": "parcial",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 5686,
+        "trecho": "const showBillingMenuItem = !['admin', 'operador', 'suporte'].includes(s.role);"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "showBillingMenuItem só exclui admin, operador e suporte. Supervisora vê 'Faturamento' (template l.432), o contrato do grupo (l.4859) e o botão 'Solicitar cancelamento' (template l.5114). Provável lacuna: o convite não lista faturas entre as visões da supervisora (app.js l.1178)."
+    },
+    {
+      "id": "SPV-10",
+      "modulo": "Clientes e contratos",
+      "caso": "Consultar os dados do grupo e acionar 'Transferir' a gestão do contrato",
+      "acesso": "parcial",
+      "fonte": {
+        "arquivo": "template.html",
+        "linha": 5502,
+        "trecho": "<span sc-camel-on-click=\"{{ abrirTransferir }}\">Transferir</span>"
+      },
+      "fonte_tipo": "template",
+      "obs": "Aba 'Meu grupo' aparece porque o perfil tem grupo (app.js l.4981). O link Transferir não tem trava de perfil. Provável lacuna, já que quem transfere deveria ser o gestor."
+    },
+    {
+      "id": "SPV-11",
+      "modulo": "Mensagens e LIA",
+      "caso": "Trocar mensagens com a central sobre usuários do grupo e iniciar nova conversa",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 6173,
+        "trecho": "const meusThreads = this.messageThreadsRaw.filter(noEscopo);"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Threads filtradas pelo grupo; a nova conversa busca contatos em toda a base (l.6219)."
+    },
+    {
+      "id": "SPV-12",
+      "modulo": "Mensagens e LIA",
+      "caso": "Tirar dúvidas com a LIA (suporte LifeLink, ajuda e novidades)",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 3867,
+        "trecho": "const liaInterno = ['admin', 'operador', 'suporte', 'comercial', 'posvenda'].includes(s.role);"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Versão cliente da LIA (sugestões em l.2124)."
+    }
+  ],
+  "nao_acessa": [
+    {
+      "o_que": "Cadastrar novo usuário (botão '+' só para admin, suporte, pós-venda e gestor)",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 7787,
+        "trecho": ": ['admin', 'suporte', 'posvenda', 'cliente_b2b_gestor'].includes(s.role)),"
+      }
+    },
+    {
+      "o_que": "Abrir novo chamado de suporte",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 7378,
+        "trecho": "podeCriarUsuario: !s.demoModo && ['admin', 'suporte', 'cliente_b2b_gestor'].includes(s.role),"
+      }
+    },
+    {
+      "o_que": "Telas Dispositivos e Relatórios (fora do menu)",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 198,
+        "trecho": "cliente_b2b_supervisor: ['painel', 'alarmes', 'atendimento', 'bemEstar', 'usuarios', 'mensagens'],"
+      }
+    },
+    {
+      "o_que": "Conduzir ou registrar atendimento de alarme",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 7372,
+        "trecho": "podeAtender: ['admin', 'operador'].includes(s.role),"
+      }
+    },
+    {
+      "o_que": "Agendar nova chamada de bem-estar",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 7695,
+        "trecho": "podeAgendarBemEstar: ['admin', 'operador', 'posvenda'].includes(s.role),"
+      }
+    },
+    {
+      "o_que": "Anonimizar ou excluir registro (somente Administração)",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 1288,
+        "trecho": "const bloqueado = o.confirma && !ehAdmin;"
+      }
+    }
+  ],
+  "observacoes": [
+    "O recorte por supervisão não existe na prática: o escopo dos perfis cliente é só o grupo (noEscopo, app.js l.3686). O convite promete 'Os usuários da supervisão que responde, e mais ninguém' (app.js l.1178). Isso é requisito para a proposta.",
+    "Dados inconsistentes: Patrícia é responsável por 'Turno da manhã' (app.js l.1016), mas os dispositivos da Mineração usam outras supervisões e supervisores (ex.: João Tadeu em 'Roncador', supervisor 'Maria Eduarda', app.js l.1569).",
+    "As permissões delegáveis (PERM: cadastrar, convidar, inativar) não têm efeito: a supervisora não cadastra (lista fixa em l.7787), mas inativa sem checagem. O comportamento contradiz a própria nota da tela (l.1293).",
+    "somenteLeitura é verdadeiro para a supervisora (app.js l.7379), mas a flag não é usada no template. Botões de massa (Alterar situação etc.) aparecem para ela."
+  ]
+}

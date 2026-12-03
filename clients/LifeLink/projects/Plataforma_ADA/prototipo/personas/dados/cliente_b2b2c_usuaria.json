@@ -1,0 +1,172 @@
+{
+  "perfil": "cliente_b2b2c_usuaria",
+  "rotulo": "Usuário monitorado",
+  "pessoa_exemplo": "José Francisco",
+  "grupo": "Clientes — prestadores de serviço",
+  "resumo": "Residente monitorado do Residencial Vida Plena: tem o painel resumido, mensagens, LIA e a própria conta.",
+  "fonte_perfil": {
+    "arquivo": "app.js",
+    "linha": 192,
+    "trecho": "cliente_b2b2c_usuaria: { nome: 'José Francisco', initials: 'JF', label: 'Usuário' },"
+  },
+  "menu": [
+    {
+      "tela": "painel",
+      "rotulo": "Painel"
+    },
+    {
+      "tela": "mensagens",
+      "rotulo": "Mensagens (ícone no cabeçalho, fora do menu lateral)"
+    }
+  ],
+  "fonte_menu": {
+    "arquivo": "app.js",
+    "linha": 203,
+    "trecho": "cliente_b2b2c_usuaria: ['painel', 'mensagens'],"
+  },
+  "casos_de_uso": [
+    {
+      "id": "UB2B2C-01",
+      "modulo": "Painel",
+      "caso": "Ver o resumo de dispositivo, alarmes e próximo bem-estar",
+      "acesso": "leitura",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 6363,
+        "trecho": "painelCliente: s.screen === 'painel' && !isInternalRole && s.role !== 'cliente_novo',"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Falha de escopo: José Francisco não está em users e o perfil não tem grupo, então meuGrupo é null (l.3682). Com isso o painel mostra dados de todos os clientes (l.3686)."
+    },
+    {
+      "id": "UB2B2C-02",
+      "modulo": "Painel",
+      "caso": "Consultar os últimos alarmes e a bateria dos aparelhos",
+      "acesso": "leitura",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 7616,
+        "trecho": "alarmes: alarmesMeus.slice(0, 4).map(a => ({"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Por causa da falha de escopo aparecem alarmes de outros grupos (Família Ramos, Mineração Vale Sul)."
+    },
+    {
+      "id": "UB2B2C-03",
+      "modulo": "Painel",
+      "caso": "Receber avisos de bateria baixa e de bem-estar agendado",
+      "acesso": "leitura",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 3675,
+        "trecho": "{ id: 'c1', titulo: 'Bem-estar agendado', detalhe: 'Ligação de acompanhamento marcada para hoje às 10:15', hora: 'há ..."
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Lista genérica de cliente."
+    },
+    {
+      "id": "UB2B2C-04",
+      "modulo": "Mensagens e LIA",
+      "caso": "Trocar mensagens com a central",
+      "acesso": "parcial",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 6173,
+        "trecho": "const meusThreads = this.messageThreadsRaw.filter(noEscopo);"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Vê só as conversas do próprio grupo. O botão \"Enviar\" do chat (l.7292) não tem ação. O popup \"Nova conversa\" lista contactPool (l.6219), que não é filtrado por grupo, então aparecem pessoas de outros clientes. Sem escopo, ele vê as conversas de todos os grupos."
+    },
+    {
+      "id": "UB2B2C-05",
+      "modulo": "Mensagens e LIA",
+      "caso": "Pedir ajuda à LIA para usar a plataforma",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "template.html",
+        "linha": 12698,
+        "trecho": "<div sc-camel-on-mouse-down=\"{{ liaDragStart }}\" sc-camel-on-click=\"{{ liaMaybeToggle }}\" title=\"{{ liaBubbleTitle }}\">"
+      },
+      "fonte_tipo": "template",
+      "obs": "Bolha da LIA aparece para todos os perfis. O cliente recebe as conversas e as sugestões de cliente (liaThreadsCliente/liaSugestoesCliente). Pela LIA é possível abrir chamado técnico (thread LC-1)."
+    },
+    {
+      "id": "UB2B2C-06",
+      "modulo": "Suporte e comunicados",
+      "caso": "Acompanhar os chamados abertos sobre o próprio aparelho (Meus chamados)",
+      "acesso": "leitura",
+      "fonte": {
+        "arquivo": "template.html",
+        "linha": 430,
+        "trecho": "<div sc-camel-on-click=\"{{ irMeusTickets }}\">Meus chamados</div>"
+      },
+      "fonte_tipo": "template",
+      "obs": "O filtro vem com o nome dele (l.6422). Sem escopo de grupo, a lista base é a de todos os chamados."
+    },
+    {
+      "id": "UB2B2C-07",
+      "modulo": "Financeiro",
+      "caso": "Consultar faturamento",
+      "acesso": "leitura",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 5686,
+        "trecho": "const showBillingMenuItem = !['admin', 'operador', 'suporte'].includes(s.role);"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Sem grupo no perfil, cai no fallback \"Família Ramos\" (l.4859): o residente vê o contrato e o CPF de outra família."
+    },
+    {
+      "id": "UB2B2C-08",
+      "modulo": "Configurações",
+      "caso": "Manter os próprios dados, senha e 2FA",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "template.html",
+        "linha": 5243,
+        "trecho": "<button sc-camel-on-click=\"{{ salvarPerfil }}\" disabled=\"{{ !formValido }}\">Salvar</button>"
+      },
+      "fonte_tipo": "template",
+      "obs": "Meu perfil: dados e endereço com CEP, senha, 2FA, tema e download dos próprios dados (l.5300)."
+    }
+  ],
+  "nao_acessa": [
+    {
+      "o_que": "Ver Alarmes, Atendimentos e Bem-estar pelo menu",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 203,
+        "trecho": "cliente_b2b2c_usuaria: ['painel', 'mensagens'],"
+      }
+    },
+    {
+      "o_que": "Conduzir atendimento",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 7372,
+        "trecho": "podeAtender: ['admin', 'operador'].includes(s.role),"
+      }
+    },
+    {
+      "o_que": "Ver \"Meu grupo\": perfil sem grupo nem parente",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 4981,
+        "trecho": "const perfilGrupoNome = perfilAtual.grupo || (perfilAtual.parente ? 'Família Ramos' : null);"
+      }
+    },
+    {
+      "o_que": "Acessar Configurações e o liga/desliga da LIA",
+      "fonte": {
+        "arquivo": "template.html",
+        "linha": 221,
+        "trecho": "<sc-if value=\"{{ isInternalRole }}\" hint-placeholder-val=\"{{ true }}\">"
+      }
+    }
+  ],
+  "observacoes": [
+    "VAZAMENTO DE DADOS: roleProfiles.cliente_b2b2c_usuaria não tem grupo (l.192) e José Francisco não está em users. Com meuGrupo null, noEscopo libera tudo (l.3686) no painel, nas mensagens e nos chamados. Corrigir pondo grupo: \"Residencial Vida Plena\" no perfil.",
+    "O Faturamento aparece para o residente e mostra o contrato da Família Ramos (l.4859). No B2B2C quem paga é o residencial, então o item deveria sumir para este perfil.",
+    "isMonitoredUserRole (l.4643) não é usado no template. Não existe tela própria para o residente."
+  ]
+}

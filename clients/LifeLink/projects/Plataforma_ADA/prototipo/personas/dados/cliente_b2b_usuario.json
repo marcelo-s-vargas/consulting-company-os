@@ -1,0 +1,181 @@
+{
+  "perfil": "cliente_b2b_usuario",
+  "rotulo": "Usuário",
+  "pessoa_exemplo": "João Tadeu",
+  "grupo": "Cliente empresa (B2B)",
+  "resumo": "Colaborador monitorado da Mineração Vale Sul que, no protótipo, só tem o Painel e as Mensagens, mas herda a visão do grupo inteiro.",
+  "fonte_perfil": {
+    "arquivo": "app.js",
+    "linha": 190,
+    "trecho": "cliente_b2b_usuario: { nome: 'João Tadeu', initials: 'JT', label: 'Usuário' },"
+  },
+  "menu": [
+    {
+      "tela": "painel",
+      "rotulo": "Painel"
+    },
+    {
+      "tela": "mensagens",
+      "rotulo": "Mensagens (ícone no cabeçalho)"
+    }
+  ],
+  "fonte_menu": {
+    "arquivo": "app.js",
+    "linha": 201,
+    "trecho": "cliente_b2b_usuario: ['painel', 'mensagens'],"
+  },
+  "casos_de_uso": [
+    {
+      "id": "UB2B-01",
+      "modulo": "Painel",
+      "caso": "Ver o painel de cliente com pessoas monitoradas, alarmes, bateria e próximo bem-estar",
+      "acesso": "leitura",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 3684,
+        "trecho": "|| (this.users.find(u => u.nome === perfilDoPapel.nome) || {}).grupo"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Sem grupo no roleProfiles, o grupo vem do cadastro dele (users: 'Mineração Vale Sul'). Por isso o painel (painelCliente, l.6363) mostra todas as pessoas e alarmes do contrato, não só os dele."
+    },
+    {
+      "id": "UB2B-02",
+      "modulo": "Painel",
+      "caso": "Abrir a lista de usuários e de alarmes a partir dos cartões do painel",
+      "acesso": "leitura",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 7613,
+        "trecho": "abrirFn: () => this.irParaRaiz('usuarios'),"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Cartão de pessoa leva a 'usuarios' e 'Ver todos' leva a 'alarmes' (l.7623). Não há guarda de rota (setScreen, l.3071), então ele entra em telas fora do menu, com os dados do grupo inteiro."
+    },
+    {
+      "id": "UB2B-03",
+      "modulo": "Painel",
+      "caso": "Receber notificações do próprio dispositivo (bem-estar agendado, bateria baixa, atendimento encerrado)",
+      "acesso": "leitura",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 3676,
+        "trecho": "{ id: 'c2', titulo: 'Bateria baixa no dispositivo', detalhe: 'O aparelho está com 14% de carga. Coloque na base de carga"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Lista genérica de cliente; inclui 'Relatório de uso disponível… em Relatórios' (l.3677), tela que ele não tem."
+    },
+    {
+      "id": "UB2B-04",
+      "modulo": "Mensagens e LIA",
+      "caso": "Ler conversas do grupo e iniciar nova conversa com a central",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 6173,
+        "trecho": "const meusThreads = this.messageThreadsRaw.filter(noEscopo);"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Threads filtradas pelo grupo: ele vê a conversa do supervisor sobre o próprio dispositivo (thread t2, l.3106). A nova conversa (template l.7163) busca em todos os usuários da base (l.6219)."
+    },
+    {
+      "id": "UB2B-05",
+      "modulo": "Mensagens e LIA",
+      "caso": "Tirar dúvidas com a LIA (suporte LifeLink, ajuda e novidades)",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 2124,
+        "trecho": "liaSugestoesCliente = ["
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Sugestões de cliente ('Como vejo os alarmes do meu grupo?'…). Balão em template l.12698."
+    },
+    {
+      "id": "UB2B-06",
+      "modulo": "Suporte e comunicados",
+      "caso": "Acompanhar os próprios chamados ('Meus chamados')",
+      "acesso": "leitura",
+      "fonte": {
+        "arquivo": "template.html",
+        "linha": 430,
+        "trecho": "<div sc-camel-on-click=\"{{ irMeusTickets }}\">Meus chamados</div>"
+      },
+      "fonte_tipo": "template",
+      "obs": "Abre a tela Suporte filtrada pelo nome (app.js l.6422); sem '+ Novo chamado' (l.7378)."
+    },
+    {
+      "id": "UB2B-07",
+      "modulo": "Configurações",
+      "caso": "Atualizar os próprios dados e a segurança da conta (Meu perfil: dados, foto, 2FA)",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "template.html",
+        "linha": 426,
+        "trecho": "<div sc-camel-on-click=\"{{ irMeuPerfil }}\">Meu perfil</div>"
+      },
+      "fonte_tipo": "template",
+      "obs": "Abas 'Meus dados' e 'Segurança' (template l.5127-5128). Sem aba 'Meu grupo' (perfilGrupoNome nulo, app.js l.4981)."
+    },
+    {
+      "id": "UB2B-08",
+      "modulo": "Financeiro",
+      "caso": "Abrir 'Faturamento' e ver faturas e contrato, com opção de solicitar cancelamento",
+      "acesso": "parcial",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 4859,
+        "trecho": ": ((this.roleProfiles[s.role] || {}).grupo || 'Família Ramos');"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Item aparece no menu da conta (showBillingMenuItem, l.5686). Como o perfil não tem grupo, o fallback carrega o contrato da 'Família Ramos' (CT-2201, CPF e endereço de Renata Ramos, l.2306-2308). O botão 'Solicitar cancelamento' (template l.5114) fica ativo. Lacuna grave."
+    }
+  ],
+  "nao_acessa": [
+    {
+      "o_que": "Alarmes, Atendimentos, Bem-estar, Usuários e Dispositivos pelo menu lateral (só Painel e Mensagens)",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 201,
+        "trecho": "cliente_b2b_usuario: ['painel', 'mensagens'],"
+      }
+    },
+    {
+      "o_que": "Aba 'Meu grupo' (dados do contrato e transferência do gestor)",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 4981,
+        "trecho": "const perfilGrupoNome = perfilAtual.grupo || (perfilAtual.parente ? 'Família Ramos' : null);"
+      }
+    },
+    {
+      "o_que": "Abrir novo chamado de suporte",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 7378,
+        "trecho": "podeCriarUsuario: !s.demoModo && ['admin', 'suporte', 'cliente_b2b_gestor'].includes(s.role),"
+      }
+    },
+    {
+      "o_que": "Conduzir atendimento ou ver ações do caso",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 7372,
+        "trecho": "podeAtender: ['admin', 'operador'].includes(s.role),"
+      }
+    },
+    {
+      "o_que": "Ligar ou desligar a LIA e ver indicadores da central (bloco só para perfis internos)",
+      "fonte": {
+        "arquivo": "template.html",
+        "linha": 234,
+        "trecho": "<sc-if value=\"{{ isInternalRole }}\" hint-placeholder-val=\"{{ true }}\">"
+      }
+    }
+  ],
+  "observacoes": [
+    "O usuário monitorado não tem uma visão própria: herda o painel de cliente do grupo (painelCliente, app.js l.6363) e vê nome, dispositivo e bateria dos colegas. Para a proposta, convém um 'Meu dispositivo' (bateria, sinal, último alarme, próximo bem-estar, botão de teste).",
+    "Faturamento exposto ao colaborador e com dados de OUTRO cliente (Família Ramos), por causa do fallback em app.js l.4859-4860. Isso precisa ser bloqueado.",
+    "Falta guarda de rota: cliques no painel levam a telas fora do roleNavAllowed (app.js l.7613/7623). No sistema real, a autorização precisa estar no servidor.",
+    "As conversas do grupo incluem mensagens de supervisores sobre o usuário (thread t2, app.js l.3106). Falta definir o que o próprio monitorado pode ler."
+  ]
+}

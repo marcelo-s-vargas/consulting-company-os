@@ -1,0 +1,409 @@
+{
+  "perfil": "admin",
+  "rotulo": "Administração",
+  "pessoa_exemplo": "Fernanda Costa",
+  "grupo": "Equipe interna",
+  "resumo": "Perfil mais amplo do protótipo: vê todas as telas do menu e opera todos os módulos internos, e é o único que edita as regras de acesso e executa anonimização e exclusão definitivas.",
+  "fonte_perfil": {
+    "arquivo": "app.js",
+    "linha": 180,
+    "trecho": "admin: { nome: 'Fernanda Costa', initials: 'FC', label: 'Administração' },"
+  },
+  "menu": [
+    {
+      "tela": "painel",
+      "rotulo": "Painel"
+    },
+    {
+      "tela": "alarmes",
+      "rotulo": "Alarmes"
+    },
+    {
+      "tela": "atendimento",
+      "rotulo": "Atendimentos"
+    },
+    {
+      "tela": "bemEstar",
+      "rotulo": "Bem-estar"
+    },
+    {
+      "tela": "suporte",
+      "rotulo": "Suporte"
+    },
+    {
+      "tela": "usuarios",
+      "rotulo": "Usuários"
+    },
+    {
+      "tela": "clientes",
+      "rotulo": "Clientes"
+    },
+    {
+      "tela": "dispositivos",
+      "rotulo": "Dispositivos"
+    },
+    {
+      "tela": "mobilizacoes",
+      "rotulo": "Movimentações"
+    },
+    {
+      "tela": "operadores",
+      "rotulo": "Operadores"
+    },
+    {
+      "tela": "relatorios",
+      "rotulo": "Relatórios"
+    },
+    {
+      "tela": "auditoria",
+      "rotulo": "Auditoria"
+    },
+    {
+      "tela": "configuracoes",
+      "rotulo": "Configurações"
+    }
+  ],
+  "fonte_menu": {
+    "arquivo": "app.js",
+    "linha": 3501,
+    "trecho": "this._navOrdem = ordemNav.filter(k => k === 'configuracoes' ? ehInterno : (!navPermitido || navPermitido.includes(k)));"
+  },
+  "casos_de_uso": [
+    {
+      "id": "ADM-01",
+      "modulo": "Painel",
+      "caso": "Acompanhar o painel operacional da central (emergências em atendimento e novas, frota em uso/em campo e alertas técnicos)",
+      "acesso": "leitura",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 4638,
+        "trecho": "const isMaster = s.role === 'admin' || s.role === 'suporte';"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "isMaster libera o bloco 'Técnicos' no painel (template.html l.597 `<sc-if value=\"{{ isMaster }}\"`); só admin e suporte veem. 'Ver tudo' leva a Alarmes filtrado por 'Técnico' (app.js l.6322)."
+    },
+    {
+      "id": "ADM-02",
+      "modulo": "Alarmes e atendimento",
+      "caso": "Entrar em plantão, assumir alarme da fila e conduzir o atendimento até encerrar ou reabrir o caso",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 7372,
+        "trecho": "podeAtender: ['admin', 'operador'].includes(s.role),"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Plantão: podeEntrarEmPlantao (app.js l.6411). Na fila o rótulo é 'Iniciar atendimento' só para admin/operador (l.3703). No caso: ligações, plano de ação, recontato, comando no dispositivo, chamado técnico, pedido à supervisão, trocar operador (template l.4256), encerrar (podeEncerrarAqui l.8440; template l.4241) e reabrir (template l.4418). Também edita a recomendação 'atender como' do cliente (recAtend.podeEditar, app.js l.8637: admin, suporte, pós-venda)."
+    },
+    {
+      "id": "ADM-03",
+      "modulo": "Bem-estar",
+      "caso": "Agendar, conduzir e reagendar chamadas de bem-estar ou passá-las para a LIA",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 7695,
+        "trecho": "podeAgendarBemEstar: ['admin', 'operador', 'posvenda'].includes(s.role),"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Botão '+' Nova chamada (template l.3852). Menu da linha: Iniciar chamada/Ver registro, Passar para a LIA (app.js l.6049), Reagendar (l.6048). 'Reagendar em massa' e 'Atribuir operador' (template l.3860-3861) não têm ação."
+    },
+    {
+      "id": "ADM-04",
+      "modulo": "Suporte e comunicados",
+      "caso": "Abrir e acompanhar chamados de suporte e publicar comunicados",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 7378,
+        "trecho": "podeCriarUsuario: !s.demoModo && ['admin', 'suporte', 'cliente_b2b_gestor'].includes(s.role),"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "A flag podeCriarUsuario controla o '+' Novo chamado (template l.7576-7577), apesar do nome. Aba Comunicados só para perfis internos (template l.7388 isInternalRole) com '+' Novo comunicado (l.7494; app.js l.6600). Itens do menu do comunicado (Editar e republicar, Despublicar etc.) e ações em massa não têm handler."
+    },
+    {
+      "id": "ADM-05",
+      "modulo": "Usuários e grupos",
+      "caso": "Cadastrar usuário, convidar acesso e ajustar parâmetros e preferências de aviso de cada usuário",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 7785,
+        "trecho": "podeCriarNaTela: !s.demoModo && (s.screen === 'clientes'"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Na tela Usuários o '+' vale para ['admin','suporte','posvenda','cliente_b2b_gestor'] (app.js l.7786-7787; template l.1524). Menu da linha: ficha do usuário (edição e ficha médica), ativação, histórico, Parâmetros do usuário (monitorado) ou Preferências de aviso (template l.1714-1723)."
+    },
+    {
+      "id": "ADM-06",
+      "modulo": "Usuários e grupos",
+      "caso": "Inativar, anonimizar ou excluir em definitivo o registro de um usuário",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 1288,
+        "trecho": "const bloqueado = o.confirma && !ehAdmin;"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Entrada 'Encerrar registro…' (template l.1725). Anonimizar e Excluir são irreversíveis, pedem a palavra de confirmação e só a Administração executa; inativar é reversível e compartilhado com outros perfis."
+    },
+    {
+      "id": "ADM-07",
+      "modulo": "Clientes e contratos",
+      "caso": "Criar cliente, lançar ou editar o contrato (assistente de 7 etapas) e gerir a ficha do cliente",
+      "acesso": "parcial",
+      "fonte": {
+        "arquivo": "template.html",
+        "linha": 2846,
+        "trecho": "<span sc-camel-on-click=\"{{ irPara.novoContrato }}\">Lançar ou editar contrato</span>"
+      },
+      "fonte_tipo": "template",
+      "obs": "Criar cliente na tela Clientes vale só para admin e comercial (app.js l.7786). Assistente: tipo, identificação, plano e licenças, cobrança, serviços, primeiro acesso, revisão → 'Criar ambiente' (l.3462). Na ficha: abas Usuários, Supervisões (nova/realocar/encerrar, template l.2817), Contrato, Cobrança e Histórico. Parcial porque 'Suspender' e 'Encerrar' contrato (template l.2873) são botões sem ação."
+    },
+    {
+      "id": "ADM-08",
+      "modulo": "Clientes e contratos",
+      "caso": "Acompanhar e avançar ativações de pessoa física e jurídica (Kommo, contrato, pagamento, ficha, envio e teste)",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 5923,
+        "trecho": "acordo: [{ l: 'Puxar dados do Kommo', p: true, fn: () => aviso('Dados do negócio #' + avRaw.kommo + ' importados do Komm"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Tela escondida 'ativacao' (abas PF/PJ, template l.3700-3701), aberta pela ficha ou menu do usuário. PJ tem etapas reunião→análise→proposta→testes→pedido→contrato→compra→fichas→envio (app.js l.5838 em diante), com exceção 'Enviar sem ficha completa'. Nenhuma checagem de perfil nas ações."
+    },
+    {
+      "id": "ADM-09",
+      "modulo": "Financeiro",
+      "caso": "Consultar cobrança, faturas e valor por licença do cliente na ficha do cliente",
+      "acesso": "leitura",
+      "fonte": {
+        "arquivo": "template.html",
+        "linha": 2878,
+        "trecho": "<sc-if value=\"{{ cf.ehCobranca }}\" hint-placeholder-val=\"{{ false }}\">"
+      },
+      "fonte_tipo": "template",
+      "obs": "Admin não abre a tela Faturamento (ver nao_acessa); o que vê de financeiro está na ficha do cliente (abas Contrato e Cobrança, faturas com situação) e na ação 'Consultar cobrança' (IUGU) da ativação PF (app.js l.5927). Medição fica em Relatórios."
+    },
+    {
+      "id": "ADM-10",
+      "modulo": "Dispositivos",
+      "caso": "Cadastrar e manter dispositivos, SIM cards e acessórios, inclusive os em estoque",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 7375,
+        "trecho": "podeCadastrar: ['admin', 'suporte'].includes(s.role),"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "'+' Novo dispositivo/SIM/acessório (template l.682-691). Estoque visível só para admin/operador/suporte (app.js l.3778). Na ficha do dispositivo: editar, alterar situação, parâmetros, observação e checklist (template l.6150-6152). Laudo técnico abre em ficha própria (laudoFicha)."
+    },
+    {
+      "id": "ADM-11",
+      "modulo": "Dispositivos",
+      "caso": "Definir parâmetros de detecção por escopo (cliente, grupo, usuário, dispositivo), cercas virtuais e pontos de interesse",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "template.html",
+        "linha": 9921,
+        "trecho": "<button sc-camel-on-click=\"{{ setRegraScope.cliente }}\">Cliente</button>"
+      },
+      "fonte_tipo": "template",
+      "obs": "Tela escondida 'regras' (Parâmetros), aberta por 'Alterar regras' nas ações em massa de Dispositivos e Usuários (template l.735 e l.1533): sensibilidade de queda, tempo até escalonar, cercas e 'Importar KML' (l.9968; app.js l.7832). Sem checagem de perfil."
+    },
+    {
+      "id": "ADM-12",
+      "modulo": "Movimentações",
+      "caso": "Abrir movimentações e solicitações de dispositivo, conferir checklist de saída e emitir laudo de retorno",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "template.html",
+        "linha": 6628,
+        "trecho": "<button sc-camel-on-click=\"{{ abrirNovaMobilizacao }}\" title=\"Nova movimentação\">+</button>"
+      },
+      "fonte_tipo": "template",
+      "obs": "Tela no menu do admin (roleNavAllowed sem entrada para admin, app.js l.3501). '+' Nova solicitação (template l.6631), 'Emitir laudo de retorno' (l.6830). 'Aprovar em massa', 'Recusar' e 'Gerar etiquetas' não têm ação."
+    },
+    {
+      "id": "ADM-13",
+      "modulo": "Operadores e escala",
+      "caso": "Cadastrar operador, acompanhar a equipe da central e gerir a escala mensal com trocas de turno",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "template.html",
+        "linha": 4710,
+        "trecho": "<button sc-camel-on-click=\"{{ abrirNovoOperador }}\" title=\"Novo operador\">+</button>"
+      },
+      "fonte_tipo": "template",
+      "obs": "Só o admin tem 'operadores' no menu (nenhum outro perfil a lista em roleNavAllowed, app.js l.195-208). Troca de turno pela pílula da escala (app.js l.4044) e configurações da escala (l.7301). Itens do menu do operador (Editar escala, Gerenciar acessos, Remover) não têm ação."
+    },
+    {
+      "id": "ADM-14",
+      "modulo": "Relatórios",
+      "caso": "Gerar relatórios, abrir e conferir medições e registrar laudos",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "template.html",
+        "linha": 9774,
+        "trecho": "<button sc-camel-on-click=\"{{ rel.gerar }}\">Gerar relatório</button>"
+      },
+      "fonte_tipo": "template",
+      "obs": "Abas Relatórios, Medição (+ Nova medição, template l.8981) e Laudos (só perfis internos, l.8791-8793; + Novo laudo l.8877). 'Aprovar em massa', 'Questionar' e 'Marcar indenização' não têm ação."
+    },
+    {
+      "id": "ADM-15",
+      "modulo": "Auditoria",
+      "caso": "Consultar o registro de auditoria e abrir casos de auditoria",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 6667,
+        "trecho": "podeAbrirCasoNovo: ['admin', 'suporte', 'operador'].includes(s.role) && (s.audTab || 'casos') === 'casos',"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Abas Casos e Registros (template l.8102-8103); '+' Novo caso (l.8262). Fernanda Costa (Administração) aparece como responsável possível do caso (app.js l.6661-6662)."
+    },
+    {
+      "id": "ADM-16",
+      "modulo": "Configurações",
+      "caso": "Gerir a equipe interna: convidar pessoa, ver funções e situação, realocar a carteira de contratos e lançar cobertura de ausência",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 1424,
+        "trecho": "abrirNovaPessoa: () => this.abrirNovoRegistro('equipe'),"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "'+' Nova pessoa (template l.2415) envia convite. Clicar no nome abre a carteira: 'Passar para outra pessoa' (app.js l.986; template l.10087) e 'Lançar ausência' com substituto (l.1003)."
+    },
+    {
+      "id": "ADM-17",
+      "modulo": "Configurações",
+      "caso": "Alterar a matriz de regras de acesso (ação × função interna)",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 1097,
+        "trecho": "alternar: ehAdmin ? () => this.setState({ raMudancas: { ...mudancas, [chave]: !on } }) : () => {},"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Só admin edita (editavel: ehAdmin, l.1085); os demais veem 'Somente Administração altera estas regras' (l.1088). 10 ações × 5 funções (Monitoramento, Suporte técnico, Vendas, Pós-venda, Supervisões). Quatro poderes ficam só com a Administração: excluir/anonimizar, criar/inativar login da equipe, alterar parâmetros da plataforma e alterar as regras (l.1103-1106)."
+    },
+    {
+      "id": "ADM-18",
+      "modulo": "Configurações",
+      "caso": "Manter o catálogo de fornecedores, modelos e tipos de acessório que podem ser cadastrados",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "template.html",
+        "linha": 2494,
+        "trecho": "<button sc-camel-on-click=\"{{ openFornForm }}\" title=\"Novo fornecedor\">+</button>"
+      },
+      "fonte_tipo": "template",
+      "obs": "Seção 'catalogo' (app.js l.833); '+' Novo modelo (template l.2497) e tipo de acessório. Dispositivos aponta para cá em 'Tipos de acessório' (app.js l.6461)."
+    },
+    {
+      "id": "ADM-19",
+      "modulo": "Configurações",
+      "caso": "Ligar e desligar o modo demonstração (identidades mascaradas e escrita bloqueada para todos)",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 1396,
+        "trecho": "toggleDemo: () => { const on = !s.demoModo; this.aplicarDemo(on); this.setState({ demoModo: on }); },"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Chave na seção 'demo' (template l.2701). Ligado, mascara nomes, telefones, coordenadas e documentos e bloqueia criar e convidar (abrirNovoRegistro sai cedo, app.js l.3184)."
+    },
+    {
+      "id": "ADM-20",
+      "modulo": "Configurações",
+      "caso": "Ajustar parâmetros de voz (discagem, canais de alerta, troca de provedor) e consultar as notificações automáticas",
+      "acesso": "parcial",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 4484,
+        "trecho": "ativarFn: () => this.setState({ telProvedor: p.key, compartilharFeito: 'Provedor de voz alterado para ' + p.nome }),"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "'Abrir parâmetros de voz' leva à tela escondida 'telefonia' (template l.2719; app.js l.1425): Ligar (l.7316), canais e provedor (l.7372). Notificações automáticas (seção 'automaticas', app.js l.834) é só tabela, sem edição (template l.2470); 'Alarme de emergência não é configurável aqui' (l.2480)."
+    },
+    {
+      "id": "ADM-21",
+      "modulo": "Configurações",
+      "caso": "Manter o próprio perfil: dados pessoais, senha, sessões, verificação em duas etapas e download dos próprios dados",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "template.html",
+        "linha": 5243,
+        "trecho": "<button sc-camel-on-click=\"{{ salvarPerfil }}\" disabled=\"{{ !formValido }}\">Salvar</button>"
+      },
+      "fonte_tipo": "template",
+      "obs": "Tela escondida 'meuPerfil', aberta pelo menu da conta (template l.426). Aba Segurança: senha, encerrar sessões, 2FA (l.5356; app.js l.7922). 'Baixar' meus dados (l.5300; app.js l.7821)."
+    },
+    {
+      "id": "ADM-22",
+      "modulo": "Mensagens e LIA",
+      "caso": "Conversar com contatos e equipe pelas Mensagens, usar o chat da LIA e ligar ou desligar a LIA para a operação",
+      "acesso": "parcial",
+      "fonte": {
+        "arquivo": "template.html",
+        "linha": 236,
+        "trecho": "<div sc-camel-on-click=\"{{ pedirDesligarLia }}\" title=\"{{ aiMarkTitle }}\">"
+      },
+      "fonte_tipo": "template",
+      "obs": "Chave da LIA no cabeçalho, só para perfis internos (template l.234 isInternalRole), com confirmação (app.js l.6908). Ícone Mensagens no cabeçalho (l.373) abre a tela 'mensagens' com 'Nova conversa' (l.7163) e atalhos para caso/usuário/dispositivo/ticket. Parcial porque o 'Enviar' da conversa (l.7292) não tem ação. Balão da LIA aberto a todos (l.12698)."
+    }
+  ],
+  "nao_acessa": [
+    {
+      "o_que": "Abrir a tela Faturamento (financeiro) pelo menu da conta: o item fica escondido para admin, e nenhum outro caminho leva o admin até ela",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 5686,
+        "trecho": "const showBillingMenuItem = !['admin', 'operador', 'suporte'].includes(s.role);"
+      }
+    },
+    {
+      "o_que": "Cadastrar, convidar ou criar qualquer registro enquanto o modo demonstração estiver ligado (vale também para o admin que o ligou)",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 3184,
+        "trecho": "if (this.state && this.state.demoModo) return;"
+      }
+    },
+    {
+      "o_que": "Suspender ou encerrar contrato pela ficha do cliente: os botões existem mas não têm ação",
+      "fonte": {
+        "arquivo": "template.html",
+        "linha": 2873,
+        "trecho": "<button>{{ item.acao }}</button>"
+      }
+    },
+    {
+      "o_que": "Ver a aba 'Disponíveis no contrato' em Dispositivos, exclusiva do gestor B2B",
+      "fonte": {
+        "arquivo": "template.html",
+        "linha": 663,
+        "trecho": "<sc-if value=\"{{ isGestor }}\" hint-placeholder-val=\"{{ false }}\">"
+      }
+    },
+    {
+      "o_que": "Usar o balão de suporte ao cliente, que não aparece para admin e outros perfis internos",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 6244,
+        "trecho": "const showClientSupportBubble = this.props.showClientSupportBubble ?? !['admin', 'operador', 'suporte', 'comercial'].inc"
+      }
+    }
+  ],
+  "observacoes": [
+    "A matriz de regras de acesso (app.js l.1069) é só visual: a edição grava raMudancas, mas as permissões reais estão fixas no código (podeAtender, podeCadastrar etc., l.7372-7380), e mudar a matriz não muda nenhuma tela. A matriz também diverge do código: dá 'Atender e encerrar alarme' a Pós-venda e não a Suporte, mas podeEncerrarAqui (l.8440) deixa Suporte encerrar e Pós-venda não.",
+    "Os quatro poderes 'só Administração, sem exceção' (l.1103-1106) não estão protegidos na interface: o '+' Nova pessoa na equipe (l.1424), a chave do modo demonstração (l.1396), a chave da LIA (template l.234, todo perfil interno) e os parâmetros de voz não checam o perfil. Qualquer perfil interno que abra Configurações consegue usá-los. Só anonimizar/excluir (l.1288) e editar a matriz (l.1097) estão de fato restritos ao admin.",
+    "Financeiro: o admin não tem a tela Faturamento (showBillingMenuItem exclui admin, l.5686) e, se chegasse a ela, veria o contrato-padrão 'Família Ramos' (l.4856-4859). A visão financeira do admin é só a aba Cobrança da ficha do cliente e a Medição em Relatórios.",
+    "O admin é o único perfil com 'Operadores e escala' (operadores não aparece em nenhuma lista de roleNavAllowed), e Configurações aparece para todo perfil interno (ehInterno, l.3500). Isso confirma o menu visto ao vivo (menus_ao_vivo.md) e a captura 10_operadores.jpg.",
+    "Há muitas ações em massa sem handler (Atribuir responsável, Encerrar em massa, Aprovar em massa, Despublicar, Gerar etiquetas, Alterar cliente etc.). Para a proposta, entram como escopo a construir, não como funcionalidade pronta.",
+    "As telas escondidas novoContrato, ativacao, regras (Parâmetros), telefonia, meuPerfil, mensagens e as fichas (usuário, dispositivo, laudo, cliente) não têm item no menu lateral. Só se chega a elas por botões contextuais, como 'Lançar ou editar contrato', 'Alterar regras', 'Abrir parâmetros de voz', o menu da conta e o ícone de mensagens."
+  ]
+}

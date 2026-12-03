@@ -1,0 +1,271 @@
+{
+  "perfil": "cliente_b2c_familiar",
+  "rotulo": "Familiar",
+  "pessoa_exemplo": "Renata Ramos",
+  "grupo": "Clientes — famílias",
+  "resumo": "Filha do usuário monitorado (Otávio Ramos): acompanha alarmes, atendimentos e bem-estar da Família Ramos e é a titular do contrato e do faturamento.",
+  "fonte_perfil": {
+    "arquivo": "app.js",
+    "linha": 188,
+    "trecho": "cliente_b2c_familiar: { nome: 'Renata Ramos', initials: 'RR', label: 'Familiar', parente: 'Otávio Ramos' },"
+  },
+  "menu": [
+    {
+      "tela": "painel",
+      "rotulo": "Painel"
+    },
+    {
+      "tela": "alarmes",
+      "rotulo": "Alarmes"
+    },
+    {
+      "tela": "atendimento",
+      "rotulo": "Atendimentos"
+    },
+    {
+      "tela": "bemEstar",
+      "rotulo": "Bem-estar"
+    },
+    {
+      "tela": "mensagens",
+      "rotulo": "Mensagens (ícone no cabeçalho, fora do menu lateral)"
+    }
+  ],
+  "fonte_menu": {
+    "arquivo": "app.js",
+    "linha": 200,
+    "trecho": "cliente_b2c_familiar: ['painel', 'alarmes', 'atendimento', 'bemEstar', 'mensagens'],"
+  },
+  "casos_de_uso": [
+    {
+      "id": "FAM-01",
+      "modulo": "Painel",
+      "caso": "Acompanhar o painel da família: pessoas monitoradas, alarmes do período, bateria baixa e próximo bem-estar",
+      "acesso": "leitura",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 7603,
+        "trecho": "{ rotulo: 'Pessoas monitoradas', valor: String(meus.length), detalhe: 'com dispositivo ativo', cor: '#241E3D' },"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Escopo Família Ramos, deduzido do \"parente\" Otávio Ramos (l.3683). Clicar numa pessoa abre a tela Usuários, que não está no menu do familiar (l.7613)."
+    },
+    {
+      "id": "FAM-02",
+      "modulo": "Alarmes e atendimento",
+      "caso": "Consultar os alarmes de emergência e técnicos da família, com o histórico de cada um",
+      "acesso": "leitura",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 3687,
+        "trecho": "const filaBase = (criticalOnly ? this.alarmsData.filter(a => a.sev === 'critica' || a.sev === 'alta') : this.alarmsDa..."
+      },
+      "fonte_tipo": "codigo",
+      "obs": "A lista junta emergência e problemas técnicos do aparelho (l.4680). \"Ver histórico\" na linha (l.3193)."
+    },
+    {
+      "id": "FAM-03",
+      "modulo": "Alarmes e atendimento",
+      "caso": "Acompanhar um atendimento em andamento conduzido pela central",
+      "acesso": "parcial",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 3703,
+        "trecho": "startLabel: a.triagem === 'Resolvido' ? 'Resolvido' : (['admin', 'operador'].includes(s.role) ? 'Iniciar atendimento'..."
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Botão \"Ver atendimento\" no lugar de \"Iniciar atendimento\". Aparece o aviso de só leitura (l.4102), mas \"Problema técnico\" (l.4175), \"Avisar a supervisão\" (l.4228), \"Comando no dispositivo\" (l.4541) e \"Reabrir atendimento\" (l.4418) não estão dentro de podeAtender."
+    },
+    {
+      "id": "FAM-04",
+      "modulo": "Alarmes e atendimento",
+      "caso": "Consultar a ficha médica, a localização e o trajeto do pai durante o atendimento",
+      "acesso": "leitura",
+      "fonte": {
+        "arquivo": "template.html",
+        "linha": 4292,
+        "trecho": "<span>Ficha médica</span>"
+      },
+      "fonte_tipo": "template",
+      "obs": "Ficha médica (alergias, condições, medicamentos, plano, médico) e mapa ficam visíveis. Os contatos e a discagem ficam dentro de podeAtender (l.4440)."
+    },
+    {
+      "id": "FAM-05",
+      "modulo": "Alarmes e atendimento",
+      "caso": "Consultar o histórico de atendimentos da família",
+      "acesso": "leitura",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 4804,
+        "trecho": "const atendimentos = this.atendimentosData.filter(noEscopo).map(at => {"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Lista Atendimentos (AT-5042, AT-4890)."
+    },
+    {
+      "id": "FAM-06",
+      "modulo": "Bem-estar",
+      "caso": "Consultar as ligações de bem-estar agendadas e realizadas da família",
+      "acesso": "parcial",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 6013,
+        "trecho": ".filter(noEscopo)"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Vê só as chamadas do próprio grupo e não tem o botão \"+\" (podeAgendarBemEstar). No menu de cada linha, \"Reagendar\", \"Passar para a LIA\" e \"Iniciar chamada\" (l.4041-4043) não checam perfil: o protótipo deixa o cliente fazer isso, provavelmente sem querer."
+    },
+    {
+      "id": "FAM-07",
+      "modulo": "Usuários e grupos",
+      "caso": "Abrir a ficha do pai e editar ficha médica e contatos de emergência",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "template.html",
+        "linha": 5688,
+        "trecho": "<span sc-camel-on-click=\"{{ openFichaMedica }}\">Editar</span>"
+      },
+      "fonte_tipo": "template",
+      "obs": "Chega pela linha do alarme, em \"Ver ficha do usuário\" (l.3198). Os botões \"Editar\" da ficha médica (l.5688) e dos contatos (l.5832) não checam perfil; falta saber se o familiar deve poder editar."
+    },
+    {
+      "id": "FAM-08",
+      "modulo": "Mensagens e LIA",
+      "caso": "Trocar mensagens com a central sobre o pai",
+      "acesso": "parcial",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 6173,
+        "trecho": "const meusThreads = this.messageThreadsRaw.filter(noEscopo);"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Vê só as conversas do próprio grupo. O botão \"Enviar\" do chat (l.7292) não tem ação. O popup \"Nova conversa\" lista contactPool (l.6219), que não é filtrado por grupo, então aparecem pessoas de outros clientes."
+    },
+    {
+      "id": "FAM-09",
+      "modulo": "Mensagens e LIA",
+      "caso": "Tirar dúvidas de uso com a LIA e abrir chamado técnico por ela",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 3870,
+        "trecho": "const base = liaInterno ? this.liaThreadsInternas : this.liaThreadsCliente;"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Bolha da LIA aparece para todos os perfis. O cliente recebe as conversas e as sugestões de cliente (liaThreadsCliente/liaSugestoesCliente). Pela LIA é possível abrir chamado técnico (thread LC-1)."
+    },
+    {
+      "id": "FAM-10",
+      "modulo": "Suporte e comunicados",
+      "caso": "Acompanhar os próprios chamados (Meus chamados)",
+      "acesso": "leitura",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 6422,
+        "trecho": "irMeusTickets: () => this.setState({ showAccountMenu: false, screen: 'suporte', search: { ...s.search, suporte: (this..."
+      },
+      "fonte_tipo": "codigo",
+      "obs": "O menu da conta leva a Suporte com o filtro preenchido pelo nome. Aparecem CH-0410, CH-0408 e CH-0405 (solicitante Renata). Não tem botão de novo chamado (l.7576)."
+    },
+    {
+      "id": "FAM-11",
+      "modulo": "Financeiro",
+      "caso": "Consultar faturas, notas fiscais e o contrato CT-2201 da Família Ramos",
+      "acesso": "leitura",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 4859,
+        "trecho": ": ((this.roleProfiles[s.role] || {}).grupo || 'Família Ramos');"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "\"Faturamento\" fica no menu da conta (l.432). Com fatura vencida aparece \"Pagar agora\" (l.5014), sem ação. A linha da fatura abre no Omie (l.5036)."
+    },
+    {
+      "id": "FAM-12",
+      "modulo": "Financeiro",
+      "caso": "Solicitar o cancelamento do contrato",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "template.html",
+        "linha": 5114,
+        "trecho": "<button sc-camel-on-click=\"{{ abrirCancelamento }}\">Solicitar cancelamento</button>"
+      },
+      "fonte_tipo": "template",
+      "obs": "Aba Contrato do Faturamento. O botão não checa perfil; a conclusão depende da devolução do aparelho. \"Anexar certidão de óbito\" (l.5118) não tem ação."
+    },
+    {
+      "id": "FAM-13",
+      "modulo": "Painel",
+      "caso": "Receber notificações de bem-estar, bateria baixa e atendimento encerrado",
+      "acesso": "leitura",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 3675,
+        "trecho": "{ id: 'c1', titulo: 'Bem-estar agendado', detalhe: 'Ligação de acompanhamento marcada para hoje às 10:15', hora: 'há ..."
+      },
+      "fonte_tipo": "codigo",
+      "obs": "É a lista genérica de cliente. Inclui \"Relatório de uso... em Relatórios\" (l.3677), mas o familiar não tem Relatórios."
+    },
+    {
+      "id": "FAM-14",
+      "modulo": "Configurações",
+      "caso": "Manter os próprios dados, senha e 2FA e ver os dados do grupo",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "template.html",
+        "linha": 5243,
+        "trecho": "<button sc-camel-on-click=\"{{ salvarPerfil }}\" disabled=\"{{ !formValido }}\">Salvar</button>"
+      },
+      "fonte_tipo": "template",
+      "obs": "Meu perfil: dados e endereço com CEP, senha, 2FA, tema e download dos próprios dados (l.5300). Em \"Meu grupo\", \"Transferir\" (l.5502) lista candidatos da Mineração Vale Sul, porque o fallback é fixo (l.4842)."
+    }
+  ],
+  "nao_acessa": [
+    {
+      "o_que": "Conduzir o atendimento: ligar, registrar, encerrar",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 7372,
+        "trecho": "podeAtender: ['admin', 'operador'].includes(s.role),"
+      }
+    },
+    {
+      "o_que": "Agendar uma ligação nova de bem-estar",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 7695,
+        "trecho": "podeAgendarBemEstar: ['admin', 'operador', 'posvenda'].includes(s.role),"
+      }
+    },
+    {
+      "o_que": "Cadastrar usuários ou abrir chamado em Suporte",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 7378,
+        "trecho": "podeCriarUsuario: !s.demoModo && ['admin', 'suporte', 'cliente_b2b_gestor'].includes(s.role),"
+      }
+    },
+    {
+      "o_que": "Editar as recomendações do atendimento",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 8637,
+        "trecho": "podeEditar: ['admin', 'suporte', 'posvenda'].includes(s.role),"
+      }
+    },
+    {
+      "o_que": "Acessar Configurações, Dispositivos e Relatórios",
+      "fonte": {
+        "arquivo": "template.html",
+        "linha": 221,
+        "trecho": "<sc-if value=\"{{ isInternalRole }}\" hint-placeholder-val=\"{{ true }}\">"
+      }
+    }
+  ],
+  "observacoes": [
+    "O \"Convidar familiares\" da tela de espera promete que o familiar convidado acompanha \"sem ver pagamento\" (l.5756). Mesmo assim, o familiar tem \"Faturamento\", porque showBillingMenuItem só exclui admin, operador e suporte (l.5686).",
+    "Dados inconsistentes: nos dispositivos, o EV07B0078 da Família Ramos está com \"Pedro José\" (l.1567), mas os alarmes e a ficha dizem Otávio Ramos. Por isso o painel lista Pedro José e não o pai.",
+    "isFamiliarRole (l.4642) vai para o template, mas nenhuma tela o usa.",
+    "Não há bloqueio de rota: roleNavAllowed só esconde o item do menu (l.3479). Os links do painel abrem telas fora do menu."
+  ]
+}

@@ -1,0 +1,220 @@
+{
+  "perfil": "cliente_novo",
+  "rotulo": "Responsável",
+  "pessoa_exemplo": "Marina Alves",
+  "grupo": "Clientes — famílias",
+  "resumo": "Contratante PF (Família Pacheco) com contrato assinado e aparelho em preparação: vê só a tela de espera, onde agenda o teste guiado e prepara a ativação.",
+  "fonte_perfil": {
+    "arquivo": "app.js",
+    "linha": 189,
+    "trecho": "cliente_novo: { nome: 'Marina Alves', initials: 'MA', label: 'Responsável', parente: 'Dulce Pacheco', grupo: 'Família..."
+  },
+  "menu": [
+    {
+      "tela": "painel",
+      "rotulo": "Painel (tela de espera)"
+    }
+  ],
+  "fonte_menu": {
+    "arquivo": "app.js",
+    "linha": 196,
+    "trecho": "cliente_novo: ['painel'],"
+  },
+  "casos_de_uso": [
+    {
+      "id": "NOV-01",
+      "modulo": "Painel",
+      "caso": "Acompanhar as etapas até o monitoramento ativo: contrato, pagamento, ficha, preparação, envio e teste",
+      "acesso": "leitura",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 5715,
+        "trecho": "const esperaPassos = ["
+      },
+      "fonte_tipo": "codigo",
+      "obs": "A tela painelEspera (l.6365) mostra \"Preparando o monitoramento de Dulce Pacheco\" e a previsão de entrega 23/08 (l.3622)."
+    },
+    {
+      "id": "NOV-02",
+      "modulo": "Painel",
+      "caso": "Escolher se o teste guiado será com a consultora ou com a LIA",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 7636,
+        "trecho": "escolherLia: () => this.setState({ testeCom: 'lia', testeSlot: null }),"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Com a LIA há horários no fim de semana e fora do horário comercial. O disparo entra marcado como teste e não ocupa a fila."
+    },
+    {
+      "id": "NOV-03",
+      "modulo": "Painel",
+      "caso": "Agendar o teste guiado escolhendo e confirmando um horário",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 7648,
+        "trecho": "confirmarTesteFn: () => {"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Horários fixos (l.5733/5737). A agenda da consultora aparece como \"Google Agenda e Kommo\"."
+    },
+    {
+      "id": "NOV-04",
+      "modulo": "Painel",
+      "caso": "Remarcar o teste guiado, no máximo 3 vezes",
+      "acesso": "parcial",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 7658,
+        "trecho": "podeRemarcar: (s.testeRemarcacoes || 0) < 3,"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Depois de 3 remarcações o link some e aparece \"fale com a consultora\"."
+    },
+    {
+      "id": "NOV-05",
+      "modulo": "Usuários e grupos",
+      "caso": "Convidar familiares para acompanhar alarmes e localização",
+      "acesso": "parcial",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 5756,
+        "trecho": "{ titulo: 'Convidar familiares', texto: 'Quem você convidar acompanha os alarmes e a localização, sem ver pagamento.'..."
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Só simula: mostra o aviso \"Convite enviado por e-mail\" e não abre formulário."
+    },
+    {
+      "id": "NOV-06",
+      "modulo": "Usuários e grupos",
+      "caso": "Revisar a ficha do usuário (medicação, contatos, endereços) até o envio do aparelho",
+      "acesso": "parcial",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 5757,
+        "trecho": "{ titulo: 'Revisar a ficha', texto: 'Medicação, contatos e endereços podem ser corrigidos até o envio do aparelho.', ..."
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Só mostra um aviso; a ficha não abre."
+    },
+    {
+      "id": "NOV-07",
+      "modulo": "Suporte e comunicados",
+      "caso": "Conhecer o dispositivo pelo manual: carregar, acionar e o que acontece depois",
+      "acesso": "leitura",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 5758,
+        "trecho": "{ titulo: 'Conhecer o dispositivo', texto: 'Como carregar, como acionar e o que acontece depois que o botão é apertad..."
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Só mostra um aviso."
+    },
+    {
+      "id": "NOV-08",
+      "modulo": "Painel",
+      "caso": "Receber notificações de envio, teste agendado, ficha recebida e pagamento",
+      "acesso": "leitura",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 3668,
+        "trecho": ": s.role === 'cliente_novo' ? ["
+      },
+      "fonte_tipo": "codigo",
+      "obs": "É a lista própria do cliente_novo (l.3669-3673)."
+    },
+    {
+      "id": "NOV-09",
+      "modulo": "Financeiro",
+      "caso": "Consultar a primeira fatura paga e o contrato CT-2410",
+      "acesso": "leitura",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 4862,
+        "trecho": "const fonteFaturas = s.role === 'cliente_novo'"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Uma fatura só (FT-4501, Paga). Contrato da Família Pacheco, R$ 199,00 por mês."
+    },
+    {
+      "id": "NOV-10",
+      "modulo": "Financeiro",
+      "caso": "Solicitar o cancelamento antes da ativação",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "template.html",
+        "linha": 5114,
+        "trecho": "<button sc-camel-on-click=\"{{ abrirCancelamento }}\">Solicitar cancelamento</button>"
+      },
+      "fonte_tipo": "template",
+      "obs": "Aba Contrato do Faturamento. O botão não checa perfil; a conclusão depende da devolução do aparelho. \"Anexar certidão de óbito\" (l.5118) não tem ação."
+    },
+    {
+      "id": "NOV-11",
+      "modulo": "Configurações",
+      "caso": "Manter os próprios dados e os dados do grupo Família Pacheco",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "template.html",
+        "linha": 5130,
+        "trecho": "<button sc-camel-on-click=\"{{ setPerfilTab.grupo }}\">Meu grupo</button>"
+      },
+      "fonte_tipo": "template",
+      "obs": "Aba \"Meu grupo\" aparece porque o perfil tem grupo (l.4981). Meu perfil: dados e endereço com CEP, senha, 2FA, tema e download dos próprios dados (l.5300)."
+    },
+    {
+      "id": "NOV-12",
+      "modulo": "Mensagens e LIA",
+      "caso": "Tirar dúvidas com a LIA durante a espera",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "template.html",
+        "linha": 12698,
+        "trecho": "<div sc-camel-on-mouse-down=\"{{ liaDragStart }}\" sc-camel-on-click=\"{{ liaMaybeToggle }}\" title=\"{{ liaBubbleTitle }}\">"
+      },
+      "fonte_tipo": "template",
+      "obs": "Bolha da LIA aparece para todos os perfis. O cliente recebe as conversas e as sugestões de cliente (liaThreadsCliente/liaSugestoesCliente). Pela LIA é possível abrir chamado técnico (thread LC-1)."
+    }
+  ],
+  "nao_acessa": [
+    {
+      "o_que": "Ver Alarmes, Atendimentos, Bem-estar e Mensagens pelo menu",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 196,
+        "trecho": "cliente_novo: ['painel'],"
+      }
+    },
+    {
+      "o_que": "Ver o painel padrão do cliente",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 6363,
+        "trecho": "painelCliente: s.screen === 'painel' && !isInternalRole && s.role !== 'cliente_novo',"
+      }
+    },
+    {
+      "o_que": "Conduzir atendimento",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 7372,
+        "trecho": "podeAtender: ['admin', 'operador'].includes(s.role),"
+      }
+    },
+    {
+      "o_que": "Abrir chamado em Suporte",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 7378,
+        "trecho": "podeCriarUsuario: !s.demoModo && ['admin', 'suporte', 'cliente_b2b_gestor'].includes(s.role),"
+      }
+    }
+  ],
+  "observacoes": [
+    "As notificações contradizem a linha do tempo: \"Equipamento a caminho / saiu para entrega\" (l.3669) enquanto a etapa atual é \"Preparação do equipamento\" (l.5719); \"Faltam 4 seções\" (l.3671) enquanto a ficha tem \"10 seções preenchidas\" (l.5718); o teste \"na quinta às 10:00\" (l.3670) não está entre os horários oferecidos.",
+    "Os três atalhos da espera (convidar, revisar ficha, manual) só mostram aviso. Na proposta, são fluxos a especificar.",
+    "O ícone de Mensagens no cabeçalho aparece mesmo sem \"mensagens\" em roleNavAllowed (l.196)."
+  ]
+}

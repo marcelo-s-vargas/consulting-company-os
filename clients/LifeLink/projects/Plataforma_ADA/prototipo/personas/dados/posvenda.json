@@ -1,0 +1,406 @@
+{
+  "perfil": "posvenda",
+  "rotulo": "Pós-venda",
+  "pessoa_exemplo": "Diego Moreira",
+  "grupo": "Equipe interna",
+  "resumo": "Faz o relacionamento com a carteira depois da venda: cadastra e mantém usuários, conduz a ativação PF/PJ e o bem-estar, registra movimentações de equipamento, consulta o financeiro e acompanha os alarmes sem atendê-los.",
+  "fonte_perfil": {
+    "arquivo": "app.js",
+    "linha": 184,
+    "trecho": "posvenda: { nome: 'Diego Moreira', initials: 'DM', label: 'Pós-venda' },"
+  },
+  "menu": [
+    {
+      "tela": "painel",
+      "rotulo": "Painel"
+    },
+    {
+      "tela": "alarmes",
+      "rotulo": "Alarmes"
+    },
+    {
+      "tela": "atendimento",
+      "rotulo": "Atendimentos"
+    },
+    {
+      "tela": "bemEstar",
+      "rotulo": "Bem-estar"
+    },
+    {
+      "tela": "suporte",
+      "rotulo": "Suporte"
+    },
+    {
+      "tela": "usuarios",
+      "rotulo": "Usuários"
+    },
+    {
+      "tela": "clientes",
+      "rotulo": "Clientes"
+    },
+    {
+      "tela": "dispositivos",
+      "rotulo": "Dispositivos"
+    },
+    {
+      "tela": "mobilizacoes",
+      "rotulo": "Movimentações"
+    },
+    {
+      "tela": "configuracoes",
+      "rotulo": "Configurações"
+    }
+  ],
+  "fonte_menu": {
+    "arquivo": "app.js",
+    "linha": 207,
+    "trecho": "posvenda: ['painel', 'alarmes', 'atendimento', 'bemEstar', 'suporte', 'usuarios', 'clientes', 'dispositivos',"
+  },
+  "casos_de_uso": [
+    {
+      "id": "POS-01",
+      "modulo": "Painel",
+      "caso": "Acompanhar o painel operacional (atendimentos, emergências, dispositivos em campo e mapa)",
+      "acesso": "leitura",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 6362,
+        "trecho": "painel: s.screen === 'painel' && isInternalRole,"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Mesmo painel dos demais internos; sem o bloco de técnicos, que é só de admin/suporte (template l.597)."
+    },
+    {
+      "id": "POS-02",
+      "modulo": "Alarmes e atendimento",
+      "caso": "Acompanhar a fila de alarmes e a lista de atendimentos, abrindo cada caso só para leitura",
+      "acesso": "leitura",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 3703,
+        "trecho": "(['admin', 'operador'].includes(s.role) ? 'Iniciar atendimento' : 'Ver atendimento')"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "O caso abre com o aviso \"Você está acompanhando este atendimento\" (template l.4102) e sem as ações de voz e plano (podeAtender, l.7372). Isso contraria a matriz, que marca Pós-venda em \"Atender e encerrar alarme\" (l.1070)."
+    },
+    {
+      "id": "POS-03",
+      "modulo": "Alarmes e atendimento",
+      "caso": "Editar as recomendações de atendimento do cliente (como atender, quem acionar, canal preferido)",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 8637,
+        "trecho": "podeEditar: ['admin', 'suporte', 'posvenda'].includes(s.role),"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Link \"Editar\" no bloco Recomendações do atendimento (template l.4364). Ao salvar, fica visível a quem atender o grupo (l.8640)."
+    },
+    {
+      "id": "POS-04",
+      "modulo": "Bem-estar",
+      "caso": "Agendar nova chamada de bem-estar para um usuário monitorado (dia, janela, frequência)",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 7695,
+        "trecho": "podeAgendarBemEstar: ['admin', 'operador', 'posvenda'].includes(s.role),"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Botão \"+\" na tela Bem-estar (template l.3852)."
+    },
+    {
+      "id": "POS-05",
+      "modulo": "Bem-estar",
+      "caso": "Conduzir a chamada de bem-estar (roteiro e desfecho), reagendar ou passar para a LIA",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 6042,
+        "trecho": "abrir: () => this.abrirChamadaBemEstar(c.id),"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Menu da linha: Iniciar chamada/Ver registro, Passar para a LIA, Reagendar (template l.4040-4043). Sem regra de perfil. A matriz dá \"Conduzir bem-estar\" a Pós-venda (l.1071)."
+    },
+    {
+      "id": "POS-06",
+      "modulo": "Suporte e comunicados",
+      "caso": "Consultar os chamados de suporte e abrir a ficha do chamado ou do dispositivo",
+      "acesso": "leitura",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 6574,
+        "trecho": "setSupTab: { tickets: () => this.setState({ supTab: 'tickets' }),"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Não abre chamado novo (ver nao_acessa). \"Atribuir responsável\", \"Responder solicitante\" e \"Marcar como resolvido\" aparecem no menu sem ação."
+    },
+    {
+      "id": "POS-07",
+      "modulo": "Suporte e comunicados",
+      "caso": "Publicar comunicado aos clientes (canais e agendamento)",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "template.html",
+        "linha": 7494,
+        "trecho": "<button sc-camel-on-click=\"{{ abrirNovoComunicado }}\" title=\"Novo comunicado\">+</button>"
+      },
+      "fonte_tipo": "template",
+      "obs": "Aba Comunicados só para perfis internos (template l.7388). Abrir o formulário não depende do perfil (app.js l.6600)."
+    },
+    {
+      "id": "POS-08",
+      "modulo": "Usuários e grupos",
+      "caso": "Cadastrar usuário do cliente (monitorado, familiar, contato, gestor ou inspetor)",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 7787,
+        "trecho": ": ['admin', 'suporte', 'posvenda', 'cliente_b2b_gestor'].includes(s.role)),"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Botão \"+\" em Usuários (template l.1524) e \"Novo usuário\" na ficha do cliente (template l.2775). Coerente com a matriz (l.1076)."
+    },
+    {
+      "id": "POS-09",
+      "modulo": "Usuários e grupos",
+      "caso": "Completar a ficha do usuário (dados, ficha médica, contatos) e ajustar parâmetros e preferências de aviso",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 7037,
+        "trecho": "openFichaMedica: () => this.setState({ showFichaMedica: true, showUserEdit: false }),"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Botões \"Editar\" da ficha (template l.5688, l.5744) e itens \"Parâmetros do usuário\"/\"Preferências de aviso\" do menu da linha (template l.1720, l.1723). Sem regra de perfil."
+    },
+    {
+      "id": "POS-10",
+      "modulo": "Usuários e grupos",
+      "caso": "Inativar o acesso de um usuário (reversível), com motivo",
+      "acesso": "parcial",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 1293,
+        "trecho": "quem: bloqueado ? 'Somente Administração. Seu perfil não executa esta operação.'"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Em \"Encerrar registro…\" (template l.1725) o pós-venda inativa. Anonimizar e Excluir aparecem bloqueados (o.confirma && !ehAdmin, l.1288). O texto cita \"Gestor, Supervisora com permissão, Pós-venda e Administração\"."
+    },
+    {
+      "id": "POS-11",
+      "modulo": "Usuários e grupos",
+      "caso": "Convidar acesso para pessoas do cliente a partir da ficha do cliente",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 7762,
+        "trecho": "abrirConvite: () => { if (s.demoModo) return; this.setState({ cvAberto: true, openUserMenu: null }); },"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Botão \"Convidar acesso\" na ficha do cliente (template l.2774). Só bloqueia no modo demonstração."
+    },
+    {
+      "id": "POS-12",
+      "modulo": "Clientes e contratos",
+      "caso": "Filtrar a lista de clientes pela própria carteira (\"Meus clientes\") ou ver todos",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 5159,
+        "trecho": "const soMinha = (s.cliFiltro || 'Meus clientes') === 'Meus clientes' && ['comercial', 'posvenda'].includes(s.role);"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Carteira do Diego: Residencial Vida Plena e Família Maria Silva (app.js l.887-890). A coluna financeira mostra a situação de cada cliente (l.5143)."
+    },
+    {
+      "id": "POS-13",
+      "modulo": "Clientes e contratos",
+      "caso": "Abrir a ficha do cliente e acompanhar etapa, licenças, contrato, cobrança e histórico",
+      "acesso": "leitura",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 5154,
+        "trecho": "abrirFicha: () => { this.setState({ clienteAberto: g.nome }); this.setScreen('clienteFicha'); },"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "A ficha não diferencia perfil. Também mostra o link \"Lançar ou editar contrato\" (ver observações)."
+    },
+    {
+      "id": "POS-14",
+      "modulo": "Clientes e contratos",
+      "caso": "Conduzir a ativação PF: puxar dados do Kommo, reenviar contrato, consultar cobrança, cobrar ficha e avançar etapas até o teste guiado",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 5923,
+        "trecho": "acordo: [{ l: 'Puxar dados do Kommo', p: true,"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Entra pela linha do usuário \"Em ativação\" > \"Ver ativação\" (app.js l.4790; template l.1716), que só aparece para internos (l.4741). Etapas e donos em l.485-495. As ações não verificam perfil (botões template l.10726)."
+    },
+    {
+      "id": "POS-15",
+      "modulo": "Clientes e contratos",
+      "caso": "Conduzir a ativação PJ: análise técnica, perfil de testes, pedido/OS, contrato, importação de fichas e liberação do envio",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 5845,
+        "trecho": "fichas: [{ l: 'Importar planilha de fichas', p: true, fn: () => aviso('Planilha importada · 8 fichas preenchidas') },"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Aba \"Pessoa jurídica\" na tela de ativação (template l.3701). Permite \"Enviar sem ficha completa\" registrando exceção (l.5847-5849). Etapas e donos (Comercial, Suporte, Jurídico, Logística, Cliente) em l.497-508."
+    },
+    {
+      "id": "POS-16",
+      "modulo": "Financeiro",
+      "caso": "Consultar as faturas e o contrato de qualquer cliente da carteira (somente leitura; abre fatura e NF no Omie)",
+      "acesso": "leitura",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 4855,
+        "trecho": "const finPosVenda = s.role === 'posvenda';"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Seletor \"Carteira de clientes\" com o aviso \"Consulta em leitura\" (template l.4983-4984) e abertura no ERP (l.4872). Acesso pelo item \"Faturamento\" do menu da conta; \"financeiro\" está no roleNavAllowed (l.207)."
+    },
+    {
+      "id": "POS-17",
+      "modulo": "Financeiro",
+      "caso": "Decidir se a medição do cliente expõe os dispositivos sem uso",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 5155,
+        "trecho": "toggleExpor: () => this.setState({ exporSemUso: { ...s.exporSemUso, [g.nome]: !expor } }),"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Chave na linha expandida do cliente (template l.2072). O pós-venda não chega à aba Medição de Relatórios para ver o efeito."
+    },
+    {
+      "id": "POS-18",
+      "modulo": "Dispositivos",
+      "caso": "Consultar dispositivos em campo e alterar situação, parâmetros ou enviar comando",
+      "acesso": "parcial",
+      "fonte": {
+        "arquivo": "template.html",
+        "linha": 917,
+        "trecho": "<div sc-camel-on-click=\"{{ d.openStatusPicker }}\">Alterar situação</div>"
+      },
+      "fonte_tipo": "template",
+      "obs": "Lista sem estoque (app.js l.3778) e sem cadastro (podeCadastrar, l.7375). O menu da linha não tem regra de perfil e permite marcar Perdido/Baixado (l.1970), embora a matriz negue \"Dar baixa em dispositivo\" ao Pós-venda (l.1074)."
+    },
+    {
+      "id": "POS-19",
+      "modulo": "Movimentações",
+      "caso": "Registrar movimentação de equipamento (mobilização, troca em campo ou reposição de acessório) e alterar a situação",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 7789,
+        "trecho": "abrirNovaMobilizacao: () => this.abrirNovoRegistro('mobilizacao'),"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Botão \"+\" na aba Movimentações (template l.6628); formulário com dispositivo, tipo, grupo de destino, transportadora, rastreio e previsão (l.651-659). A matriz dá \"Abrir mobilização\" a Pós-venda (l.1072)."
+    },
+    {
+      "id": "POS-20",
+      "modulo": "Movimentações",
+      "caso": "Abrir solicitação de retirada e emitir laudo de retorno do equipamento recebido",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 7388,
+        "trecho": "openDesmobForm: () => this.setState({ showDesmobForm: true }),"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Aba Solicitações (template l.6474, l.6631). O laudo só é liberado com o item \"Recebido\" (l.5338; template l.7098). \"Aprovar retirada\" e \"Recusar pedido\" aparecem sem ação."
+    },
+    {
+      "id": "POS-21",
+      "modulo": "Mensagens e LIA",
+      "caso": "Trocar mensagens e usar a LIA nas conversas internas",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 3867,
+        "trecho": "const liaInterno = ['admin', 'operador', 'suporte', 'comercial', 'posvenda'].includes(s.role);"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "\"mensagens\" está no roleNavAllowed do pós-venda (l.207), mas a entrada é o ícone do cabeçalho (template l.373), não o menu lateral."
+    },
+    {
+      "id": "POS-22",
+      "modulo": "Configurações",
+      "caso": "Consultar as regras de acesso por função e ligar o modo demonstração",
+      "acesso": "parcial",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 1085,
+        "trecho": "editavel: ehAdmin,"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Regras em leitura (só Administração edita). O interruptor do modo demonstração (l.1396) também está disponível."
+    }
+  ],
+  "nao_acessa": [
+    {
+      "o_que": "Assumir e encerrar alarme (atendimento fica em leitura)",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 7372,
+        "trecho": "podeAtender: ['admin', 'operador'].includes(s.role),"
+      }
+    },
+    {
+      "o_que": "Criar cliente (o \"+\" de Clientes é só de admin e comercial)",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 7786,
+        "trecho": "? ['admin', 'comercial'].includes(s.role)"
+      }
+    },
+    {
+      "o_que": "Cadastrar dispositivo, SIM card ou acessório",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 7375,
+        "trecho": "podeCadastrar: ['admin', 'suporte'].includes(s.role),"
+      }
+    },
+    {
+      "o_que": "Abrir chamado de suporte (botão usa a flag podeCriarUsuario, sem posvenda)",
+      "fonte": {
+        "arquivo": "template.html",
+        "linha": 7576,
+        "trecho": "<sc-if value=\"{{ podeCriarUsuario }}\" hint-placeholder-val=\"{{ true }}\">"
+      }
+    },
+    {
+      "o_que": "Anonimizar ou excluir registro de usuário",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 1288,
+        "trecho": "const bloqueado = o.confirma && !ehAdmin;"
+      }
+    },
+    {
+      "o_que": "Relatórios (inclusive a aba Medição), Operadores e Auditoria",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 207,
+        "trecho": "'dispositivos', 'mobilizacoes', 'financeiro', 'mensagens'],"
+      }
+    }
+  ],
+  "observacoes": [
+    "Conflito entre a matriz de regras e o código: a matriz dá a Pós-venda \"Atender e encerrar alarme\" (app.js l.1070), mas podeAtender (l.7372) não inclui posvenda. Decidir qual vale.",
+    "A matriz dá a Pós-venda \"Consultar financeiro e medição\" (l.1078), mas sem Relatórios no menu ele não chega à aba Medição. No Faturamento, a tela diz \"Consulta em leitura\", porém \"Solicitar cancelamento\" e \"Pagar agora\" aparecem sem regra (template l.5114). A flag finSomenteLeitura (l.7874) não é usada.",
+    "As ações da ativação PF/PJ não checam perfil: o pós-venda pode marcar \"pago\" (etapa do Financeiro), \"entregue\" (Logística) ou \"contrato assinado\" (Jurídico). É preciso definir quem avança cada etapa.",
+    "O link \"Lançar ou editar contrato\" da ficha do cliente (template l.2846) não tem regra, então o pós-venda entra no assistente de contrato, embora a matriz reserve \"Criar cliente e lançar contrato\" a Vendas (l.1075).",
+    "A flag podeCriarUsuario controla o botão de novo chamado (template l.7576). O pós-venda cadastra usuário (l.7787), mas não abre chamado: provável reuso indevido da flag.",
+    "Diego está de férias nos dados da equipe (l.789), coberto por Letícia (ausencias, l.894). Mesmo assim, o filtro \"Meus clientes\" (l.5159) não passa a carteira dele para a substituta. O \"Responsável comercial\" da ficha está fixo em Letícia (l.1503).",
+    "Em Configurações não há filtro por perfil: o pós-venda vê o \"+\" de nova pessoa na equipe (l.1424) e pode realocar carteiras (l.986), embora \"Criar e inativar login da equipe\" seja exclusivo da Administração (l.1104)."
+  ]
+}

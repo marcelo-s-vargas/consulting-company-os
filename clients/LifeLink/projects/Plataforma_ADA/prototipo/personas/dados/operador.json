@@ -1,0 +1,386 @@
+{
+  "perfil": "operador",
+  "rotulo": "Monitoramento",
+  "pessoa_exemplo": "Camila Duarte",
+  "grupo": "Equipe interna",
+  "resumo": "Operadora da central: entra em plantão, recebe e conduz alarmes até o encerramento (ligações, socorro, supervisão, LIA) e faz as chamadas de bem-estar.",
+  "fonte_perfil": {
+    "arquivo": "app.js",
+    "linha": 181,
+    "trecho": "operador: { nome: 'Camila Duarte', initials: 'CD', label: 'Monitoramento' },"
+  },
+  "menu": [
+    {
+      "tela": "painel",
+      "rotulo": "Painel"
+    },
+    {
+      "tela": "alarmes",
+      "rotulo": "Alarmes"
+    },
+    {
+      "tela": "atendimento",
+      "rotulo": "Atendimentos"
+    },
+    {
+      "tela": "bemEstar",
+      "rotulo": "Bem-estar"
+    },
+    {
+      "tela": "configuracoes",
+      "rotulo": "Configurações"
+    }
+  ],
+  "fonte_menu": {
+    "arquivo": "app.js",
+    "linha": 204,
+    "trecho": "operador: ['painel', 'alarmes', 'atendimento', 'bemEstar'],"
+  },
+  "casos_de_uso": [
+    {
+      "id": "OPE-01",
+      "modulo": "Painel",
+      "caso": "Acompanhar emergências em atendimento/novas e o mapa de dispositivos ativos no painel",
+      "acesso": "leitura",
+      "fonte": {
+        "arquivo": "template.html",
+        "linha": 648,
+        "trecho": "<sc-if value=\"{{ !isMaster }}\" hint-placeholder-val=\"{{ false }}\">"
+      },
+      "fonte_tipo": "template",
+      "obs": "Painel interno (is.painel, app.js l.6362). Operador não é isMaster, então vê o cartão \"Dispositivos ativos · Ver mapa\" em vez do painel de Técnicos."
+    },
+    {
+      "id": "OPE-02",
+      "modulo": "Alarmes e atendimento",
+      "caso": "Entrar e sair do plantão para passar a receber (ou deixar de receber) alarmes",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 6411,
+        "trecho": "podeEntrarEmPlantao: ['admin', 'operador'].includes(s.role),"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Chave no menu da conta (template l.435). Sair do plantão pede confirmação; casos já atribuídos continuam abertos (app.js l.6912)."
+    },
+    {
+      "id": "OPE-03",
+      "modulo": "Alarmes e atendimento",
+      "caso": "Receber o aviso de novo alarme (com som e opção de silenciar) e aceitar o atendimento",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 5711,
+        "trecho": "const incomingAlarm = (s.operatorAvailable && !s.incomingAlarmDismissed) ? this.alarmsData[1] : null;"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Só aparece com plantão ativo. Botão \"Aceitar atendimento\" no template l.484 leva direto à tela de atendimento."
+    },
+    {
+      "id": "OPE-04",
+      "modulo": "Alarmes e atendimento",
+      "caso": "Consultar a fila de alarmes (triagem da LIA, bateria, sinal) e iniciar o atendimento",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 3703,
+        "trecho": "startLabel: a.triagem === 'Resolvido' ? 'Resolvido' : (['admin', 'operador'].includes(s.role) ? 'Iniciar atendimento' :"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Para os outros perfis o mesmo botão vira \"Ver atendimento\". Ações em massa \"Atribuir responsável\" e \"Encerrar em massa\" aparecem sem ação ligada (template l.3011-3012)."
+    },
+    {
+      "id": "OPE-05",
+      "modulo": "Alarmes e atendimento",
+      "caso": "Ligar para o usuário, contatos de emergência e contatos extras do caso pelo discador da plataforma",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 8692,
+        "trecho": "compartilharFeito: 'Chamando ' + quem + ' · ' + numero + ' · registrado no histórico do caso',"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Bloco de ligações só aparece com podeAtender (app.js l.7372; template l.4440). Cada chamada vira observação no histórico do caso."
+    },
+    {
+      "id": "OPE-06",
+      "modulo": "Alarmes e atendimento",
+      "caso": "Revelar os números mascarados dos contatos, com justificativa obrigatória para encerrar",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 8434,
+        "trecho": "compartilharFeito: 'Números revelados · supervisão notificada e registro na auditoria' }),"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Números ficam mascarados por padrão. Com números revelados, encerrar exige justificativa de pelo menos 10 caracteres (app.js l.8620)."
+    },
+    {
+      "id": "OPE-07",
+      "modulo": "Alarmes e atendimento",
+      "caso": "Abrir canal de voz gravado com o dispositivo e enviar comandos remotos (localizar, tocar, viva-voz, ler bateria, reiniciar)",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 8428,
+        "trecho": "compartilharFeito: on ? 'Canal de voz encerrado · gravação anexada ao caso' : 'Canal de voz aberto com o dispositivo"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Lista de comandos em app.js l.8752; envio em l.8783. Existe atalho \"pedir à LIA\" que sugere o comando conforme o tipo de alarme (l.8786)."
+    },
+    {
+      "id": "OPE-08",
+      "modulo": "Alarmes e atendimento",
+      "caso": "Executar o plano de ação do usuário, marcando cada etapa como feita ou não feita",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "template.html",
+        "linha": 4280,
+        "trecho": "<button sc-camel-on-click=\"{{ planoResumo.marcarFeito }}\" style-hover=\"background:#089433\">Feito</button>"
+      },
+      "fonte_tipo": "template",
+      "obs": "Dentro de sc-if podeAtender (template l.4270). A regra \"Ler ficha médica e plano de ação\" vale para todas as funções (app.js l.1077)."
+    },
+    {
+      "id": "OPE-09",
+      "modulo": "Alarmes e atendimento",
+      "caso": "Mobilizar socorro: acionar SAMU/convênio e rede de apoio, ver pontos de emergência próximos e traçar rota",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 8663,
+        "trecho": "if (u.convenio) base.push({ label: u.convenio + ' · ' + fone(numDe(u.convenio)), quem: u.convenio, tom: 'alerta' });"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "O convênio/SAMU entra como contato de alerta na lista de ligações. Mapa do caso traz hospitais, UPA, bombeiros e polícia (app.js l.6403) e botão \"Traçar rota deste endereço\" (template l.12519). Não abre registro em Movimentações: lá \"mobilização\" é envio de equipamento."
+    },
+    {
+      "id": "OPE-10",
+      "modulo": "Alarmes e atendimento",
+      "caso": "Pedir apoio à supervisão durante o atendimento, com motivo",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 8544,
+        "trecho": "compartilharFeito: 'Supervisão avisada · ' + (s.supMotivo || 'mensagem enviada'),"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Sem checagem de perfil; o pedido entra nas observações do caso."
+    },
+    {
+      "id": "OPE-11",
+      "modulo": "Alarmes e atendimento",
+      "caso": "Registrar problema técnico do dispositivo (sem áudio, GPS, bateria...) e abrir chamado para o suporte",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 8741,
+        "trecho": "compartilharFeito: 'Chamado técnico aberto · ' + (s.tecTipo || 'problema no dispositivo'),"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "É o único caminho do operador para abrir chamado: na tela Suporte o botão \"+\" exige podeCriarUsuario (app.js l.7378)."
+    },
+    {
+      "id": "OPE-12",
+      "modulo": "Alarmes e atendimento",
+      "caso": "Programar recontato com contagem regressiva e ser lembrado quando o prazo vencer",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "template.html",
+        "linha": 4155,
+        "trecho": "<button sc-camel-on-click=\"{{ recontato.iniciar }}\">Iniciar contagem</button>"
+      },
+      "fonte_tipo": "template",
+      "obs": "Dentro de sc-if podeAtender (template l.4124). Fora da tela aparece o alerta \"Hora de ligar de novo\" (template l.455)."
+    },
+    {
+      "id": "OPE-13",
+      "modulo": "Alarmes e atendimento",
+      "caso": "Transferir o atendimento para outra operadora",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "template.html",
+        "linha": 4256,
+        "trecho": "<span sc-camel-on-click=\"{{ toggleSwapOperator }}\">Trocar</span>"
+      },
+      "fonte_tipo": "template",
+      "obs": "Sem checagem de perfil na troca (app.js l.6157 swapOperatorTo)."
+    },
+    {
+      "id": "OPE-14",
+      "modulo": "Alarmes e atendimento",
+      "caso": "Encerrar o atendimento com desfecho e confirmação de segurança, e reabrir se preciso",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 8440,
+        "trecho": "podeEncerrarAqui: !casoEncerrado && !!(this.state.role === 'admin' || this.state.role === 'operador' || this.state.role"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Desfechos em app.js l.3012-3014. Encerrar só com a caixa \"Confirmo que a pessoa está em segurança\" (template l.12583). Desfecho com Ambulância/Bombeiros sugere chamada de bem-estar no dia seguinte pelo pós-venda (l.8564). Reabrir: app.js l.8624."
+    },
+    {
+      "id": "OPE-15",
+      "modulo": "Alarmes e atendimento",
+      "caso": "Consultar o histórico de atendimentos e abrir a ficha de cada um",
+      "acesso": "leitura",
+      "fonte": {
+        "arquivo": "template.html",
+        "linha": 3516,
+        "trecho": "<div sc-camel-on-click=\"{{ at.openFn }}\">Ver ficha do atendimento</div>"
+      },
+      "fonte_tipo": "template",
+      "obs": "Item \"Atendimentos\" do menu leva a atendimentosList (app.js l.3485). \"Atribuir operador\" e \"Encerrar em massa\" existem sem ação ligada (template l.3336-3337)."
+    },
+    {
+      "id": "OPE-16",
+      "modulo": "Alarmes e atendimento",
+      "caso": "Ler as recomendações do cliente para o atendimento (como atender, quem acionar primeiro)",
+      "acesso": "leitura",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 8637,
+        "trecho": "podeEditar: ['admin', 'suporte', 'posvenda'].includes(s.role),"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Operador lê a recomendação, mas o link \"Editar\" (template l.4364) só aparece para admin, suporte e pós-venda."
+    },
+    {
+      "id": "OPE-17",
+      "modulo": "Bem-estar",
+      "caso": "Agendar nova chamada de bem-estar para um usuário monitorado (dia, janela, frequência)",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 7695,
+        "trecho": "podeAgendarBemEstar: ['admin', 'operador', 'posvenda'].includes(s.role),"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Botão \"+\" no template l.3852."
+    },
+    {
+      "id": "OPE-18",
+      "modulo": "Bem-estar",
+      "caso": "Conduzir a chamada de bem-estar e registrar o desfecho, ou reagendar",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "template.html",
+        "linha": 10872,
+        "trecho": "<button sc-camel-on-click=\"{{ bemEstarCall.registrarFn }}\" disabled=\"{{ !bemEstarCall.temDesfecho }}\">Registrar chamada"
+      },
+      "fonte_tipo": "template",
+      "obs": "Tela no menu do operador (app.js l.204). Reagendar no menu da linha (app.js l.6048). Matriz: \"Conduzir bem-estar\" = Monitoramento (l.1071)."
+    },
+    {
+      "id": "OPE-19",
+      "modulo": "Bem-estar",
+      "caso": "Passar uma chamada de bem-estar para a LIA conduzir",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 6049,
+        "trecho": "passarParaLia: () => this.setState({ bemEstarMenu: null, bemEstarStatus: { ...(s.bemEstarStatus || {}), [c.id]: 'Conduzi"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "O status vira \"Conduzida pela LIA\"."
+    },
+    {
+      "id": "OPE-20",
+      "modulo": "Mensagens e LIA",
+      "caso": "Pedir apoio à LIA para conduzir o atendimento, com o contexto do caso já carregado",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 6712,
+        "trecho": "liaContextoCaso: s.screen === 'atendimento' && liaInterno && !(s.liaSugeridoPara || {})[this.casoDemo.id] ? {"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "A LIA puxa ficha médica e plano de ação. Sugestões internas incluem \"Resuma os atendimentos do meu plantão\" (app.js l.2118-2122)."
+    },
+    {
+      "id": "OPE-21",
+      "modulo": "Mensagens e LIA",
+      "caso": "Conversar por chat com o contato do caso a partir do atendimento",
+      "acesso": "total",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 6155,
+        "trecho": "const openCaseChat = () => { this.setState({ openHeaderMenu: null, mensagensSelected: 't4', readThreads: { ...s.readThre"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Leva à tela Mensagens, que não está no roleNavAllowed do operador; o ícone de mensagens do cabeçalho não tem condição de perfil (template l.373)."
+    },
+    {
+      "id": "OPE-22",
+      "modulo": "Configurações",
+      "caso": "Consultar as regras de acesso por função e as demais seções de configuração",
+      "acesso": "parcial",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 3501,
+        "trecho": "this._navOrdem = ordemNav.filter(k => k === 'configuracoes' ? ehInterno : (!navPermitido || navPermitido.includes(k)));"
+      },
+      "fonte_tipo": "codigo",
+      "obs": "Configurações aparece para todo perfil interno. Regras de acesso são só leitura fora da Administração (app.js l.1085), mas as outras seções não checam perfil (ver observações)."
+    }
+  ],
+  "nao_acessa": [
+    {
+      "o_que": "Cadastrar ou editar dispositivos (botão \"+\" de Dispositivos)",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 7375,
+        "trecho": "podeCadastrar: ['admin', 'suporte'].includes(s.role),"
+      }
+    },
+    {
+      "o_que": "Editar as recomendações de atendimento do cliente",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 8637,
+        "trecho": "podeEditar: ['admin', 'suporte', 'posvenda'].includes(s.role),"
+      }
+    },
+    {
+      "o_que": "Abrir chamado pela tela Suporte (só pelo atendimento)",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 7378,
+        "trecho": "podeCriarUsuario: !s.demoModo && ['admin', 'suporte', 'cliente_b2b_gestor'].includes(s.role),"
+      }
+    },
+    {
+      "o_que": "Ver Faturamento no menu da conta",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 5686,
+        "trecho": "const showBillingMenuItem = !['admin', 'operador', 'suporte'].includes(s.role);"
+      }
+    },
+    {
+      "o_que": "Ler auditoria (fora do menu e negado na matriz de regras)",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 1079,
+        "trecho": "'Ler auditoria': [0, 1, 0, 0, 1],"
+      }
+    },
+    {
+      "o_que": "Movimentações, Usuários, Clientes, Dispositivos, Relatórios e Operadores/escala no menu",
+      "fonte": {
+        "arquivo": "app.js",
+        "linha": 204,
+        "trecho": "operador: ['painel', 'alarmes', 'atendimento', 'bemEstar'],"
+      }
+    }
+  ],
+  "observacoes": [
+    "A matriz de regras dá \"Abrir mobilização\" ao Monitoramento (app.js l.1072), mas a tela Movimentações não está no menu do operador (l.204). No fluxo de alarme, \"mobilizar\" é acionar SAMU/convênio/família por ligação e registrar o desfecho \"Ambulância acionada\"/\"Bombeiros acionados\" (l.3013). Vale decidir na proposta se mobilizar socorro gera um registro próprio.",
+    "podeAbrirAuditoria e podeAbrirCasoNovo incluem operador (app.js l.6645 e l.6667), mas auditoria não está no menu dele e a matriz nega \"Ler auditoria\" ao Monitoramento (l.1079). podeAbrirAuditoria nem é usado no template.",
+    "setScreen (app.js l.3071) não checa perfil. A partir do alarme o operador abre \"Ver ficha do dispositivo\" (template l.3200), e lá \"Editar dispositivo\" e \"Alterar situação\" (template l.6150-6151) aparecem sem checar perfil, o que contradiz podeCadastrar/podeEditar (l.7375-7376).",
+    "\"Meus chamados\" no menu da conta (app.js l.6422) leva qualquer perfil à tela Suporte, fora do menu do operador. Lá aparece a aba Comunicados com \"+ Novo comunicado\" para qualquer perfil interno (template l.7388 e l.7494).",
+    "Configurações fica aberta a todo interno (app.js l.3501), com \"+ Nova pessoa na equipe\" (template l.2415) sem checar perfil. Isso contradiz \"Criar e inativar login da equipe\", restrito à Administração (l.1104).",
+    "Revelar números notifica a supervisão e registra na auditoria. Se os números foram revelados, encerrar exige justificativa, e o tempo deixa de contar na métrica de atendimento (app.js l.8434 e l.8620-8622). Isso é regra de negócio de LGPD e SLA para a proposta.",
+    "Ações em massa nas listas de Alarmes, Atendimentos e Bem-estar (\"Atribuir\", \"Encerrar em massa\", \"Reagendar em massa\") são só visuais, sem handler."
+  ]
+}

@@ -1,0 +1,127 @@
+/* Design tokens — Plataforma Massalas
+   Brand: extraídos de massalas.com.br (23/10/2026). Semantic/component: propostos.
+   Contrastes documentados em docs/discovery/DESIGN_TOKEN_INVENTORY.md */
+:root {
+  /* brand */
+  --msl-petroleo: #1f4242;
+  --msl-lima: #bdf567;
+  --msl-laranja: #ff6f00;
+  --msl-marrom: #773f3f;
+  --msl-branco: #ffffff;
+  --msl-cinza-3: #ccd1d7;
+  --msl-cinza-5: #424d5e;
+  --msl-laranja-texto: #b84f00;
+  --msl-petroleo-hover: #2a5656;
+
+  /* tipografia */
+  --font: "Sora", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --text-xs: 12px; --text-sm: 13px; --text-base: 14px; --text-md: 15px;
+  --text-lg: 18px; --text-xl: 22px; --text-2xl: 28px; --text-3xl: 34px;
+  --tracking-label: .16em;
+  --lh-tight: 1.2; --lh-body: 1.5;
+
+  /* espaço, forma, movimento */
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 20px;
+  --space-6: 24px; --space-8: 32px; --space-10: 40px; --space-12: 48px;
+  --radius-sm: 6px; --radius-md: 10px; --radius-lg: 16px; --radius-pill: 999px;
+  --dur: .15s; --ease: ease-in-out;
+  --sidebar-w: 256px; --topbar-h: 64px;
+
+  /* semantic — claro */
+  --surface-page: #f6f8f4;
+  --surface-card: #ffffff;
+  --surface-sunken: #eef2ec;
+  --surface-hover: #f0f4ef;
+  --surface-brand: #1f4242;
+  --surface-brand-2: #173535;
+  --surface-accent-soft: #eef9d9;
+  --surface-attention-soft: #fff1e6;
+  --text-primary: #1f4242;
+  --text-strong: #132b2b;
+  --text-secondary: #4f6262;
+  --text-on-brand: #ffffff;
+  --text-on-brand-muted: #c3d4cf;
+  --text-accent: #b84f00;
+  --text-brand-secondary: #773f3f;
+  --border-subtle: #dfe5e1;
+  --border-control: #7c8d89;
+  --focus-ring: #b84f00;
+  --action-primary-bg: #1f4242;
+  --action-primary-fg: #ffffff;
+  --action-primary-hover: #2a5656;
+  --action-secondary-bg: #bdf567;
+  --action-secondary-fg: #1f4242;
+  --action-secondary-hover: #a9e64a;
+  --status-success: #1d7a3e; --status-success-bg: #e5f4ea;
+  --status-warning: #8a5a00; --status-warning-bg: #fdf3dc;
+  --status-danger: #b42318;  --status-danger-bg: #fdecea;
+  --status-info: #1f5f99;    --status-info-bg: #e6f0fa;
+  --status-attention: #b84f00; --status-attention-bg: #fff1e6;
+  --chart-1: #2b7a74; --chart-2: #d65f00; --chart-3: #8f4a4a; --chart-4: #5f8a14; --chart-5: #3d6a99;
+  --chart-grid: #e4e9e5; --chart-axis: #6b7d7a;
+  --seq-0: #eef4f2; --seq-1: #d3e7e2; --seq-2: #a9d0c7; --seq-3: #78b4a8; --seq-4: #4b968a; --seq-5: #2b7a74; --seq-6: #1f5b57; --seq-7: #143e3b;
+  --shadow-sm: 0 1px 2px rgb(19 43 43 / 6%), 0 2px 8px rgb(19 43 43 / 5%);
+  --shadow-lg: 0 20px 30px 0 rgb(0 0 0 / 10%);
+  --overlay: rgb(10 25 25 / 45%);
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --surface-page: #0f1d1d;
+  --surface-card: #172a2a;
+  --surface-sunken: #0b1616;
+  --surface-hover: #1d3333;
+  --surface-brand: #0b1717;
+  --surface-brand-2: #102121;
+  --surface-accent-soft: #22381f;
+  --surface-attention-soft: #3a2614;
+  --text-primary: #eef3ef;
+  --text-strong: #ffffff;
+  --text-secondary: #a7b8b3;
+  --text-on-brand: #eef3ef;
+  --text-on-brand-muted: #9fb3ae;
+  --text-accent: #ff8a33;
+  --text-brand-secondary: #d9a3a3;
+  --border-subtle: #2b4141;
+  --border-control: #6b8785;
+  --focus-ring: #bdf567;
+  --action-primary-bg: #bdf567;
+  --action-primary-fg: #1f4242;
+  --action-primary-hover: #d3f99a;
+  --action-secondary-bg: transparent;
+  --action-secondary-fg: #bdf567;
+  --action-secondary-hover: #22381f;
+  --status-success: #7ee2a0; --status-success-bg: #173823;
+  --status-warning: #f5c451; --status-warning-bg: #3a2f12;
+  --status-danger: #ff8a80;  --status-danger-bg: #3d1a17;
+  --status-info: #8cc4ff;    --status-info-bg: #142c45;
+  --status-attention: #ff8a33; --status-attention-bg: #3a2614;
+  --chart-1: #5cc3b8; --chart-2: #ff8f3f; --chart-3: #e09a9a; --chart-4: #bdf567; --chart-5: #8fb6e6;
+  --chart-grid: #243a3a; --chart-axis: #8ea29d;
+  --seq-0: #142626; --seq-1: #173a37; --seq-2: #1d4d48; --seq-3: #25635c; --seq-4: #2f7d73; --seq-5: #45a093; --seq-6: #6cc2b3; --seq-7: #a6e3d6;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 35%);
+  --shadow-lg: 0 20px 40px rgb(0 0 0 / 45%);
+  --overlay: rgb(0 0 0 / 60%);
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --surface-page: #0f1d1d; --surface-card: #172a2a; --surface-sunken: #0b1616; --surface-hover: #1d3333;
+    --surface-brand: #0b1717; --surface-brand-2: #102121; --surface-accent-soft: #22381f; --surface-attention-soft: #3a2614;
+    --text-primary: #eef3ef; --text-strong: #ffffff; --text-secondary: #a7b8b3; --text-on-brand: #eef3ef; --text-on-brand-muted: #9fb3ae;
+    --text-accent: #ff8a33; --text-brand-secondary: #d9a3a3;
+    --border-subtle: #2b4141; --border-control: #6b8785; --focus-ring: #bdf567;
+    --action-primary-bg: #bdf567; --action-primary-fg: #1f4242; --action-primary-hover: #d3f99a;
+    --action-secondary-bg: transparent; --action-secondary-fg: #bdf567; --action-secondary-hover: #22381f;
+    --status-success: #7ee2a0; --status-success-bg: #173823; --status-warning: #f5c451; --status-warning-bg: #3a2f12;
+    --status-danger: #ff8a80; --status-danger-bg: #3d1a17; --status-info: #8cc4ff; --status-info-bg: #142c45;
+    --status-attention: #ff8a33; --status-attention-bg: #3a2614;
+    --chart-1: #5cc3b8; --chart-2: #ff8f3f; --chart-3: #e09a9a; --chart-4: #bdf567; --chart-5: #8fb6e6;
+    --chart-grid: #243a3a; --chart-axis: #8ea29d;
+    --seq-0: #142626; --seq-1: #173a37; --seq-2: #1d4d48; --seq-3: #25635c; --seq-4: #2f7d73; --seq-5: #45a093; --seq-6: #6cc2b3; --seq-7: #a6e3d6;
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / 35%); --shadow-lg: 0 20px 40px rgb(0 0 0 / 45%); --overlay: rgb(0 0 0 / 60%);
+    color-scheme: dark;
+  }
+}

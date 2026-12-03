@@ -1,0 +1,58 @@
+/* Onboarding tour — usa os tokens do design system (claro/escuro). Fica abaixo de modais (z-index 120). */
+.tour-layer { position: relative; z-index: 110; }
+
+/* destaque: contorno grosso + linha tracejada + etiqueta de texto (não depende só de cor) */
+.tour-spot {
+  position: fixed; z-index: 110; display: none; pointer-events: none;
+  border: 3px solid var(--focus-ring); border-radius: var(--radius-md);
+  outline: 2px dashed var(--focus-ring); outline-offset: 4px;
+  box-shadow: 0 0 0 9999px rgb(10 25 25 / 28%);
+}
+:root[data-theme="dark"] .tour-spot { box-shadow: 0 0 0 9999px rgb(0 0 0 / 45%); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) .tour-spot { box-shadow: 0 0 0 9999px rgb(0 0 0 / 45%); } }
+.tour-spot-tag { position: absolute; left: -3px; top: -30px; padding: 3px 9px; border-radius: 6px 6px 6px 0; background: var(--focus-ring); color: var(--action-primary-fg); font-size: 11px; font-weight: 700; letter-spacing: .04em; white-space: nowrap; }
+
+/* balão */
+.tour-tip {
+  position: fixed; z-index: 115; width: min(400px, calc(100vw - 32px));
+  display: flex; flex-direction: column; gap: 10px; padding: 16px 18px;
+  background: var(--surface-card); color: var(--text-primary);
+  border: 1px solid var(--border-subtle); border-left: 4px solid var(--focus-ring); border-radius: 12px;
+  box-shadow: var(--shadow-lg);
+}
+.tour-tip h2 { font-size: var(--text-lg); color: var(--text-strong); }
+.tour-tip h2:focus { outline: none; }
+.tour-tip h2:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+.tour-tip-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: -4px; }
+.tour-count { font-size: var(--text-xs); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--text-secondary); }
+.tour-body { display: flex; flex-direction: column; gap: 8px; font-size: var(--text-sm); line-height: 1.5; max-height: 42vh; overflow-y: auto; }
+.tour-body p { margin: 0; }
+.tour-try, .tour-note { display: flex; gap: 8px; align-items: flex-start; padding: 8px 10px; border-radius: var(--radius-sm); }
+.tour-try { background: var(--surface-accent-soft); color: var(--text-primary); }
+.tour-note { background: var(--status-attention-bg); color: var(--status-attention); }
+.tour-note span { color: var(--text-primary); }
+.tour-try svg, .tour-note svg { width: 16px; height: 16px; flex: none; margin-top: 2px; }
+.tour-progress { height: 4px; border-radius: 99px; background: var(--surface-sunken); overflow: hidden; }
+.tour-progress i { display: block; height: 100%; background: var(--focus-ring); }
+.tour-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.tour-actions .spacer { flex: 1; }
+.tour-tip .chips .chip { text-decoration: none; }
+
+/* celular: painel inferior, sem cobrir o elemento destacado no topo */
+.tour-tip.is-sheet { left: 0 !important; right: 0; bottom: 0; top: auto !important; width: 100%; max-height: 60vh; border-radius: 16px 16px 0 0; border-left: 1px solid var(--border-subtle); border-top: 4px solid var(--focus-ring); }
+
+/* tour pausado */
+.tour-pill { position: fixed; z-index: 115; left: 16px; bottom: 16px; display: flex; align-items: center; gap: 8px; padding: 8px 8px 8px 14px; border-radius: 999px; background: var(--surface-card); border: 1px solid var(--border-control); box-shadow: var(--shadow-lg); font-size: var(--text-sm); font-weight: 600; color: var(--text-strong); }
+.tour-pill svg { width: 18px; height: 18px; color: var(--text-accent); }
+@media (min-width: 1025px) { .tour-pill { left: calc(var(--sidebar-w) + 16px); } }
+
+/* convite */
+.modal.tour-invite { width: min(660px, 100%); border-top: 4px solid var(--msl-lima); }
+.modal.tour-invite .modal-foot { justify-content: space-between; }
+@media (max-width: 640px) { .modal.tour-invite .modal-foot .btn { flex: 1 1 100%; } }
+
+/* central de ajuda */
+.tour-status { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
+.tour-status .card { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; }
+
+@media print { .tour-layer { display: none !important; } }

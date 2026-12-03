@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Massalas · Cadastros</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F6F6}
+a{color:#1F4242}a:hover{color:#000000}
+.narrow{display:none}
+@media (max-width:720px){
+.hdr{gap:12px!important;padding:0 16px!important}
+.tabs{order:3;flex:1 1 100%!important;flex-wrap:nowrap!important;overflow-x:auto}
+.tabs a{padding:12px!important;white-space:nowrap}
+.tools button{display:none!important}
+.pg{padding:20px 16px 40px!important;gap:24px!important}
+.hero{padding:32px 16px 88px!important}
+.big{font-size:30px!important;line-height:38px!important;letter-spacing:-0.5px!important}
+.lead{font-size:19px!important;line-height:27px!important}
+.eq{grid-template-columns:1fr!important}
+.wide{display:none!important}
+.narrow{display:flex!important}
+}
+</style>
+
+</head>
+<body>
+<div id="dc-root"></div>
+<script type="text/x-dc-template" id="dc-tpl">
+
+<div style="font-family: Sora, ui-sans-serif, system-ui, sans-serif; color: #1F4242; background: #F4F6F6; min-height: 833px">
+<header style="background: #1F4242; color: #FFFFFF">
+<div class="hdr" style="max-width: 1280px; margin: 0 auto; padding: 0 32px; display: flex; align-items: center; gap: 32px; flex-wrap: wrap; min-height: 72px">
+<div style="display: flex; flex-direction: column; gap: 2px; padding: 12px 0"><span style="font-size: 17px; letter-spacing: 0.3em">MASSALAS</span><span style="font-size: 11px; color: rgba(255,255,255,0.85)">Operação MGR®</span></div>
+<nav class="tabs" aria-label="Principal" style="display: flex; gap: 4px; flex-wrap: wrap; flex: 1 1 auto">
+<a href="Operacao-Hoje.html" style="text-decoration: none; color: #FFFFFF; font-size: 14.5px; font-weight: 700; padding: 24px 14px; display: flex; gap: 8px; align-items: center">Hoje <span style="background: #FF6F00; color: #000000; font-size: 12px; padding: 1px 8px; border-radius: 999px">6</span></a>
+<a href="Operacao-Clientes.html" style="text-decoration: none; color: #FFFFFF; font-size: 14.5px; font-weight: 700; padding: 24px 14px; display: flex; gap: 8px; align-items: center">Clientes</a>
+<a href="Operacao-Coletas.html" style="text-decoration: none; color: #FFFFFF; font-size: 14.5px; font-weight: 700; padding: 24px 14px; display: flex; gap: 8px; align-items: center">Coletas</a>
+<a href="Operacao-Balancas-Status.html" style="text-decoration: none; color: #FFFFFF; font-size: 14.5px; font-weight: 700; padding: 24px 14px; display: flex; gap: 8px; align-items: center">Balanças</a>
+<a href="Operacao-Faturamento.html" style="text-decoration: none; color: #FFFFFF; font-size: 14.5px; font-weight: 700; padding: 24px 14px; display: flex; gap: 8px; align-items: center">Faturamento</a>
+<a href="Operacao-Cadastros.html" aria-current="page" style="text-decoration: none; color: #BDF567; font-size: 14.5px; font-weight: 700; padding: 24px 14px 21px; border-bottom: 3px solid #BDF567; display: flex; gap: 8px; align-items: center">Cadastros</a>
+</nav>
+<span aria-label="Bruno Teixeira, Operação" style="width: 40px; height: 40px; border-radius: 999px; background: #BDF567; color: #1F4242; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center">BT</span>
+</div>
+</header>
+<main class="pg" style="max-width: 1280px; margin: 0 auto; padding: 32px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap">
+<div>
+<h1 style="margin: 0; font-size: 28px; line-height: 34px; letter-spacing: -0.4px">Cadastros</h1>
+<p style="margin: 6px 0 0; font-size: 14px; color: rgba(31,66,66,0.8)">Regras de cálculo, parâmetros gerais e equipe da Massalas</p>
+</div>
+</div>
+<nav aria-label="Seções de cadastro" style="display: flex; gap: 4px; border-bottom: 1px solid rgba(31,66,66,0.15); flex-wrap: wrap"><sc-for list="{{secoes}}" as="sc" hint-placeholder-count="3"><button type="button" aria-pressed="{{sc.on}}" onClick="{{sc.pick}}" style="{{sc.style}}">{{sc.label}}</button></sc-for></nav>
+<sc-if value="{{isMod}}" hint-placeholder-val="{{ true }}">
+<section style="background: #FFFFFF; border-radius: 10px; box-shadow: 0 0 0 1px rgba(31,66,66,0.12); padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-size: 18px; line-height: 26px">Acréscimo sobre o custo do alimento, por tipo de descarte</h2>
+<span style="font-size: 13px; color: rgba(31,66,66,0.8)">Valor do alimento desperdiçado = custo por kg × (1 + acréscimo). Regras a validar com a Massalas.</span>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 12px">
+<sc-for list="{{acres}}" as="a" hint-placeholder-count="5">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; background: #F4F6F6; border-radius: 10px; padding: 14px">{{a.label}}<span style="display: flex; align-items: center; gap: 8px"><input type="number" value="{{a.val}}" onChange="{{a.set}}" style="font: inherit; font-size: 14px; min-height: 44px; border: 1px solid rgba(31,66,66,0.3); border-radius: 10px; padding: 0 12px; color: #1F4242; background: #FFFFFF; box-sizing: border-box; width: 100%; width: 100px; font-size: 18px; font-weight: 700">%</span><span style="font-size: 12px; font-weight: 400; color: rgba(31,66,66,0.8)">{{a.mods}}</span></label>
+</sc-for>
+</div>
+<p style="margin: 0; font-size: 13px; background: #FFE9D9; border-radius: 10px; padding: 10px 12px">Pós-preparo: a proposta da Raro usa +35%; o protótipo antigo usava +25%. Confirmar com a Massalas.</p>
+<button type="button" onClick="{{salvar}}" style="font: inherit; font-size: 14px; font-weight: 700; min-height: 44px; padding: 0 16px; border-radius: 10px; border: 0; background: #BDF567; color: #1F4242; align-self: flex-start">Salvar acréscimos</button>
+</section>
+</sc-if>
+<sc-if value="{{isPar}}" hint-placeholder-val="{{ false }}">
+<section style="background: #FFFFFF; border-radius: 10px; box-shadow: 0 0 0 1px rgba(31,66,66,0.12); padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-size: 18px; line-height: 26px">Parâmetros gerais</h2>
+<div style="display: flex; gap: 12px; flex-wrap: wrap">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; flex: 1 1 180px; min-width: 0">Tolerância coleta × balança (%)<input type="number" value="5" style="font: inherit; font-size: 14px; min-height: 44px; border: 1px solid rgba(31,66,66,0.3); border-radius: 10px; padding: 0 12px; color: #1F4242; background: #FFFFFF; box-sizing: border-box; width: 100%"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; flex: 1 1 180px; min-width: 0">Alerta de balança offline após (h)<input type="number" value="2" style="font: inherit; font-size: 14px; min-height: 44px; border: 1px solid rgba(31,66,66,0.3); border-radius: 10px; padding: 0 12px; color: #1F4242; background: #FFFFFF; box-sizing: border-box; width: 100%"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; flex: 1 1 180px; min-width: 0">Custo padrão do alimento (R$/kg)<input type="text" value="12,00" style="font: inherit; font-size: 14px; min-height: 44px; border: 1px solid rgba(31,66,66,0.3); border-radius: 10px; padding: 0 12px; color: #1F4242; background: #FFFFFF; box-sizing: border-box; width: 100%"></label>
+</div>
+<b style="font-size: 14px">Janelas de turno padrão</b>
+<div style="display: flex; gap: 12px; flex-wrap: wrap">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; flex: 1 1 180px; min-width: 0">Café da manhã<input type="text" value="05:30 – 08:30" style="font: inherit; font-size: 14px; min-height: 44px; border: 1px solid rgba(31,66,66,0.3); border-radius: 10px; padding: 0 12px; color: #1F4242; background: #FFFFFF; box-sizing: border-box; width: 100%"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; flex: 1 1 180px; min-width: 0">Almoço<input type="text" value="10:45 – 14:00" style="font: inherit; font-size: 14px; min-height: 44px; border: 1px solid rgba(31,66,66,0.3); border-radius: 10px; padding: 0 12px; color: #1F4242; background: #FFFFFF; box-sizing: border-box; width: 100%"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; flex: 1 1 180px; min-width: 0">Jantar<input type="text" value="17:30 – 20:30" style="font: inherit; font-size: 14px; min-height: 44px; border: 1px solid rgba(31,66,66,0.3); border-radius: 10px; padding: 0 12px; color: #1F4242; background: #FFFFFF; box-sizing: border-box; width: 100%"></label>
+</div>
+<button type="button" onClick="{{salvar}}" style="font: inherit; font-size: 14px; font-weight: 700; min-height: 44px; padding: 0 16px; border-radius: 10px; border: 0; background: #BDF567; color: #1F4242; align-self: flex-start">Salvar parâmetros</button>
+</section>
+</sc-if>
+<sc-if value="{{isUsr}}" hint-placeholder-val="{{ false }}">
+<section style="background: #FFFFFF; border-radius: 10px; box-shadow: 0 0 0 1px rgba(31,66,66,0.12); padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap"><h2 style="margin: 0; font-size: 18px; line-height: 26px">Equipe Massalas</h2><button type="button" onClick="{{convidar}}" style="font: inherit; font-size: 14px; font-weight: 700; min-height: 44px; padding: 0 16px; border-radius: 10px; border: 0; background: #BDF567; color: #1F4242">+ Convidar pessoa</button></div>
+<div style="overflow-x: auto"><table style="width: 100%; border-collapse: collapse; font-size: 14px; min-width: 620px">
+<thead><tr style="text-align: left; font-size: 12px; color: rgba(31,66,66,0.8)"><th style="padding: 8px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">Nome</th><th style="padding: 8px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">E-mail</th><th style="padding: 8px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">Perfil</th><th style="padding: 8px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">Situação</th></tr></thead>
+<tbody>
+<tr><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15); font-weight: 700">Ana Lima</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">ana@massalas.exemplo</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">Administrador Massalas</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)"><span style="background: #EEFCD9; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px">ativa</span></td></tr>
+<tr><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15); font-weight: 700">Bruno Teixeira</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">bruno@massalas.exemplo</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">Operação Massalas</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)"><span style="background: #EEFCD9; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px">ativo</span></td></tr>
+<tr><td style="padding: 12px 6px; font-weight: 700">Carla Dias</td><td style="padding: 12px 6px">carla@massalas.exemplo</td><td style="padding: 12px 6px">Operação Massalas</td><td style="padding: 12px 6px"><span style="background: #F4F6F6; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px">convite enviado</span></td></tr>
+</tbody></table></div>
+<p style="margin: 0; font-size: 13px; color: rgba(31,66,66,0.8)">Usuários do cliente (Gestor ESG, Gestor de refeitório, Consulta) ficam na ficha de cada cliente.</p>
+</section>
+</sc-if>
+<p style="margin: 0; font-size: 13px; color: rgba(31,66,66,0.8)">Dados ilustrativos para a proposta.</p>
+</main>
+
+<sc-if value="{{toastOn}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #1F4242; color: #FFFFFF; font-size: 14px; line-height: 20px; padding: 14px 20px; border-radius: 10px; box-shadow: 0 18px 40px -20px rgba(0,0,0,0.55), 0 0 0 1px rgba(189,245,103,0.6); max-width: min(560px, 90%); z-index: 60">{{toast}}</div>
+</sc-if>
+</div>
+</script>
+<script>
+/* Mini-runtime do protótipo: lê o modelo da tela, aplica os valores e liga os botões. Funciona offline. */
+(function () {
+  var tpl = document.getElementById('dc-tpl').textContent;
+  var root = document.getElementById('dc-root');
+  var handlers = [];
+  var comp = null;
+  var pending = false;
+
+  function look(path, scope) {
+    path = path.trim();
+    if (path === 'true') return true;
+    if (path === 'false') return false;
+    var cur = scope, parts = path.split('.');
+    for (var i = 0; i < parts.length; i++) {
+      if (cur != null && typeof cur === 'object' && parts[i] in cur) cur = cur[parts[i]];
+      else return undefined;
+    }
+    return cur;
+  }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function holesText(s, scope) {
+    return s.replace(/\{\{\s*([^}]+?)\s*\}\}/g, function (m, p) {
+      var v = look(p, scope);
+      if (v == null || typeof v === 'object' || typeof v === 'function') return '';
+      return esc(v);
+    });
+  }
+  function holesInTag(tag, scope) {
+    tag = tag.replace(/\s(on[A-Z]\w*)="\{\{\s*([^}]+?)\s*\}\}"/g, function (m, ev, p) {
+      var f = look(p, scope);
+      if (typeof f !== 'function') return '';
+      handlers.push(f);
+      return ' data-dcev-' + ev.slice(2).toLowerCase() + '="' + (handlers.length - 1) + '"';
+    });
+    tag = tag.replace(/\svalue="\{\{\s*([^}]+?)\s*\}\}"/g, function (m, p) {
+      var v = look(p, scope); v = v == null ? '' : v;
+      return ' value="' + esc(v) + '" data-dcval="' + esc(v) + '"';
+    });
+    return holesText(tag, scope);
+  }
+  function processChunk(s, scope) {
+    return s.replace(/<!--[\s\S]*?-->|<\/[^>]*>|<[a-zA-Z][^>]*>|[^<]+/g, function (t) {
+      if (t.charAt(0) !== '<') return holesText(t, scope);
+      if (t.charAt(1) === '/' || t.charAt(1) === '!') return t;
+      return holesInTag(t, scope);
+    });
+  }
+  function expand(s, scope) {
+    var out = '', i = 0, re = /<(sc-if|sc-for)\b([^>]*)>/g;
+    while (true) {
+      re.lastIndex = i;
+      var m = re.exec(s);
+      if (!m) return out + processChunk(s.slice(i), scope);
+      out += processChunk(s.slice(i, m.index), scope);
+      var tag = m[1], attrs = m[2], oe = re.lastIndex;
+      var rc = new RegExp('<(/?)' + tag + '\\b[^>]*>', 'g'), depth = 0, cs = s.length, ce = s.length, mm;
+      rc.lastIndex = m.index;
+      while ((mm = rc.exec(s))) {
+        depth += mm[1] ? -1 : 1;
+        if (depth === 0) { cs = mm.index; ce = rc.lastIndex; break; }
+      }
+      var inner = s.slice(oe, cs);
+      if (tag === 'sc-if') {
+        var vm = /value="\{\{([^}]*)\}\}"/.exec(attrs);
+        if (vm && look(vm[1], scope)) out += expand(inner, scope);
+      } else {
+        var lm = /list="\{\{([^}]*)\}\}"/.exec(attrs), am = /as="(\w+)"/.exec(attrs);
+        var lst = (lm && look(lm[1], scope)) || [];
+        for (var k = 0; k < lst.length; k++) {
+          var sc = Object.assign({}, scope); sc[am ? am[1] : 'item'] = lst[k]; sc.$index = k;
+          out += expand(inner, sc);
+        }
+      }
+      i = ce;
+    }
+  }
+  function pathOf(el) {
+    var p = [];
+    while (el && el !== root) { var par = el.parentNode; if (!par) return null; p.unshift(Array.prototype.indexOf.call(par.children, el)); el = par; }
+    return el === root ? p : null;
+  }
+  function render() {
+    pending = false;
+    var a = document.activeElement, fp = null, sel = null;
+    if (a && root.contains(a)) { fp = pathOf(a); try { sel = [a.selectionStart, a.selectionEnd]; } catch (e) { sel = null; } }
+    var vals = comp.renderVals() || {};
+    handlers = [];
+    root.innerHTML = expand(tpl, vals);
+    var all = root.querySelectorAll('*');
+    for (var i = 0; i < all.length; i++) {
+      var el = all[i], at = el.attributes;
+      for (var j = 0; j < at.length; j++) {
+        if (at[j].name.indexOf('data-dcev-') === 0) {
+          (function (el, ev, f) {
+            var type = ev;
+            if (ev === 'change' && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA')) type = 'input';
+            el.addEventListener(type, function (e) { f(e); });
+          })(el, at[j].name.slice(10), handlers[+at[j].value]);
+        }
+      }
+      if (el.hasAttribute('data-dcval')) el.value = el.getAttribute('data-dcval');
+    }
+    if (fp) {
+      var t = root;
+      for (var q = 0; q < fp.length && t; q++) t = t.children[fp[q]];
+      if (t && t.focus) { t.focus(); if (sel) { try { t.setSelectionRange(sel[0], sel[1]); } catch (e) {} } }
+    }
+  }
+  function schedule() { if (!pending) { pending = true; Promise.resolve().then(render); } }
+  window.DCLogic = function () { this.props = {}; this.state = undefined; };
+  window.DCLogic.prototype.setState = function (o) {
+    if (typeof o === 'function') o = o(this.state || {}, this.props);
+    this.state = Object.assign({}, this.state || {}, o);
+    schedule();
+  };
+  window.DCLogic.prototype.forceUpdate = function () { schedule(); };
+  window.__dcStart = function (C) {
+    comp = new C();
+    render();
+    if (comp.componentDidMount) comp.componentDidMount();
+  };
+})();
+
+</script>
+<script>
+
+class Component extends DCLogic {
+toastMsg(m) {
+this.setState({ toast: m });
+clearTimeout(this._tt);
+this._tt = setTimeout(() => this.setState({ toast: '' }), 3800);
+}
+componentWillUnmount() { clearTimeout(this._tt); }
+menuVals(s, key, opts, def, note) {
+const cur = s[key] || def;
+return {
+menuOpen: !!s.menuOpen,
+menuLabel: cur,
+toggleMenu: () => this.setState({ menuOpen: !s.menuOpen }),
+menuItems: opts.map((l) => ({
+label: l,
+style: 'font: inherit; font-size: 14px; text-align: left; border: 0; border-radius: 8px; padding: 10px 12px; min-height: 44px; color: #1F4242; background: ' + (l === cur ? '#EEFCD9' : '#FFFFFF') + '; font-weight: ' + (l === cur ? '700' : '400'),
+pick: () => { this.setState({ [key]: l, menuOpen: false }); if (l !== cur && note) this.toastMsg(note); }
+}))
+};
+}
+renderVals() {
+const s = this.state || {};
+const sec = s.sec || 'mod';
+const SEC = [['mod', 'Módulos e acréscimos'], ['par', 'Parâmetros'], ['usr', 'Equipe Massalas']];
+const ac = s.ac || {};
+const AC = [['pre', 'Pré-preparo', 0, 'Módulos 2 e N'], ['pos', 'Pós-preparo', 35, 'Módulo 2'], ['lim', 'Sobra limpa', 30, 'Módulo N'], ['suj', 'Sobra suja', 40, 'Módulo N'], ['res', 'Resto-ingesta', 50, 'Módulo N']];
+return {
+secoes: SEC.map((x) => ({ label: x[1], on: sec === x[0], pick: () => this.setState({ sec: x[0] }),
+style: 'font: inherit; font-size: 14px; min-height: 44px; padding: 0 14px; border: 0; background: transparent; color: #1F4242; ' + (sec === x[0] ? 'font-weight: 700; border-bottom: 3px solid #1F4242' : 'font-weight: 600') })),
+isMod: sec === 'mod', isPar: sec === 'par', isUsr: sec === 'usr',
+acres: AC.map((a) => ({ label: a[1], mods: a[3], val: ac[a[0]] != null ? ac[a[0]] : a[2], set: (e) => this.setState({ ac: Object.assign({}, ac, { [a[0]]: e.target.value }) }) })),
+salvar: () => this.toastMsg('Salvo. Os indicadores passam a usar os novos valores a partir de hoje; o histórico não muda.'),
+convidar: () => this.toastMsg('Abriria o convite: nome, e-mail e perfil. A pessoa recebe um link para criar a senha.'),
+toastOn: !!s.toast, toast: s.toast || ''
+};
+}
+}
+
+window.__dcStart(Component);
+</script>
+</body>
+</html>

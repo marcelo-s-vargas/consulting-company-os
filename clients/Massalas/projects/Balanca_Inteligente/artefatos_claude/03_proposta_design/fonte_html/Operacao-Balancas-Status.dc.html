@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Massalas · Balanças</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F6F6}
+a{color:#1F4242}a:hover{color:#000000}
+.narrow{display:none}
+@media (max-width:720px){
+.hdr{gap:12px!important;padding:0 16px!important}
+.tabs{order:3;flex:1 1 100%!important;flex-wrap:nowrap!important;overflow-x:auto}
+.tabs a{padding:12px!important;white-space:nowrap}
+.tools button{display:none!important}
+.pg{padding:20px 16px 40px!important;gap:24px!important}
+.hero{padding:32px 16px 88px!important}
+.big{font-size:30px!important;line-height:38px!important;letter-spacing:-0.5px!important}
+.lead{font-size:19px!important;line-height:27px!important}
+.eq{grid-template-columns:1fr!important}
+.wide{display:none!important}
+.narrow{display:flex!important}
+}
+</style>
+</helmet>
+<div style="font-family: Sora, ui-sans-serif, system-ui, sans-serif; color: #1F4242; background: #F4F6F6; min-height: 1683px">
+<header style="background: #1F4242; color: #FFFFFF">
+<div class="hdr" style="max-width: 1280px; margin: 0 auto; padding: 0 32px; display: flex; align-items: center; gap: 32px; flex-wrap: wrap; min-height: 72px">
+<div style="display: flex; flex-direction: column; gap: 2px; padding: 12px 0"><span style="font-size: 17px; letter-spacing: 0.3em">MASSALAS</span><span style="font-size: 11px; color: rgba(255,255,255,0.85)">Operação MGR®</span></div>
+<nav class="tabs" aria-label="Principal" style="display: flex; gap: 4px; flex-wrap: wrap; flex: 1 1 auto">
+<a href="Operacao-Hoje.dc.html" style="text-decoration: none; color: #FFFFFF; font-size: 14.5px; font-weight: 700; padding: 24px 14px; display: flex; gap: 8px; align-items: center">Hoje <span style="background: #FF6F00; color: #000000; font-size: 12px; padding: 1px 8px; border-radius: 999px">6</span></a>
+<a href="Operacao-Clientes.dc.html" style="text-decoration: none; color: #FFFFFF; font-size: 14.5px; font-weight: 700; padding: 24px 14px; display: flex; gap: 8px; align-items: center">Clientes</a>
+<a href="Operacao-Coletas.dc.html" style="text-decoration: none; color: #FFFFFF; font-size: 14.5px; font-weight: 700; padding: 24px 14px; display: flex; gap: 8px; align-items: center">Coletas</a>
+<a href="Operacao-Balancas-Status.dc.html" aria-current="page" style="text-decoration: none; color: #BDF567; font-size: 14.5px; font-weight: 700; padding: 24px 14px 21px; border-bottom: 3px solid #BDF567; display: flex; gap: 8px; align-items: center">Balanças</a>
+<a href="Operacao-Faturamento.dc.html" style="text-decoration: none; color: #FFFFFF; font-size: 14.5px; font-weight: 700; padding: 24px 14px; display: flex; gap: 8px; align-items: center">Faturamento</a>
+<a href="Operacao-Cadastros.dc.html" style="text-decoration: none; color: #FFFFFF; font-size: 14.5px; font-weight: 700; padding: 24px 14px; display: flex; gap: 8px; align-items: center">Cadastros</a>
+</nav>
+<span aria-label="Bruno Teixeira, Operação" style="width: 40px; height: 40px; border-radius: 999px; background: #BDF567; color: #1F4242; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center">BT</span>
+</div>
+</header>
+<main class="pg" style="max-width: 1280px; margin: 0 auto; padding: 32px; display: flex; flex-direction: column; gap: 24px">
+<nav aria-label="Seções de Balanças" style="display: flex; gap: 4px; border-bottom: 1px solid rgba(31,66,66,0.15); flex-wrap: wrap"><a href="Operacao-Balancas-Status.dc.html" aria-current="page" style="text-decoration: none; font-size: 14px; padding: 12px 14px; min-height: 44px; box-sizing: border-box; font-weight: 700; border-bottom: 3px solid #1F4242">Status das balanças</a><a href="Operacao-Pesagens.dc.html" style="text-decoration: none; font-size: 14px; padding: 12px 14px; min-height: 44px; box-sizing: border-box; font-weight: 600">Pesagens</a></nav>
+
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap">
+<div>
+<h1 style="margin: 0; font-size: 28px; line-height: 34px; letter-spacing: -0.4px">Balanças</h1>
+<p style="margin: 6px 0 0; font-size: 14px; color: rgba(31,66,66,0.8)">Todas as balanças da carteira: comunicação, bateria e última leitura</p>
+</div>
+</div>
+<section aria-label="Resumo" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 16px">
+<div style="background: #1F4242; border-radius: 10px; padding: 20px 24px; box-shadow: 0 18px 40px -20px rgba(0,0,0,0.55); display: flex; flex-direction: column; gap: 4px"><span style="font-size: 40px; line-height: 44px; font-weight: 700; color: #BDF567">23<span style="font-size: 20px">/24</span></span><span style="font-size: 14px; color: rgba(255,255,255,0.85)">balanças comunicando</span></div>
+<div style="background: #1F4242; border-radius: 10px; padding: 20px 24px; box-shadow: 0 18px 40px -20px rgba(0,0,0,0.55); display: flex; flex-direction: column; gap: 4px"><span style="font-size: 40px; line-height: 44px; font-weight: 700; color: #FF6F00">1</span><span style="font-size: 14px; color: rgba(255,255,255,0.85)">sem comunicação há mais de 2 h</span></div>
+<div style="background: #1F4242; border-radius: 10px; padding: 20px 24px; box-shadow: 0 18px 40px -20px rgba(0,0,0,0.55); display: flex; flex-direction: column; gap: 4px"><span style="font-size: 40px; line-height: 44px; font-weight: 700; color: #FF6F00">1</span><span style="font-size: 14px; color: rgba(255,255,255,0.85)">com bateria abaixo de 20%</span></div>
+<div style="background: #1F4242; border-radius: 10px; padding: 20px 24px; box-shadow: 0 18px 40px -20px rgba(0,0,0,0.55); display: flex; flex-direction: column; gap: 4px"><span style="font-size: 40px; line-height: 44px; font-weight: 700; color: #BDF567">4.812</span><span style="font-size: 14px; color: rgba(255,255,255,0.85)">leituras nos últimos 7 dias</span></div>
+</section>
+
+<section style="background: #FFFFFF; border-radius: 10px; box-shadow: 0 0 0 1px rgba(31,66,66,0.12); padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<div role="group" aria-label="Filtrar balanças" style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{chips}}" as="ch" hint-placeholder-count="3"><button type="button" aria-pressed="{{ch.on}}" onClick="{{ch.pick}}" style="{{ch.style}}">{{ch.label}}</button></sc-for></div>
+<div style="overflow-x: auto"><table style="width: 100%; border-collapse: collapse; font-size: 14px; min-width: 900px">
+<thead><tr style="text-align: left; font-size: 12px; color: rgba(31,66,66,0.8)"><th style="padding: 8px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">Balança</th><th style="padding: 8px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">Cliente</th><th style="padding: 8px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">Refeitório · lixeira</th><th style="padding: 8px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">Comunicação</th><th style="padding: 8px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">Bateria</th><th style="padding: 8px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">Última leitura</th><th style="padding: 8px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)"><span style="position: absolute; left: -9999px">Ação</span></th></tr></thead>
+<tbody>
+<sc-for list="{{rows}}" as="b" hint-placeholder-count="8">
+<tr style="{{b.trStyle}}"><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15); font-size: 13px; font-weight: 700">{{b.id}}</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">{{b.cli}}</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">{{b.onde}}</td><td style="{{b.comStyle}}">{{b.com}}</td><td style="{{b.batStyle}}">{{b.bat}}</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">{{b.ult}}</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)"><a href="Operacao-Balancas.dc.html" style="font-weight: 700">Abrir</a></td></tr>
+</sc-for>
+</tbody></table></div>
+<p style="margin: 0; font-size: 13px; color: rgba(31,66,66,0.8)">Alerta de offline após 2 h sem leitura em horário de serviço. No protótipo, "Abrir" leva à ficha da Metalúrgica Exemplo.</p>
+</section>
+<p style="margin: 0; font-size: 13px; color: rgba(31,66,66,0.8)">Dados ilustrativos para a proposta.</p>
+</main>
+
+<sc-if value="{{toastOn}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #1F4242; color: #FFFFFF; font-size: 14px; line-height: 20px; padding: 14px 20px; border-radius: 10px; box-shadow: 0 18px 40px -20px rgba(0,0,0,0.55), 0 0 0 1px rgba(189,245,103,0.6); max-width: min(560px, 90%); z-index: 60">{{toast}}</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1683}}'>
+class Component extends DCLogic {
+toastMsg(m) {
+this.setState({ toast: m });
+clearTimeout(this._tt);
+this._tt = setTimeout(() => this.setState({ toast: '' }), 3800);
+}
+componentWillUnmount() { clearTimeout(this._tt); }
+menuVals(s, key, opts, def, note) {
+const cur = s[key] || def;
+return {
+menuOpen: !!s.menuOpen,
+menuLabel: cur,
+toggleMenu: () => this.setState({ menuOpen: !s.menuOpen }),
+menuItems: opts.map((l) => ({
+label: l,
+style: 'font: inherit; font-size: 14px; text-align: left; border: 0; border-radius: 8px; padding: 10px 12px; min-height: 44px; color: #1F4242; background: ' + (l === cur ? '#EEFCD9' : '#FFFFFF') + '; font-weight: ' + (l === cur ? '700' : '400'),
+pick: () => { this.setState({ [key]: l, menuOpen: false }); if (l !== cur && note) this.toastMsg(note); }
+}))
+};
+}
+renderVals() {
+const s = this.state || {};
+const R = [];
+const add = (id, cli, onde, bat, ult, off) => R.push({id: id, cli: cli, onde: onde, bat: bat, ult: ult, off: !!off, low: bat < 20});
+const mc = 'Metalúrgica Exemplo';
+[['Central', 'L01', 'Bancada de pré-preparo'], ['Central', 'L02', 'Retorno de panelas'], ['Central', 'L03', 'Balcão de distribuição'], ['Central', 'L04', 'Devolução de bandejas']].forEach((x, i) => add('MSL-BETIM-C-0' + (i + 1), mc, x[0] + ' · ' + x[1] + ' ' + x[2], 90 - i * 3, '29/11 07:4' + i));
+add('MSL-BETIM-F2-01', mc, 'Fábrica 2 · L05 Bancada de pré-preparo', 85, '28/11 16:50');
+add('MSL-BETIM-F2-02', mc, 'Fábrica 2 · L06 Retorno de panelas', 82, '28/11 21:06');
+add('MSL-BETIM-F2-03', mc, 'Fábrica 2 · L07 Balcão de distribuição', 79, '27/11 17:30', true);
+add('MSL-BETIM-F2-04', mc, 'Fábrica 2 · L08 Devolução de bandejas', 76, '28/11 19:07');
+[['L09', 'Bancada de pré-preparo'], ['L10', 'Retorno de panelas'], ['L11', 'Balcão e bandejas'], ['L12', 'Devolução de bandejas']].forEach((x, i) => add('MSL-CONT-0' + (i + 1), mc, 'Contagem · ' + x[0] + ' ' + x[1], 88 - i * 4, '29/11 07:1' + i));
+['L14', 'L15', 'L16', 'L17', 'L18'].forEach((l, i) => add('MSL-RCE-0' + (i + 1), 'Restaurante Corporativo Ex.', 'Cozinha central · ' + l, 70 - i * 5, '29/11 08:0' + i));
+add('MSL-RCE-06', 'Restaurante Corporativo Ex.', 'Cozinha central · L19 Bancada de pré-preparo', 12, '29/11 08:12');
+['L20', 'L21', 'L22'].forEach((l, i) => add('MSL-HOSP-0' + (i + 1), 'Hospital Exemplo', 'Refeitório Colaboradores · ' + l, 64 - i * 6, '29/11 07:5' + i));
+['L23', 'L24'].forEach((l, i) => add('MSL-SHOP-0' + (i + 1), 'Shopping Exemplo', 'Praça de alimentação · ' + l, 58 - i * 4, '29/11 08:2' + i));
+add('MSL-LAT-01', 'Laticínio Exemplo', 'Refeitório · L25 (piloto)', 95, '29/11 06:58');
+const f = s.filtro || 'todas';
+const vis = R.filter((b) => f === 'todas' || (f === 'alerta' && (b.off || b.low)) || (f === 'metal' && b.cli === mc));
+const td = 'padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)';
+const CH = [['todas', 'Todas · ' + R.length], ['alerta', 'Com alerta · ' + R.filter((b) => b.off || b.low).length], ['metal', 'Metalúrgica Exemplo · 12']];
+return {
+chips: CH.map((c) => ({ label: c[1], on: f === c[0], pick: () => this.setState({ filtro: c[0] }),
+style: 'font: inherit; font-size: 13px; font-weight: 600; min-height: 40px; padding: 0 14px; border-radius: 999px; ' + (f === c[0] ? 'border: 0; background: #1F4242; color: #FFFFFF' : 'border: 1px solid rgba(31,66,66,0.15); background: #FFFFFF; color: #1F4242') })),
+rows: vis.map((b) => Object.assign({}, b, {
+trStyle: b.off ? 'background: #FFE9D9' : (b.low ? 'background: #FFF6EE' : ''),
+com: b.off ? 'Sem comunicação há 40 h' : 'Online',
+comStyle: td + (b.off ? '; color: #C0521A; font-weight: 700' : ''),
+bat: b.bat + '%', batStyle: td + (b.low ? '; color: #C0521A; font-weight: 700' : '')
+})),
+toastOn: !!s.toast, toast: s.toast || ''
+};
+}
+}
+</script>
+</body>
+</html>

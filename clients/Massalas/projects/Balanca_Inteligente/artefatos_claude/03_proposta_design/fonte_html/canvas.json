@@ -1,0 +1,239 @@
+{
+"v": 3,
+"createdOnFiles": {
+"v": 1,
+"at": "2026-11-29T14:45:00Z"
+},
+"title": "Massalas · Painel MGR® — proposta de design",
+"launch": {
+"view": "canvas"
+},
+"pages": [],
+"boards": {
+"Main.dc.html": {
+"x": 0,
+"y": 0,
+"w": 1440,
+"h": 2784,
+"title": "00 · Nova navegação",
+"expand": "fill",
+"is_interactive": true
+},
+"Cliente-Resumo.dc.html": {
+"x": 0,
+"y": 3210,
+"w": 1440,
+"h": 1862,
+"title": "01 · Cliente · Resumo (home)",
+"expand": "fill",
+"is_interactive": true
+},
+"Cliente-Desperdicio.dc.html": {
+"x": 1520,
+"y": 3210,
+"w": 1440,
+"h": 1418,
+"title": "02 · Cliente · Desperdício",
+"expand": "fill",
+"is_interactive": true
+},
+"Cliente-Lancamentos-mobile.dc.html": {
+"x": 3040,
+"y": 3210,
+"w": 390,
+"h": 844,
+"title": "03 · Cliente · Lançar refeições (celular)",
+"is_interactive": true
+},
+"Operacao-Hoje.dc.html": {
+"x": 0,
+"y": 5520,
+"w": 1440,
+"h": 945,
+"title": "04 · Massalas · Hoje",
+"expand": "fill",
+"is_interactive": true
+},
+"Operacao-Balancas.dc.html": {
+"x": 1520,
+"y": 5520,
+"w": 1440,
+"h": 1031,
+"title": "05 · Massalas · Cliente › Lixeiras e balanças",
+"expand": "fill",
+"is_interactive": true
+},
+"Operacao-Faturamento.dc.html": {
+"x": 3040,
+"y": 5520,
+"w": 1440,
+"h": 1069,
+"title": "06 · Massalas · Faturamento do mês",
+"expand": "fill",
+"is_interactive": true
+},
+"Fases-e-esforco.dc.html": {
+"x": 0,
+"y": 7040,
+"w": 1440,
+"h": 3250,
+"title": "07 · Fases e esforço",
+"expand": "fill"
+},
+"Arquitetura-C4.dc.html": {
+"x": 1520,
+"y": 7040,
+"w": 1440,
+"h": 980,
+"title": "08 · Arquitetura (C4 · contêineres)"
+},
+"Mobile-Cliente-Resumo.dc.html": {
+"x": 4560,
+"y": 3210,
+"w": 390,
+"h": 2560,
+"title": "09 · Celular · Cliente · Resumo",
+"is_interactive": true
+},
+"Mobile-Operacao-Hoje.dc.html": {
+"x": 4560,
+"y": 6050,
+"w": 390,
+"h": 1760,
+"title": "10 · Celular · Massalas · Hoje",
+"is_interactive": true
+},
+"Cliente-Coletas.dc.html": {
+"x": 5030,
+"y": 3210,
+"w": 1440,
+"h": 1303,
+"title": "11 · Cliente · Coletas e faturas",
+"expand": "fill",
+"is_interactive": true
+},
+"Cliente-Classificar.dc.html": {
+"x": 6550,
+"y": 3210,
+"w": 1440,
+"h": 1031,
+"title": "12 · Cliente · Pesagens a classificar",
+"expand": "fill",
+"is_interactive": true
+},
+"Operacao-Clientes.dc.html": {
+"x": 5030,
+"y": 5520,
+"w": 1440,
+"h": 833,
+"title": "13 · Massalas · Clientes",
+"expand": "fill",
+"is_interactive": true
+},
+"Operacao-Coletas.dc.html": {
+"x": 6550,
+"y": 5520,
+"w": 1440,
+"h": 1376,
+"title": "14 · Massalas · Coletas (agenda)",
+"expand": "fill",
+"is_interactive": true
+},
+"Operacao-Balancas-Status.dc.html": {
+"x": 8070,
+"y": 5520,
+"w": 1440,
+"h": 1683,
+"title": "15 · Massalas · Balanças",
+"expand": "fill",
+"is_interactive": true
+},
+"Operacao-Cadastros.dc.html": {
+"x": 9590,
+"y": 5520,
+"w": 1440,
+"h": 833,
+"title": "16 · Massalas · Cadastros",
+"expand": "fill",
+"is_interactive": true
+},
+"Operacao-Classificar.dc.html": {
+"x": 11110,
+"y": 5520,
+"w": 1440,
+"h": 1710,
+"title": "17 · Massalas · Pesagens a classificar",
+"expand": "fill",
+"is_interactive": true
+},
+"Operacao-Pesagens.dc.html": {
+"x": 12630,
+"y": 5520,
+"w": 1440,
+"h": 1994,
+"title": "18 · Massalas · Pesagens",
+"expand": "fill",
+"is_interactive": true
+}
+},
+"order": [
+"Main.dc.html",
+"Cliente-Resumo.dc.html",
+"Cliente-Desperdicio.dc.html",
+"Cliente-Lancamentos-mobile.dc.html",
+"Operacao-Hoje.dc.html",
+"Operacao-Balancas.dc.html",
+"Operacao-Faturamento.dc.html",
+"Fases-e-esforco.dc.html",
+"Arquitetura-C4.dc.html",
+"Mobile-Cliente-Resumo.dc.html",
+"Mobile-Operacao-Hoje.dc.html",
+"Cliente-Coletas.dc.html",
+"Cliente-Classificar.dc.html",
+"Operacao-Clientes.dc.html",
+"Operacao-Coletas.dc.html",
+"Operacao-Balancas-Status.dc.html",
+"Operacao-Cadastros.dc.html",
+"Operacao-Classificar.dc.html",
+"Operacao-Pesagens.dc.html"
+],
+"notes": {
+"t-cliente": {
+"x": 0,
+"y": 2930,
+"text": "Portal do cliente — cabeçalho vinho",
+"kind": "title1",
+"maxW": 8000
+},
+"t-operacao": {
+"x": 0,
+"y": 5240,
+"text": "Operação Massalas — cabeçalho petróleo",
+"kind": "title1",
+"maxW": 12550
+},
+"t-plano": {
+"x": 0,
+"y": 6760,
+"text": "Plano de entrega e arquitetura",
+"kind": "title1",
+"maxW": 2960
+},
+"t-celular": {
+"x": 4560,
+"y": 2930,
+"text": "Celular",
+"kind": "title1",
+"maxW": 390
+}
+},
+"designSystems": [
+{
+"title": "Massalas · Design System",
+"namespace": "massalas",
+"artifact": "https://claude.ai/artifact/GSyE266NBeSVUDBadsHeqo",
+"version": "1795962491-220b",
+"copiedAt": "2026-11-29T14:45:00Z"
+}
+]
+}

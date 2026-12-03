@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Plataforma Massalas: desperdício, coletas e indicadores de sustentabilidade de refeitórios. Protótipo com dados fictícios.">
+  <title>Entrar · Massalas</title>
+  <link rel="icon" href="assets/simbolo-massalas.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap">
+  <script>try{var t=localStorage.getItem("massalas.tema");if(t&&t!=="auto")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layout.css">
+</head>
+<body>
+  <a class="skip-link" href="#authCard">Ir para o formulário de acesso</a>
+  <main class="auth">
+    <section class="auth-brand" aria-label="Massalas">
+      <img class="logo" src="assets/logo-massalas-branco.svg" alt="Massalas — gestão de resíduos orgânicos" width="206" height="44">
+      <div>
+        <h1>Transformamos resíduos em <em>dados</em>. E dados em reputação.</h1>
+        <p class="hide-sm">Indicadores de desperdício, coleta e sustentabilidade dos seus refeitórios, da cozinha à compostagem, com a metodologia MGR®.</p>
+      </div>
+      <ul class="auth-points hide-sm">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 7h14M7 7l-3 7h6zM17 7l-3 7h6zM8 21h8"/></svg>Pesagem em cada descarte, por lixeira e horário</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9.2c-.6-.9-1.7-1.4-3-1.4-1.7 0-3 .9-3 2.1 0 2.9 6 1.4 6 4.3 0 1.2-1.3 2.1-3 2.1-1.4 0-2.6-.6-3.1-1.6"/></svg>Quanto custa o alimento desperdiçado</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 4 13c0-6 7-9 16-9 0 9-3 16-9 16zM4 21c3-5 6-8 10-10"/></svg>Indicadores ESG rumo ao Aterro Zero</li>
+      </ul>
+    </section>
+    <section class="auth-panel" style="position:relative">
+      <button class="btn btn-ghost btn-icon auth-theme" id="themeLogin" aria-label="Escolher tema" aria-haspopup="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></svg></button>
+      <div class="auth-card" id="authCard" tabindex="-1"></div>
+    </section>
+  </main>
+  <script src="js/core.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

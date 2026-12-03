@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Massalas · Hoje no celular</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1F4242}a:hover{color:#000000}
+</style>
+</helmet>
+<div style="width: 390px; height: 1760px; position: relative; overflow: hidden; font-family: Sora, ui-sans-serif, system-ui, sans-serif; color: #1F4242; background: #F4F6F6">
+
+<header style="background: #1F4242; color: #FFFFFF">
+<div style="padding: 16px 20px 8px; display: flex; justify-content: space-between; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13px; letter-spacing: 0.3em">MASSALAS</span><span style="font-size: 10px; color: rgba(255,255,255,0.85)">Operação MGR®</span></div>
+<span aria-label="Bruno Teixeira, Operação" style="width: 36px; height: 36px; border-radius: 999px; background: #BDF567; color: #1F4242; font-weight: 700; font-size: 12px; display: flex; align-items: center; justify-content: center">BT</span>
+</div>
+<nav aria-label="Principal" style="display: flex; gap: 2px; overflow-x: auto; padding: 0 8px; white-space: nowrap">
+<a href="Mobile-Operacao-Hoje.dc.html" aria-current="page" style="text-decoration: none; color: #BDF567; font-size: 14px; font-weight: 700; padding: 12px 12px 9px; border-bottom: 3px solid #BDF567; display: flex; gap: 6px; align-items: center">Hoje <span style="background: #FF6F00; color: #000000; font-size: 11px; padding: 1px 7px; border-radius: 999px">6</span></a>
+<a href="Operacao-Clientes.dc.html" style="text-decoration: none; color: #FFFFFF; font-size: 14px; font-weight: 700; padding: 12px">Clientes</a>
+<a href="Operacao-Coletas.dc.html" style="text-decoration: none; color: #FFFFFF; font-size: 14px; font-weight: 700; padding: 12px">Coletas</a>
+<a href="Operacao-Balancas-Status.dc.html" style="text-decoration: none; color: #FFFFFF; font-size: 14px; font-weight: 700; padding: 12px">Balanças</a>
+<a href="Operacao-Faturamento.dc.html" style="text-decoration: none; color: #FFFFFF; font-size: 14px; font-weight: 700; padding: 12px">Faturamento</a>
+<a href="Operacao-Cadastros.dc.html" style="text-decoration: none; color: #FFFFFF; font-size: 14px; font-weight: 700; padding: 12px">Cadastros</a>
+</nav>
+</header>
+
+<main style="padding: 20px 16px 32px; display: flex; flex-direction: column; gap: 18px">
+
+<div>
+<h1 style="margin: 0; font-size: 24px; line-height: 30px">Hoje · dom, 29/11</h1>
+<p style="margin: 4px 0 0; font-size: 13px; color: rgba(31,66,66,0.8)">Tudo que precisa de ação, numa fila só</p>
+</div>
+
+<section aria-label="Carteira" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<div style="background: #1F4242; border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 28px; line-height: 32px; font-weight: 700; color: #BDF567">23<span style="font-size: 15px">/24</span></span><span style="font-size: 12px; color: rgba(255,255,255,0.85)">balanças comunicando</span></div>
+<div style="background: #1F4242; border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 28px; line-height: 32px; font-weight: 700; color: #BDF567">4 <span style="font-size: 13px; color: rgba(255,255,255,0.85); font-weight: 400">+1</span></span><span style="font-size: 12px; color: rgba(255,255,255,0.85)">clientes ativos</span></div>
+<div style="background: #1F4242; border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 28px; line-height: 32px; font-weight: 700; color: #BDF567">26,2<span style="font-size: 15px"> t</span></span><span style="font-size: 12px; color: rgba(255,255,255,0.85)">pesadas em novembro</span></div>
+<div style="background: #1F4242; border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 28px; line-height: 32px; font-weight: 700; color: #BDF567">R$ 26<span style="font-size: 15px"> mil</span></span><span style="font-size: 12px; color: rgba(255,255,255,0.85)">faturamento parcial</span></div>
+</section>
+
+<div role="group" aria-label="Filtrar pendências" style="display: flex; gap: 8px; overflow-x: auto; white-space: nowrap; margin: 0 -16px; padding: 0 16px">
+<sc-for list="{{chips}}" as="ch" hint-placeholder-count="5"><button type="button" aria-pressed="{{ch.on}}" onClick="{{ch.pick}}" style="{{ch.style}}">{{ch.label}}</button></sc-for>
+</div>
+
+<section aria-label="Fila de pendências" style="display: flex; flex-direction: column; gap: 10px">
+<sc-if value="{{show.bal}}" hint-placeholder-val="{{ true }}"><article style="background: #FFFFFF; border-radius: 10px; box-shadow: 0 0 0 1px rgba(31,66,66,0.12); padding: 16px; display: flex; flex-direction: column; gap: 8px">
+<span style="align-self: flex-start; background: #FF6F00; color: #000000; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 999px">Crítico</span>
+<b style="font-size: 15px; line-height: 21px">Balança da lixeira L07 sem comunicação</b>
+<span style="font-size: 13px; line-height: 19px; color: rgba(31,66,66,0.8)">Metalúrgica Exemplo · Fábrica 2 · desde 27/11 17:30</span>
+<a href="Operacao-Balancas.dc.html" style="text-decoration: none; text-align: center; background: #1F4242; color: #FFFFFF; font-size: 14px; font-weight: 700; padding: 12px; border-radius: 10px">Ver balança</a>
+</article></sc-if>
+<sc-if value="{{show.col}}" hint-placeholder-val="{{ true }}"><article style="background: #FFFFFF; border-radius: 10px; box-shadow: 0 0 0 1px rgba(31,66,66,0.12); padding: 16px; display: flex; flex-direction: column; gap: 8px">
+<span style="align-self: flex-start; background: #FFE9D9; color: #C0521A; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 999px">Atenção</span>
+<b style="font-size: 15px; line-height: 21px">Coleta 6,1% acima da balança</b>
+<span style="font-size: 13px; line-height: 19px; color: rgba(31,66,66,0.8)">Metalúrgica Exemplo · Contagem · 23/11 · 288 × 306 kg</span>
+<a href="Operacao-Faturamento.dc.html" style="text-decoration: none; text-align: center; background: #FFFFFF; color: #1F4242; font-size: 14px; font-weight: 700; padding: 12px; border-radius: 10px; box-shadow: inset 0 0 0 2px #1F4242">Conferir</a>
+</article></sc-if>
+<sc-if value="{{show.bal}}" hint-placeholder-val="{{ true }}"><article style="background: #FFFFFF; border-radius: 10px; box-shadow: 0 0 0 1px rgba(31,66,66,0.12); padding: 16px; display: flex; flex-direction: column; gap: 8px">
+<span style="align-self: flex-start; background: #FFE9D9; color: #C0521A; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 999px">Atenção</span>
+<b style="font-size: 15px; line-height: 21px">Bateria em 12% na lixeira L19</b>
+<span style="font-size: 13px; line-height: 19px; color: rgba(31,66,66,0.8)">Restaurante Corporativo Exemplo · Bancada de pré-preparo</span>
+<sc-if value="{{naoAvisado}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{avisar}}" style="font: inherit; border: 0; text-decoration: none; text-align: center; background: #FFFFFF; color: #1F4242; font-size: 14px; font-weight: 700; padding: 12px; border-radius: 10px; box-shadow: inset 0 0 0 2px #1F4242">Avisar cliente</button></sc-if><sc-if value="{{avisado}}" hint-placeholder-val="{{ false }}"><span style="background: #EEFCD9; text-align: center; font-size: 14px; font-weight: 700; padding: 12px; border-radius: 10px">✓ Cliente avisado</span></sc-if>
+</article></sc-if>
+<sc-if value="{{show.cli}}" hint-placeholder-val="{{ true }}"><article style="background: #FFFFFF; border-radius: 10px; box-shadow: 0 0 0 1px rgba(31,66,66,0.12); padding: 16px; display: flex; flex-direction: column; gap: 8px">
+<span style="align-self: flex-start; background: #F4F6F6; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 999px">Cliente</span>
+<b style="font-size: 15px; line-height: 21px">13 pesagens a classificar · 38,6 kg</b>
+<span style="font-size: 13px; line-height: 19px; color: rgba(31,66,66,0.8)">Metalúrgica Exemplo · últimos 7 dias</span>
+<a href="Operacao-Classificar.dc.html" style="text-decoration: none; text-align: center; background: #FFFFFF; color: #1F4242; font-size: 14px; font-weight: 700; padding: 12px; border-radius: 10px; box-shadow: inset 0 0 0 2px #1F4242">Classificar</a>
+</article></sc-if>
+<sc-if value="{{show.cli}}" hint-placeholder-val="{{ true }}"><article style="background: #FFFFFF; border-radius: 10px; box-shadow: 0 0 0 1px rgba(31,66,66,0.12); padding: 16px; display: flex; flex-direction: column; gap: 8px">
+<span style="align-self: flex-start; background: #F4F6F6; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 999px">Cliente</span>
+<b style="font-size: 15px; line-height: 21px">Refeições de 2 dias sem lançamento</b>
+<span style="font-size: 13px; line-height: 19px; color: rgba(31,66,66,0.8)">Hospital Exemplo · 27 e 28/11</span>
+<sc-if value="{{naoLembrado}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{lembrar}}" style="font: inherit; border: 0; text-decoration: none; text-align: center; background: #FFFFFF; color: #1F4242; font-size: 14px; font-weight: 700; padding: 12px; border-radius: 10px; box-shadow: inset 0 0 0 2px #1F4242">Lembrar cliente</button></sc-if><sc-if value="{{lembrado}}" hint-placeholder-val="{{ false }}"><span style="background: #EEFCD9; text-align: center; font-size: 14px; font-weight: 700; padding: 12px; border-radius: 10px">✓ Lembrete enviado</span></sc-if>
+</article></sc-if>
+<sc-if value="{{show.fat}}" hint-placeholder-val="{{ true }}"><article style="background: #FFFFFF; border-radius: 10px; box-shadow: 0 0 0 1px rgba(31,66,66,0.12); padding: 16px; display: flex; flex-direction: column; gap: 8px">
+<span style="align-self: flex-start; background: #EEFCD9; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 999px">Fatura</span>
+<b style="font-size: 15px; line-height: 21px">4 faturas de outubro prontas</b>
+<span style="font-size: 13px; line-height: 19px; color: rgba(31,66,66,0.8)">R$ 29.534,71 no total</span>
+<a href="Operacao-Faturamento.dc.html" style="text-decoration: none; text-align: center; background: #BDF567; color: #1F4242; font-size: 14px; font-weight: 700; padding: 12px; border-radius: 10px">Fechar faturas</a>
+</article></sc-if>
+</section>
+
+<p style="margin: 0; font-size: 12px; color: rgba(31,66,66,0.8)">Dados ilustrativos para a proposta.</p>
+</main>
+
+<sc-if value="{{toastOn}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #1F4242; color: #FFFFFF; font-size: 14px; line-height: 20px; padding: 14px 20px; border-radius: 10px; box-shadow: 0 18px 40px -20px rgba(0,0,0,0.55), 0 0 0 1px rgba(189,245,103,0.6); max-width: min(560px, 90%); z-index: 60">{{toast}}</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1760}}'>
+class Component extends DCLogic {
+toastMsg(m) {
+this.setState({ toast: m });
+clearTimeout(this._tt);
+this._tt = setTimeout(() => this.setState({ toast: '' }), 3800);
+}
+componentWillUnmount() { clearTimeout(this._tt); }
+menuVals(s, key, opts, def, note) {
+const cur = s[key] || def;
+return {
+menuOpen: !!s.menuOpen,
+menuLabel: cur,
+toggleMenu: () => this.setState({ menuOpen: !s.menuOpen }),
+menuItems: opts.map((l) => ({
+label: l,
+style: 'font: inherit; font-size: 14px; text-align: left; border: 0; border-radius: 8px; padding: 10px 12px; min-height: 44px; color: #1F4242; background: ' + (l === cur ? '#EEFCD9' : '#FFFFFF') + '; font-weight: ' + (l === cur ? '700' : '400'),
+pick: () => { this.setState({ [key]: l, menuOpen: false }); if (l !== cur && note) this.toastMsg(note); }
+}))
+};
+}
+chipList(s, defs) {
+const f = s.filtro || 'todas';
+return defs.map((c) => ({ label: c[1], on: f === c[0], pick: () => this.setState({ filtro: c[0] }),
+style: 'font: inherit; font-size: 13px; font-weight: 600; min-height: 40px; padding: 0 14px; border-radius: 999px; white-space: nowrap; ' + (f === c[0] ? 'border: 0; background: #1F4242; color: #FFFFFF' : 'border: 1px solid rgba(31,66,66,0.15); background: #FFFFFF; color: #1F4242') }));
+}
+renderVals() {
+const s = this.state || {};
+const f = s.filtro || 'todas';
+const sh = (c) => f === 'todas' || f === c;
+const feito = s.feito || {};
+return {
+chips: this.chipList(s, [['todas', 'Todas · 6'], ['bal', 'Balanças · 2'], ['col', 'Coletas · 1'], ['cli', 'Cliente · 2'], ['fat', 'Faturas · 1']]),
+show: { bal: sh('bal'), col: sh('col'), cli: sh('cli'), fat: sh('fat') },
+avisado: !!feito.av, naoAvisado: !feito.av, lembrado: !!feito.le, naoLembrado: !feito.le,
+avisar: () => { this.setState({ feito: Object.assign({}, feito, { av: true }) }); this.toastMsg('Aviso enviado ao Restaurante Corporativo: trocar a bateria da L19.'); },
+lembrar: () => { this.setState({ feito: Object.assign({}, feito, { le: true }) }); this.toastMsg('Lembrete enviado ao Hospital Exemplo para lançar as refeições de 27 e 28/11.'); },
+toastOn: !!s.toast, toast: s.toast || ''
+};
+}
+}
+</script>
+</body>
+</html>

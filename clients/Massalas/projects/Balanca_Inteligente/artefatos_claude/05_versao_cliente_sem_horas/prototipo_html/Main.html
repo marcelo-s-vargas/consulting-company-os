@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel MGR® · nova navegação</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F6F6}
+a{color:#1F4242}a:hover{color:#000000}
+.narrow{display:none}
+@media (max-width:720px){
+.hdr{gap:12px!important;padding:0 16px!important}
+.tabs{order:3;flex:1 1 100%!important;flex-wrap:nowrap!important;overflow-x:auto}
+.tabs a{padding:12px!important;white-space:nowrap}
+.tools button{display:none!important}
+.pg{padding:20px 16px 40px!important;gap:24px!important}
+.hero{padding:32px 16px 88px!important}
+.big{font-size:30px!important;line-height:38px!important;letter-spacing:-0.5px!important}
+.lead{font-size:19px!important;line-height:27px!important}
+.eq{grid-template-columns:1fr!important}
+.wide{display:none!important}
+.narrow{display:flex!important}
+}
+</style>
+
+</head>
+<body>
+<div id="dc-root"></div>
+<script type="text/x-dc-template" id="dc-tpl">
+
+<div style="font-family: Sora, ui-sans-serif, system-ui, sans-serif; color: #1F4242; background: #F4F6F6; min-height: 2784px">
+
+<div style="background: #FF6F00; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 56px), 0 100%)">
+<header class="hero" style="background: #1F4242; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 64px), 0 calc(100% - 8px)); padding: 48px 48px 120px">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 20px; letter-spacing: 0.32em; color: #FFFFFF">MASSALAS</span>
+<span style="font-size: 11px; color: rgba(255,255,255,0.85)">gestão de resíduos orgânicos</span>
+</div>
+<span style="background: #FF6F00; color: #000000; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; padding: 6px 12px; border-radius: 999px">PROPOSTA DE DESIGN · V1</span>
+</div>
+<h1 class="big" style="margin: 24px 0 0; font-size: 56px; line-height: 66px; font-weight: 700; letter-spacing: -1.4px; color: #FFFFFF; max-width: 980px">Painel MGR®: a etapa 06 da metodologia, com uma <span style="background: #BDF567; color: #1F4242; padding: 0 10px; border-radius: 4px">navegação nova</span></h1>
+<p class="lead" style="margin: 0; font-size: 28px; line-height: 35px; font-weight: 300; color: #BDF567; max-width: 820px">Duas portas de entrada. Cada uma abre já na resposta, não num menu.</p>
+</div>
+</header>
+</div>
+
+<main class="pg" style="max-width: 1200px; margin: 0 auto; padding: 24px 48px 64px; display: flex; flex-direction: column; gap: 56px">
+
+<section style="display: flex; flex-direction: column; gap: 24px">
+<div>
+<h2 style="margin: 0; font-size: 32px; line-height: 40px; letter-spacing: -0.6px">O que muda em relação ao protótipo</h2>
+<div style="width: 48px; height: 3px; background: #FF6F00; margin-top: 12px"></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 24px">
+<div style="background: #FFFFFF; border-radius: 10px; box-shadow: 0 0 0 1px rgba(31,66,66,0.12); padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<span style="font-size: 13px; font-weight: 600; color: rgba(31,66,66,0.8)">HOJE · PROTÓTIPO</span>
+<p style="margin: 0; font-size: 16px; line-height: 25.6px">16 telas num menu lateral em 4 grupos técnicos (Visão geral, Operação, Dados do refeitório, Administração). Todo perfil começa pelo mesmo menu e precisa de um tour para entender onde está cada coisa.</p>
+<p style="margin: 0; font-size: 16px; line-height: 25.6px">Pendências ficam espalhadas: sino, cartões "Resolver", contadores no menu. Coletas com rota e CDF, ESG e insights automáticos aparecem como se já existissem.</p>
+</div>
+<div style="background: #FFFFFF; border-radius: 10px; box-shadow: 0 0 0 1px rgba(31,66,66,0.12); padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<span style="font-size: 13px; font-weight: 600; color: #1F4242">PROPOSTA · V1</span>
+<p style="margin: 0; font-size: 16px; line-height: 25.6px"><b>Cliente:</b> 4 abas no topo, como no site. Abre no <b>Resumo</b>, que conta o mês como uma história: quanto foi para o lixo, em que etapa, quanto custou e onde agir primeiro.</p>
+<p style="margin: 0; font-size: 16px; line-height: 25.6px"><b>Massalas:</b> 6 abas. Abre em <b>Hoje</b>, uma fila única de pendências de todos os clientes, cada uma com a ação ao lado. Só aparece o que a v1 entrega.</p>
+</div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 24px">
+<div>
+<h2 style="margin: 0; font-size: 32px; line-height: 40px; letter-spacing: -0.6px">Mapa de navegação</h2>
+<div style="width: 48px; height: 3px; background: #FF6F00; margin-top: 12px"></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(480px, 100%), 1fr)); gap: 24px">
+
+<div style="background: #FFFFFF; border-radius: 10px; box-shadow: 0 0 0 1px rgba(31,66,66,0.12); overflow: hidden">
+<div style="background: #773F3F; color: #FFFFFF; padding: 18px 24px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
+<span style="font-size: 18px; font-weight: 700">Portal do cliente</span>
+<span style="font-size: 13px; color: rgba(255,255,255,0.85)">Gestor da empresa · Responsável de refeitório · Leitura</span>
+</div>
+<div style="padding: 20px 24px; display: flex; flex-direction: column; gap: 12px">
+<a href="Cliente-Resumo.html" style="text-decoration: none; display: flex; gap: 16px; align-items: baseline; padding: 12px 14px; border-radius: 10px; background: #EEFCD9; color: #1F4242"><b style="min-width: 150px">Resumo</b><span style="font-size: 14px; line-height: 20px">Placar do mês em uma frase, onde o alimento se perde, duplo prejuízo, simulador de meta e onde agir primeiro</span></a>
+<a href="Cliente-Desperdicio.html" style="text-decoration: none; display: flex; gap: 16px; align-items: baseline; padding: 12px 14px; border-radius: 10px; color: #1F4242"><b style="min-width: 150px">Desperdício</b><span style="font-size: 14px; line-height: 20px">Análise por tipo, turno, dia e hora; pratos nos dias de mais sobra; CSV</span></a>
+<a href="Cliente-Coletas.html" style="text-decoration: none; display: flex; gap: 16px; align-items: baseline; padding: 12px 14px; border-radius: 10px; color: #1F4242"><b style="min-width: 150px">Coletas e faturas</b><span style="font-size: 14px; line-height: 20px">Agenda das próximas coletas, peso coletado × balança e faturas da Massalas</span></a>
+<a href="Cliente-Lancamentos-mobile.html" style="text-decoration: none; display: flex; gap: 16px; align-items: baseline; padding: 12px 14px; border-radius: 10px; color: #1F4242"><b style="min-width: 150px">Lançamentos</b><span style="font-size: 14px; line-height: 20px">Refeições servidas, cardápio, custo do alimento e pesagens a classificar; funciona no celular</span></a>
+</div>
+</div>
+
+<div style="background: #FFFFFF; border-radius: 10px; box-shadow: 0 0 0 1px rgba(31,66,66,0.12); overflow: hidden">
+<div style="background: #1F4242; color: #FFFFFF; padding: 18px 24px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
+<span style="font-size: 18px; font-weight: 700">Operação Massalas</span>
+<span style="font-size: 13px; color: rgba(255,255,255,0.85)">Administrador · Operação</span>
+</div>
+<div style="padding: 20px 24px; display: flex; flex-direction: column; gap: 12px">
+<a href="Operacao-Hoje.html" style="text-decoration: none; display: flex; gap: 16px; align-items: baseline; padding: 12px 14px; border-radius: 10px; background: #EEFCD9; color: #1F4242"><b style="min-width: 150px">Hoje</b><span style="font-size: 14px; line-height: 20px">Fila única de pendências: balança offline, pesagens a classificar, coleta divergente, dados faltando</span></a>
+<a href="Operacao-Clientes.html" style="text-decoration: none; display: flex; gap: 16px; align-items: baseline; padding: 12px 14px; border-radius: 10px; color: #1F4242"><b style="min-width: 150px">Clientes</b><span style="font-size: 14px; line-height: 20px">Carteira; dentro de cada cliente: painel, estrutura, lixeiras e balanças, contrato e usuários</span></a>
+<a href="Operacao-Coletas.html" style="text-decoration: none; display: flex; gap: 16px; align-items: baseline; padding: 12px 14px; border-radius: 10px; color: #1F4242"><b style="min-width: 150px">Coletas</b><span style="font-size: 14px; line-height: 20px">Agenda da semana de todos os clientes, recorrências e pedidos de coleta extra</span></a>
+<a href="Operacao-Balancas-Status.html" style="text-decoration: none; display: flex; gap: 16px; align-items: baseline; padding: 12px 14px; border-radius: 10px; color: #1F4242"><b style="min-width: 150px">Balanças</b><span style="font-size: 14px; line-height: 20px">Todas as balanças: comunicação, última leitura, vínculo com lixeira</span></a>
+<a href="Operacao-Pesagens.html" style="text-decoration: none; display: flex; gap: 16px; align-items: baseline; padding: 12px 14px; border-radius: 10px; color: #1F4242"><b style="min-width: 150px">Pesagens</b><span style="font-size: 14px; line-height: 20px">Cada leitura das balanças, totais do período, registro manual de contingência e CSV</span></a>
+<a href="Operacao-Faturamento.html" style="text-decoration: none; display: flex; gap: 16px; align-items: baseline; padding: 12px 14px; border-radius: 10px; color: #1F4242"><b style="min-width: 150px">Faturamento</b><span style="font-size: 14px; line-height: 20px">Lançar coletas, conferir com a balança, fechar a fatura do mês</span></a>
+<a href="Operacao-Cadastros.html" style="text-decoration: none; display: flex; gap: 16px; align-items: baseline; padding: 12px 14px; border-radius: 10px; color: #1F4242"><b style="min-width: 150px">Cadastros</b><span style="font-size: 14px; line-height: 20px">Acréscimos por tipo de descarte, parâmetros gerais e equipe da Massalas</span></a>
+</div>
+</div>
+
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 24px">
+<div>
+<h2 style="margin: 0; font-size: 32px; line-height: 40px; letter-spacing: -0.6px">Quatro princípios</h2>
+<div style="width: 48px; height: 3px; background: #FF6F00; margin-top: 12px"></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 16px">
+<div style="background: #1F4242; border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 18px 40px -20px rgba(0,0,0,0.55)"><span style="font-size: 40px; line-height: 44px; font-weight: 700; color: #BDF567">01</span><b style="color: #FFFFFF; font-size: 17px">Abre na resposta</b><span style="color: rgba(255,255,255,0.85); font-size: 14px; line-height: 20px">A primeira tela de cada perfil responde a pergunta que ele traz, sem clicar.</span></div>
+<div style="background: #1F4242; border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 18px 40px -20px rgba(0,0,0,0.55)"><span style="font-size: 40px; line-height: 44px; font-weight: 700; color: #BDF567">02</span><b style="color: #FFFFFF; font-size: 17px">Pendência vira tarefa</b><span style="color: rgba(255,255,255,0.85); font-size: 14px; line-height: 20px">Um só lugar para o que precisa de ação, com o botão de resolver ao lado.</span></div>
+<div style="background: #1F4242; border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 18px 40px -20px rgba(0,0,0,0.55)"><span style="font-size: 40px; line-height: 44px; font-weight: 700; color: #BDF567">03</span><b style="color: #FFFFFF; font-size: 17px">Cada lado, sua cor</b><span style="color: rgba(255,255,255,0.85); font-size: 14px; line-height: 20px">Vinho para o cliente, petróleo para a operação. Ninguém se perde de lado.</span></div>
+<div style="background: #1F4242; border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 18px 40px -20px rgba(0,0,0,0.55)"><span style="font-size: 40px; line-height: 44px; font-weight: 700; color: #BDF567">04</span><b style="color: #FFFFFF; font-size: 17px">Só o que a v1 entrega</b><span style="color: rgba(255,255,255,0.85); font-size: 14px; line-height: 20px">O que vem depois não vira tela agora, para ninguém cobrar o que não foi contratado.</span></div>
+</div>
+</section>
+
+
+<section aria-label="Escopo da v1" style="display: flex; flex-direction: column; gap: 24px">
+<div>
+<h2 style="margin: 0; font-size: 32px; line-height: 40px; letter-spacing: -0.6px">O que a v1 entrega</h2>
+<div style="width: 48px; height: 3px; background: #FF6F00; margin-top: 12px"></div>
+</div>
+<p style="margin: 0; font-size: 16px; line-height: 25.6px; max-width: 880px">Tudo o que aparece nestas telas está na primeira versão. O que fica para depois não aparece em nenhuma tela, e o que ainda depende de resposta da Massalas leva a etiqueta <span title="Ponto a confirmar com a Massalas" style="background: #FFE9D9; color: #C0521A; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; padding: 3px 8px; border-radius: 999px; white-space: nowrap">A CONFIRMAR NA V1</span>.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 24px">
+<div style="background: #FFFFFF; border-radius: 10px; box-shadow: 0 0 0 1px rgba(31,66,66,0.12), inset 0 4px 0 #BDF567; padding: 28px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 13px; font-weight: 700">NAS TELAS · V1</span>
+<ul style="margin: 0; padding-left: 18px; font-size: 15px; line-height: 24px">
+<li>Integração com a balança, alerta de offline, status de todas as balanças e lista de pesagens com registro manual</li>
+<li>Classificação por lixeira e horário, fila de pesagens a classificar</li>
+<li>Refeições, cardápio e custo do alimento, inclusive pelo celular</li>
+<li>Indicadores de desperdício e duplo prejuízo (Resumo e Desperdício), CSV</li>
+<li>Agenda de coletas, lançamento da coleta e conferência com a balança (5%)</li>
+<li>Fatura mensal calculada, projeção e custo de destinação por refeição</li>
+<li>Clientes, estrutura, contrato, usuários e 5 perfis de acesso</li>
+</ul>
+</div>
+<div style="background: #FFFFFF; border-radius: 10px; box-shadow: 0 0 0 1px rgba(31,66,66,0.12); padding: 28px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 13px; font-weight: 700; color: rgba(31,66,66,0.8)">FORA DA V1 · NÃO APARECE NAS TELAS</span>
+<ul style="margin: 0; padding-left: 18px; font-size: 15px; line-height: 24px">
+<li>Indicadores ESG e CO₂ evitado</li>
+<li>App de rotas da frota e app do motorista</li>
+<li>MTR, CDF e DMR dentro da plataforma (seguem por e-mail)</li>
+<li>Nota fiscal, boleto e conciliação (seguem no financeiro)</li>
+<li>Leitura automática de cardápio, integração com ERP e catracas</li>
+<li>Relatório em PDF, insights automáticos e app nativo</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center">
+<span style="font-size: 14px; color: rgba(31,66,66,0.8)">Ir para:</span>
+<a href="Arquitetura-C4.html" style="text-decoration: none; background: #FFFFFF; color: #1F4242; font-weight: 700; padding: 12px 20px; border-radius: 10px; box-shadow: inset 0 0 0 2px #1F4242">Arquitetura C4</a>
+</section>
+
+</main>
+</div>
+</script>
+<script>
+/* Mini-runtime do protótipo: lê o modelo da tela, aplica os valores e liga os botões. Funciona offline. */
+(function () {
+  var tpl = document.getElementById('dc-tpl').textContent;
+  var root = document.getElementById('dc-root');
+  var handlers = [];
+  var comp = null;
+  var pending = false;
+
+  function look(path, scope) {
+    path = path.trim();
+    if (path === 'true') return true;
+    if (path === 'false') return false;
+    var cur = scope, parts = path.split('.');
+    for (var i = 0; i < parts.length; i++) {
+      if (cur != null && typeof cur === 'object' && parts[i] in cur) cur = cur[parts[i]];
+      else return undefined;
+    }
+    return cur;
+  }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function holesText(s, scope) {
+    return s.replace(/\{\{\s*([^}]+?)\s*\}\}/g, function (m, p) {
+      var v = look(p, scope);
+      if (v == null || typeof v === 'object' || typeof v === 'function') return '';
+      return esc(v);
+    });
+  }
+  function holesInTag(tag, scope) {
+    tag = tag.replace(/\s(on[A-Z]\w*)="\{\{\s*([^}]+?)\s*\}\}"/g, function (m, ev, p) {
+      var f = look(p, scope);
+      if (typeof f !== 'function') return '';
+      handlers.push(f);
+      return ' data-dcev-' + ev.slice(2).toLowerCase() + '="' + (handlers.length - 1) + '"';
+    });
+    tag = tag.replace(/\svalue="\{\{\s*([^}]+?)\s*\}\}"/g, function (m, p) {
+      var v = look(p, scope); v = v == null ? '' : v;
+      return ' value="' + esc(v) + '" data-dcval="' + esc(v) + '"';
+    });
+    return holesText(tag, scope);
+  }
+  function processChunk(s, scope) {
+    return s.replace(/<!--[\s\S]*?-->|<\/[^>]*>|<[a-zA-Z][^>]*>|[^<]+/g, function (t) {
+      if (t.charAt(0) !== '<') return holesText(t, scope);
+      if (t.charAt(1) === '/' || t.charAt(1) === '!') return t;
+      return holesInTag(t, scope);
+    });
+  }
+  function expand(s, scope) {
+    var out = '', i = 0, re = /<(sc-if|sc-for)\b([^>]*)>/g;
+    while (true) {
+      re.lastIndex = i;
+      var m = re.exec(s);
+      if (!m) return out + processChunk(s.slice(i), scope);
+      out += processChunk(s.slice(i, m.index), scope);
+      var tag = m[1], attrs = m[2], oe = re.lastIndex;
+      var rc = new RegExp('<(/?)' + tag + '\\b[^>]*>', 'g'), depth = 0, cs = s.length, ce = s.length, mm;
+      rc.lastIndex = m.index;
+      while ((mm = rc.exec(s))) {
+        depth += mm[1] ? -1 : 1;
+        if (depth === 0) { cs = mm.index; ce = rc.lastIndex; break; }
+      }
+      var inner = s.slice(oe, cs);
+      if (tag === 'sc-if') {
+        var vm = /value="\{\{([^}]*)\}\}"/.exec(attrs);
+        if (vm && look(vm[1], scope)) out += expand(inner, scope);
+      } else {
+        var lm = /list="\{\{([^}]*)\}\}"/.exec(attrs), am = /as="(\w+)"/.exec(attrs);
+        var lst = (lm && look(lm[1], scope)) || [];
+        for (var k = 0; k < lst.length; k++) {
+          var sc = Object.assign({}, scope); sc[am ? am[1] : 'item'] = lst[k]; sc.$index = k;
+          out += expand(inner, sc);
+        }
+      }
+      i = ce;
+    }
+  }
+  function pathOf(el) {
+    var p = [];
+    while (el && el !== root) { var par = el.parentNode; if (!par) return null; p.unshift(Array.prototype.indexOf.call(par.children, el)); el = par; }
+    return el === root ? p : null;
+  }
+  function render() {
+    pending = false;
+    var a = document.activeElement, fp = null, sel = null;
+    if (a && root.contains(a)) { fp = pathOf(a); try { sel = [a.selectionStart, a.selectionEnd]; } catch (e) { sel = null; } }
+    var vals = comp.renderVals() || {};
+    handlers = [];
+    root.innerHTML = expand(tpl, vals);
+    var all = root.querySelectorAll('*');
+    for (var i = 0; i < all.length; i++) {
+      var el = all[i], at = el.attributes;
+      for (var j = 0; j < at.length; j++) {
+        if (at[j].name.indexOf('data-dcev-') === 0) {
+          (function (el, ev, f) {
+            var type = ev;
+            if (ev === 'change' && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA')) type = 'input';
+            el.addEventListener(type, function (e) { f(e); });
+          })(el, at[j].name.slice(10), handlers[+at[j].value]);
+        }
+      }
+      if (el.hasAttribute('data-dcval')) el.value = el.getAttribute('data-dcval');
+    }
+    if (fp) {
+      var t = root;
+      for (var q = 0; q < fp.length && t; q++) t = t.children[fp[q]];
+      if (t && t.focus) { t.focus(); if (sel) { try { t.setSelectionRange(sel[0], sel[1]); } catch (e) {} } }
+    }
+  }
+  function schedule() { if (!pending) { pending = true; Promise.resolve().then(render); } }
+  window.DCLogic = function () { this.props = {}; this.state = undefined; };
+  window.DCLogic.prototype.setState = function (o) {
+    if (typeof o === 'function') o = o(this.state || {}, this.props);
+    this.state = Object.assign({}, this.state || {}, o);
+    schedule();
+  };
+  window.DCLogic.prototype.forceUpdate = function () { schedule(); };
+  window.__dcStart = function (C) {
+    comp = new C();
+    render();
+    if (comp.componentDidMount) comp.componentDidMount();
+  };
+})();
+
+</script>
+<script>
+
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+
+window.__dcStart(Component);
+</script>
+</body>
+</html>

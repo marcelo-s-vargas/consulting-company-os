@@ -1,0 +1,53 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Massalas</title>
+<style>
+  html, body { margin:0; height:100%; }
+  body { background:var(--branco); color:var(--petroleo); font-family:var(--font-sans); overflow:hidden; }
+  .cover { position:relative; height:288px; overflow:hidden; }
+  .art { position:absolute; top:0; left:480px; width:480px; height:288px; overflow:hidden; }
+  .art svg { display:block; width:480px; height:288px; }
+  .lima { fill:var(--lima); }
+  .vinho { fill:var(--vinho); }
+  .laranja { fill:var(--laranja); }
+  .petroleo { fill:var(--petroleo); }
+  .card { rx:var(--radius-md); }
+  .num { fill:var(--lima); rx:var(--radius-sm); }
+  .words { position:absolute; left:var(--space-12); bottom:var(--space-12); max-width:400px; }
+  .name { margin:0; font-size:96px; line-height:.92; font-weight:700; letter-spacing:-.03em; color:var(--petroleo); }
+  .tag { margin:var(--space-3) 0 0 4px; font-size:14px; line-height:20px; color:var(--petroleo-suave); }
+</style>
+</head>
+<body>
+<div class="cover">
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 480 288" width="480" height="288">
+<!--
+  blocks      lima field 0–300 wide (the indicator section) · laranja diagonal stripe 16 wide · vinho slab to the right edge (the header) · four petroleo indicator cards 104×88 — about half of 960×288
+  arrangement one slanted cut like the site's "Nossos indicadores" band: lima | orange stripe | vinho, cards staggered on the lima
+  pattern     staggered tiles cut by radius-md, each carrying a lima "number" bar — the site's petroleo KPI cards with lime figures; most specifically this brand
+  scales      cards 104×88 with space-4 gutters, stagger space-4; bars 8 tall radius-sm; card corners radius-md; stripe width space-4
+-->
+<polygon class="lima" points="0,0 304,0 256,288 0,288"/>
+<polygon class="laranja" points="304,0 320,0 272,288 256,288"/>
+<polygon class="vinho" points="320,0 480,0 480,288 272,288"/>
+<rect class="petroleo card" x="32" y="48" width="104" height="88" rx="10"/>
+<rect class="petroleo card" x="152" y="32" width="104" height="88" rx="10"/>
+<rect class="petroleo card" x="32" y="152" width="104" height="88" rx="10"/>
+<rect class="petroleo card" x="152" y="136" width="104" height="88" rx="10"/>
+<rect class="num" x="48" y="68" width="56" height="8" rx="4"/>
+<rect class="num" x="168" y="52" width="72" height="8" rx="4"/>
+<rect class="num" x="48" y="172" width="40" height="8" rx="4"/>
+<rect class="num" x="168" y="156" width="64" height="8" rx="4"/>
+</svg>
+</div>
+<div class="words">
+<h1 class="name">Massalas</h1>
+<p class="tag">Transformamos resíduos em dados. E dados em reputação.</p>
+</div>
+</div>
+</body>
+</html>

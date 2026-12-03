@@ -1,0 +1,107 @@
+flowchart LR
+  subgraph AT["STAKEHOLDERS"]
+    direction TB
+    COZ["Equipe da cozinha<br/>(quem descarta)"]
+    GES["Gestor do cliente<br/>nutricionista / gerente de refeitório<br/>Gerdau · Vale · Petronas"]
+    OPM["Operação Massalas<br/>implantação e suporte"]
+    FIN["Financeiro / coleta Massalas"]
+    DIR["Sócios Massalas<br/>visão da carteira"]
+    HW["Equipe de hardware Massalas"]
+  end
+
+  subgraph CN["CANAIS"]
+    direction TB
+    BAL[["Balança + módulo IoT<br/>HTTP / MQTT"]]
+    PCL[["Portal do cliente<br/>web responsivo / celular"]]
+    PAD[["Painel administrativo<br/>Massalas"]]
+    PLA[["Planilhas modelo padrão<br/>cardápio · refeições · compras"]]
+    ALE[["Alertas e e-mails"]]
+  end
+
+  COZ --> BAL
+  HW -. especifica integração .-> BAL
+  GES --> PCL
+  GES --> PLA
+  OPM --> PAD
+  OPM --> PLA
+  FIN --> PAD
+  DIR --> PAD
+
+  subgraph SYS["SISTEMA BALANÇA INTELIGENTE"]
+    direction TB
+    subgraph G1["1 · Captura"]
+      U1(["Registrar pesagem"])
+      U2(["Pesagem manual<br/>contingência"])
+      U3(["Alertar balança<br/>sem comunicação"])
+    end
+    subgraph G2["2 · Classificação"]
+      U4(["Classificar pesagem<br/>por lixeira ou horário"])
+      U5(["Tratar pendentes /<br/>corrigir classificação ?"])
+    end
+    subgraph G3["3 · Configuração"]
+      U6(["Cadastrar cliente, unidade,<br/>refeitório e turnos"])
+      U7(["Definir módulo<br/>1 · 2 · N"])
+      U8(["Cadastrar lixeira e<br/>vincular balança"])
+      U9(["Definir meta<br/>g/comensal"])
+      U10(["Usuários e perfis"])
+    end
+    subgraph G4["4 · Dados da operação"]
+      U11(["Informar refeições<br/>servidas"])
+      U12(["Lançar / importar<br/>cardápio ?"])
+      U13(["Informar custo do alimento<br/>ou importar compras ?"])
+    end
+    subgraph G5["5 · Financeiro"]
+      U14(["Contrato: preço/kg e<br/>forma de cobrança"])
+      U15(["Lançar coleta<br/>peso · bombonas ?"])
+      U16(["Conferir coleta × balança<br/>alerta acima de 5%"])
+      U17(["Gerar fatura mensal<br/>+ projeção"])
+    end
+    subgraph G6["6 · Indicadores"]
+      U18(["Calcular indicadores<br/>motor"])
+      U19(["Painel do cliente<br/>duplo prejuízo"])
+      U20(["Exportar CSV"])
+      U21(["Acompanhar carteira e<br/>status das balanças"])
+    end
+  end
+
+  BAL --> U1
+  PCL --> U19
+  PCL --> U11
+  PCL --> U12
+  PCL -.-> U5
+  PLA --> G4
+  PAD --> G3
+  PAD --> G5
+  PAD --> U2
+  PAD --> U5
+  PAD --> U21
+
+  U1 -. include .-> U4
+  U2 -. extend .-> U1
+  U3 -. extend .-> U1
+  U5 -. extend: fora do horário .-> U4
+  U8 -. pré-requisito .-> U4
+  U7 -. define tipos .-> U4
+  U4 -. alimenta .-> U18
+  G4 -. alimenta .-> U18
+  U9 -. compara .-> U18
+  U14 -. pré-requisito .-> U17
+  U15 -. include .-> U16
+  U17 -. include .-> U16
+  U17 -. custo de destinação .-> U18
+  U19 -. include .-> U18
+  U20 -. extend .-> U19
+  U21 -. include .-> U3
+  U3 --> ALE
+  U16 --> ALE
+
+  classDef ator fill:#EEF2FF,stroke:#4F46E5,color:#1E1B4B
+  classDef canal fill:#ECFDF5,stroke:#059669,color:#064E3B
+  classDef uc fill:#FFFFFF,stroke:#64748B,color:#0F172A
+  classDef aberto fill:#FFF7ED,stroke:#EA580C,color:#7C2D12,stroke-dasharray:5 3
+  classDef risco fill:#FEF2F2,stroke:#DC2626,color:#7F1D1D,stroke-width:2px
+  class COZ,GES,OPM,FIN,DIR,HW ator
+  class PCL,PAD,PLA,ALE canal
+  class BAL risco
+  class U1,U2,U3,U4,U6,U7,U8,U9,U10,U11,U14,U16,U17,U18,U19,U20,U21 uc
+  class U5,U12,U13,U15 aberto

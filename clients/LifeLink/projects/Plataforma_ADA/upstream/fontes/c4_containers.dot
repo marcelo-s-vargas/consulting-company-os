@@ -1,0 +1,64 @@
+digraph C4_Containers {
+  graph [rankdir=TB, fontname="Inter", fontsize=22, labelloc=t, pad=0.5, nodesep=0.45, ranksep=0.8, bgcolor="white", compound=true,
+         label=<<B>LifeLink · Plataforma ADA+ — C4 nível 2: Containers (proposta inicial)</B><BR/><FONT POINT-SIZE="13" COLOR="#555555">Stack padrão da casa (Node + React) sobre o MongoDB da LifeLink · containers em AWS ou Digital Ocean · a validar após acesso ao MVP e ao LIFELINK_ADA_Requisitos_V1</FONT>>];
+  node [fontname="Inter", fontsize=11, shape=box, style="rounded,filled", penwidth=1.5, margin="0.18,0.1"];
+  edge [fontname="Inter", fontsize=9.5, color="#555555", fontcolor="#333333", penwidth=1.1];
+
+  operador [label=<<B>Operador / supervisor</B><BR/><FONT POINT-SIZE="9">[Pessoa]</FONT>>, fillcolor="#08427b", fontcolor="white", color="#073b6f"];
+  backoffice [label=<<B>Backoffice LifeLink</B><BR/><FONT POINT-SIZE="9">[Pessoa]</FONT>>, fillcolor="#08427b", fontcolor="white", color="#073b6f"];
+  cliente [label=<<B>Gestor do cliente · familiar</B><BR/><FONT POINT-SIZE="9">[Pessoa]</FONT>>, fillcolor="#08427b", fontcolor="white", color="#073b6f"];
+  { rank=same; operador; backoffice; cliente; }
+
+  subgraph cluster_ada {
+    label=<<B>Plataforma ADA+</B> <FONT POINT-SIZE="11">[fronteira do sistema]</FONT>>; fontsize=15; style="rounded,dashed"; color="#1168bd"; fontcolor="#0b4884"; margin=18;
+
+    central [label=<<B>Central web</B><BR/><FONT POINT-SIZE="9">[React SPA · ada.lifelink.com.br]</FONT><BR/><FONT POINT-SIZE="10">painel, fila, atendimento, mapa ao vivo,<BR/>cadastros, escala, bem-estar, suporte, config.</FONT>>, fillcolor="#438dd5", fontcolor="white", color="#3c7fc0"];
+    portal [label=<<B>Portal do cliente</B><BR/><FONT POINT-SIZE="9">[React · cliente.lifelink.com.br]</FONT><BR/><FONT POINT-SIZE="10">checkout, ficha, aceite, contrato;<BR/>gestor, supervisor, familiar</FONT><BR/><FONT POINT-SIZE="9" COLOR="#ffdede">fora da Raro v2</FONT>>, fillcolor="#9bbfe3", fontcolor="white", color="#c0392b", style="rounded,filled,dashed"];
+    app [label=<<B>App usuário e familiar</B><BR/><FONT POINT-SIZE="9">[mobile]</FONT><BR/><FONT POINT-SIZE="9" COLOR="#ffdede">fora da Raro v2</FONT>>, fillcolor="#9bbfe3", fontcolor="white", color="#c0392b", style="rounded,filled,dashed"];
+
+    api [label=<<B>API e regras</B><BR/><FONT POINT-SIZE="9">[Node · REST + WebSocket]</FONT><BR/><FONT POINT-SIZE="10">auth 2FA, perfis e escopo de dados,<BR/>atendimento, plantão, licenças, supervisões,<BR/>trilha de auditoria (autor, antes, depois)</FONT>>, fillcolor="#438dd5", fontcolor="white", color="#3c7fc0", fontsize=12];
+    ingestao [label=<<B>Ingestão e motor de alarmes</B><BR/><FONT POINT-SIZE="9">[Node worker]</FONT><BR/><FONT POINT-SIZE="10">consome stream da Flespi, abre alarme de<BR/>emergência na chegada; calcula cerca, sinal,<BR/>bateria, desconexão e saúde do dispositivo</FONT>>, fillcolor="#438dd5", fontcolor="white", color="#3c7fc0"];
+    jobs [label=<<B>Agendador</B><BR/><FONT POINT-SIZE="9">[Node worker]</FONT><BR/><FONT POINT-SIZE="10">bem-estar recorrente, alarme sem<BR/>operador → supervisor, desconexão</FONT>>, fillcolor="#438dd5", fontcolor="white", color="#3c7fc0"];
+    integra [label=<<B>Conectores</B><BR/><FONT POINT-SIZE="9">[Node · webhooks e filas]</FONT><BR/><FONT POINT-SIZE="10">Zenvia, Telegram · Kommo, Autentique,<BR/>Iugu, Omie (negócio fora da Raro v2)</FONT>>, fillcolor="#438dd5", fontcolor="white", color="#3c7fc0"];
+    lia [label=<<B>LIA</B><BR/><FONT POINT-SIZE="9">[agente de IA de voz]</FONT><BR/><FONT POINT-SIZE="10">triagem automática, bem-estar,<BR/>apoio ao operador</FONT><BR/><FONT POINT-SIZE="9" COLOR="#ffdede">fora da Raro v2</FONT>>, fillcolor="#9bbfe3", fontcolor="white", color="#c0392b", style="rounded,filled,dashed"];
+    fila [label=<<B>Fila e tempo real</B><BR/><FONT POINT-SIZE="9">[Redis · proposta]</FONT><BR/><FONT POINT-SIZE="10">eventos, pub/sub para o painel</FONT>>, shape=cylinder, fillcolor="#438dd5", fontcolor="white", color="#3c7fc0"];
+    db [label=<<B>Banco de dados</B><BR/><FONT POINT-SIZE="9">[MongoDB · já usado pela LifeLink]</FONT><BR/><FONT POINT-SIZE="10">cliente, contrato, licença, usuário, ficha,<BR/>supervisão, alarme, atendimento, auditoria</FONT>>, shape=cylinder, fillcolor="#438dd5", fontcolor="white", color="#3c7fc0"];
+    arquivos [label=<<B>Arquivos</B><BR/><FONT POINT-SIZE="9">[S3 / Spaces]</FONT><BR/><FONT POINT-SIZE="10">contratos assinados, laudos,<BR/>gravações de chamadas</FONT>>, shape=cylinder, fillcolor="#438dd5", fontcolor="white", color="#3c7fc0"];
+
+    { rank=same; central; portal; app; }
+    { rank=same; ingestao; api; jobs; lia; }
+    { rank=same; fila; db; arquivos; integra; }
+  }
+
+  flespi [label=<<B>Flespi</B><BR/><FONT POINT-SIZE="9">[externo]</FONT><BR/><FONT POINT-SIZE="10">Eview, Suntech, Globalstar</FONT>>, fillcolor="#999999", fontcolor="white", color="#777777"];
+  telegram [label=<<B>Telegram → celular corporativo</B><BR/><FONT POINT-SIZE="9">[externo]</FONT><BR/><FONT POINT-SIZE="10">contingência que não depende do servidor</FONT>>, fillcolor="#999999", fontcolor="white", color="#777777"];
+  zenvia [label=<<B>Zenvia</B><BR/><FONT POINT-SIZE="9">[externo]</FONT><BR/><FONT POINT-SIZE="10">voz, SMS, WhatsApp</FONT>>, fillcolor="#999999", fontcolor="white", color="#777777"];
+  negocio [label=<<B>Kommo · Autentique · Iugu · Omie</B><BR/><FONT POINT-SIZE="9">[externos · fora da Raro v2]</FONT>>, fillcolor="#f2f2f2", fontcolor="#444444", color="#c0392b", style="rounded,filled,dashed"];
+  { rank=same; flespi; telegram; zenvia; negocio; }
+
+  operador -> central [label="HTTPS + WebSocket"];
+  backoffice -> central [label="HTTPS"];
+  cliente -> portal [style=dashed];
+  cliente -> app [style=dashed];
+
+  central -> api [label="REST, eventos\nao vivo"];
+  portal -> api [style=dashed];
+  app -> api [style=dashed];
+
+  flespi -> ingestao [label="stream MQTT/HTTP\n(protocolo a confirmar)", color="#1168bd", penwidth=2];
+  flespi -> telegram [label="contingência direta\n(como? a definir)", style=dashed, color="#c0392b"];
+  ingestao -> fila [label="alarmes"];
+  fila -> api [label="pub/sub"];
+  ingestao -> db;
+  api -> db [label="leitura e escrita\n+ auditoria"];
+  jobs -> fila;
+  jobs -> db;
+  api -> integra [label="comandos"];
+  integra -> zenvia [label="ligações, mensagens,\nconvites", dir=both];
+  integra -> telegram [label="cópia do alarme\nde emergência"];
+  integra -> negocio [style=dashed, color="#c0392b", dir=both];
+  lia -> api [style=dashed, color="#c0392b", label="registra atendimento\n(humano × agente)"];
+  lia -> zenvia [style=dashed, color="#c0392b", label="voz"];
+  api -> arquivos;
+  integra -> arquivos [label="gravações (fora\nda Raro v2)", style=dashed, color="#c0392b"];
+}

@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cliente · Resumo no celular</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1F4242}a:hover{color:#000000}
+input[type=range]{accent-color:#1F4242}
+</style>
+
+</head>
+<body>
+<div id="dc-root"></div>
+<script type="text/x-dc-template" id="dc-tpl">
+
+<div style="width: 390px; height: 2560px; position: relative; overflow: hidden; font-family: Sora, ui-sans-serif, system-ui, sans-serif; color: #1F4242; background: #F4F6F6">
+
+<header style="background: #773F3F; color: #FFFFFF; padding: 16px 20px 18px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13px; letter-spacing: 0.3em">MASSALAS</span><span style="font-size: 10px; color: rgba(255,255,255,0.85)">Painel MGR®</span></div>
+<span aria-label="Carla Menezes" style="width: 36px; height: 36px; border-radius: 999px; background: #BDF567; color: #1F4242; font-weight: 700; font-size: 12px; display: flex; align-items: center; justify-content: center">CM</span>
+</div>
+<div style="align-self: flex-start"><div style="position: relative"><button type="button" aria-haspopup="menu" aria-expanded="{{menuOpen}}" onClick="{{toggleMenu}}" style="font: inherit; font-size: 13px; color: #FFFFFF; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.4); border-radius: 10px; padding: 0 12px; min-height: 40px">{{menuLabel}} ▾</button><sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}"><div role="menu" style="position: absolute; left: 0; top: calc(100% + 6px); background: #FFFFFF; color: #1F4242; border-radius: 10px; box-shadow: 0 0 0 1px rgba(31,66,66,0.12), 0 18px 40px -20px rgba(0,0,0,0.55); padding: 6px; width: 240px; z-index: 50; display: flex; flex-direction: column; gap: 2px"><sc-for list="{{menuItems}}" as="mi" hint-placeholder-count="3"><button type="button" role="menuitem" onClick="{{mi.pick}}" style="{{mi.style}}">{{mi.label}}</button></sc-for></div></sc-if></div></div>
+</header>
+
+<div style="background: #FF6F00; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 24px), 0 100%)">
+<section aria-label="Placar do mês" style="background: #1F4242; color: #FFFFFF; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 30px), 0 calc(100% - 6px)); padding: 24px 20px 56px; display: flex; flex-direction: column; gap: 14px">
+<span style="align-self: flex-start; background: #FF6F00; color: #000000; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; padding: 5px 10px; border-radius: 999px">NOVEMBRO · 1 A 29</span>
+<h1 style="margin: 0; font-size: 28px; line-height: 36px; font-weight: 700; letter-spacing: -0.5px">A cada 100 refeições, <span style="background: #BDF567; color: #1F4242; padding: 0 6px; border-radius: 4px">15,4 kg</span> de comida foram para o lixo.</h1>
+<p style="margin: 0; font-size: 18px; line-height: 26px; font-weight: 300; color: #BDF567">Custou R$ 226 em alimento. Em outubro, R$ 241.</p>
+<div style="background: rgba(255,255,255,0.08); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 14px; color: rgba(255,255,255,0.85)">Por refeição</span><span style="font-size: 32px; line-height: 36px; font-weight: 700">154 <span style="font-size: 15px">g</span></span></div>
+<div role="img" aria-label="154 gramas por refeição; meta de 140 gramas" style="position: relative; height: 12px; background: rgba(255,255,255,0.15); border-radius: 999px">
+<div style="position: absolute; left: 0; top: 0; height: 12px; width: 70%; background: #BDF567; border-radius: 999px 0 0 999px"></div>
+<div style="position: absolute; left: 70%; top: 0; height: 12px; width: 7%; background: #FF6F00; border-radius: 0 999px 999px 0"></div>
+<div style="position: absolute; left: 70%; top: -5px; width: 2px; height: 22px; background: #FFFFFF"></div>
+</div>
+<span style="font-size: 14px; line-height: 20px">Faltam <b style="color: #BDF567">14 g</b> para a meta de 140 g. Em queda há 4 semanas.</span>
+</div>
+</section>
+</div>
+
+<main style="padding: 4px 16px 96px; display: flex; flex-direction: column; gap: 20px">
+
+<section aria-label="Para hoje" style="display: flex; flex-direction: column; gap: 8px">
+<b style="font-size: 15px">Para hoje</b>
+<a href="Cliente-Lancamentos-mobile.html" style="text-decoration: none; display: flex; gap: 10px; align-items: center; background: #FFFFFF; border-radius: 10px; padding: 14px; min-height: 44px; box-sizing: border-box; box-shadow: 0 0 0 1px rgba(31,66,66,0.12); font-size: 14px"><span style="width: 8px; height: 8px; flex: 0 0 8px; border-radius: 999px; background: #FF6F00"></span>Lançar refeições do almoço e do jantar</a>
+<a href="Cliente-Classificar.html" style="text-decoration: none; display: flex; gap: 10px; align-items: center; background: #FFFFFF; border-radius: 10px; padding: 14px; min-height: 44px; box-sizing: border-box; box-shadow: 0 0 0 1px rgba(31,66,66,0.12); font-size: 14px"><span style="width: 8px; height: 8px; flex: 0 0 8px; border-radius: 999px; background: #FF6F00"></span>Classificar 6 pesagens (18 kg)</a>
+<a href="Cliente-Coletas.html" style="text-decoration: none; color: #1F4242; display: flex; gap: 10px; align-items: center; background: #EEFCD9; border-radius: 10px; padding: 14px; font-size: 14px"><span style="width: 8px; height: 8px; flex: 0 0 8px; border-radius: 999px; background: #1F4242"></span>Próxima coleta: seg, 30/11, 7h–9h</a>
+</section>
+
+<section aria-label="Onde o alimento se perde" style="background: #FFFFFF; border-radius: 10px; box-shadow: 0 0 0 1px rgba(31,66,66,0.12); padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-size: 20px; line-height: 26px">Onde o alimento se perde</h2>
+<span style="font-size: 13px; color: rgba(31,66,66,0.8)">3.650 kg no mês, por etapa da cozinha</span>
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between; font-size: 14px"><b>Na bancada</b><span>52 g</span></div><div style="height: 12px; background: #F4F6F6; border-radius: 4px"><div style="width: 69%; height: 12px; background: #1F4242; border-radius: 4px"></div></div><span style="font-size: 13px">pré-preparo · 1.240 kg · R$ 14.260</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between; font-size: 14px"><b>Na panela</b><span>29 g</span></div><div style="height: 12px; background: #F4F6F6; border-radius: 4px"><div style="width: 50%; height: 12px; background: #BDF567; border-radius: 4px; box-shadow: inset 0 0 0 1px rgba(31,66,66,0.3)"></div></div><span style="font-size: 13px">sobra limpa · 690 kg · R$ 10.316</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between; font-size: 14px"><b>No balcão</b><span>22 g</span></div><div style="height: 12px; background: #F4F6F6; border-radius: 4px"><div style="width: 42%; height: 12px; background: #FF6F00; border-radius: 4px"></div></div><span style="font-size: 13px">sobra suja · 530 kg · R$ 8.533</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between; font-size: 14px"><b>No prato</b><span>50 g</span></div><div style="height: 12px; background: #F4F6F6; border-radius: 4px"><div style="width: 100%; height: 12px; background: #773F3F; border-radius: 4px"></div></div><span style="font-size: 13px; color: #C0521A; font-weight: 700">resto-ingesta · 1.190 kg · R$ 20.528</span></div>
+<p style="margin: 0; font-size: 14px; line-height: 20px; background: #F4F6F6; border-radius: 10px; padding: 12px 14px">O prato é a etapa mais cara: <b>38% do valor</b> com 33% do peso.</p>
+</section>
+
+<section aria-label="Duplo prejuízo" style="background: #1F4242; color: #FFFFFF; border-radius: 10px; padding: 20px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 18px 40px -20px rgba(0,0,0,0.55)">
+<span style="align-self: flex-start; background: #FF6F00; color: #000000; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; padding: 5px 10px; border-radius: 999px">DUPLO PREJUÍZO</span>
+<div style="display: flex; justify-content: space-between; font-size: 15px"><span style="color: rgba(255,255,255,0.85)">Alimento</span><b>R$ 53.637</b></div>
+<div style="display: flex; justify-content: space-between; font-size: 15px"><span style="color: rgba(255,255,255,0.85)">+ Coleta e destinação</span><b>R$ 3.468</b></div>
+<div style="display: flex; justify-content: space-between; font-size: 17px; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 10px"><span>= No mês</span><b style="color: #BDF567">R$ 57.105</b></div>
+<p style="margin: 4px 0 0; font-size: 14px; line-height: 20px; color: rgba(255,255,255,0.85)"><b style="font-size: 26px; color: #BDF567">R$ 15,64</b><br>é quanto cada quilo a menos na lixeira economiza.</p>
+</section>
+
+<section aria-label="Simulador de meta" style="background: #EEFCD9; border-radius: 10px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 20px; line-height: 26px">E se a cozinha reduzir…</h2>
+<label style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 14px"><b style="font-size: 26px">{{r}} g</b> por refeição</span>
+<input type="range" min="0" max="40" step="1" value="{{r}}" onChange="{{onR}}" aria-label="Redução em gramas por refeição" style="width: 100%; min-height: 32px">
+</label>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<div style="background: #FFFFFF; border-radius: 10px; padding: 12px"><span style="font-size: 12px">Menos lixo/mês</span><br><b style="font-size: 20px">{{kg}} kg</b></div>
+<div style="background: #FFFFFF; border-radius: 10px; padding: 12px"><span style="font-size: 12px">Economia/mês</span><br><b style="font-size: 20px">R$ {{econ}}</b></div>
+</div>
+<p style="margin: 0; font-size: 13px; line-height: 19px">{{frase}}</p>
+</section>
+
+<section aria-label="Onde agir primeiro" style="display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 20px; line-height: 26px">Onde agir primeiro</h2>
+<a href="Cliente-Desperdicio.html" style="text-decoration: none; background: #FFFFFF; border-radius: 10px; box-shadow: 0 0 0 1px rgba(31,66,66,0.12); padding: 16px; display: flex; gap: 14px; align-items: flex-start"><span style="font-size: 28px; line-height: 30px; font-weight: 700; color: #FF6F00">1</span><span style="display: flex; flex-direction: column; gap: 4px"><b style="font-size: 15px">Café da manhã · Fábrica 2</b><span style="font-size: 13px; line-height: 19px">210 g por refeição, 50% acima da meta. Produção acima do consumo.</span></span></a>
+<a href="Cliente-Desperdicio.html" style="text-decoration: none; background: #FFFFFF; border-radius: 10px; box-shadow: 0 0 0 1px rgba(31,66,66,0.12); padding: 16px; display: flex; gap: 14px; align-items: flex-start"><span style="font-size: 28px; line-height: 30px; font-weight: 700; color: #FF6F00">2</span><span style="display: flex; flex-direction: column; gap: 4px"><b style="font-size: 15px">Pratos devolvidos no almoço</b><span style="font-size: 13px; line-height: 19px">Pico de resto-ingesta entre 12h e 14h no Refeitório Central.</span></span></a>
+<a href="Cliente-Desperdicio.html" style="text-decoration: none; background: #FFFFFF; border-radius: 10px; box-shadow: 0 0 0 1px rgba(31,66,66,0.12); padding: 16px; display: flex; gap: 14px; align-items: flex-start"><span style="font-size: 28px; line-height: 30px; font-weight: 700; color: #FF6F00">3</span><span style="display: flex; flex-direction: column; gap: 4px"><b style="font-size: 15px">Quiabo refogado</b><span style="font-size: 13px; line-height: 19px">Sobra 15% acima da média do turno nos dias em que esteve no cardápio.</span></span></a>
+</section>
+
+<p style="margin: 0; font-size: 12px; color: rgba(31,66,66,0.8)">Dados ilustrativos para a proposta.</p>
+</main>
+
+<nav aria-label="Principal" style="position: absolute; left: 0; right: 0; bottom: 0; height: 68px; background: #FFFFFF; box-shadow: 0 -1px 0 rgba(31,66,66,0.15); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: center; text-align: center; font-size: 12px; font-weight: 600">
+<a href="Mobile-Cliente-Resumo.html" aria-current="page" style="text-decoration: none; padding: 10px 0; margin: 0 6px; border-radius: 10px; background: #EEFCD9">Resumo</a>
+<a href="Cliente-Desperdicio.html" style="text-decoration: none; padding: 12px 0">Desperdício</a>
+<a href="Cliente-Coletas.html" style="text-decoration: none; padding: 12px 0">Coletas</a>
+<a href="Cliente-Lancamentos-mobile.html" style="text-decoration: none; padding: 12px 0">Lançamentos</a>
+</nav>
+
+<sc-if value="{{toastOn}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #1F4242; color: #FFFFFF; font-size: 14px; line-height: 20px; padding: 14px 20px; border-radius: 10px; box-shadow: 0 18px 40px -20px rgba(0,0,0,0.55), 0 0 0 1px rgba(189,245,103,0.6); max-width: min(560px, 90%); z-index: 60">{{toast}}</div>
+</sc-if>
+</div>
+</script>
+<script>
+/* Mini-runtime do protótipo: lê o modelo da tela, aplica os valores e liga os botões. Funciona offline. */
+(function () {
+  var tpl = document.getElementById('dc-tpl').textContent;
+  var root = document.getElementById('dc-root');
+  var handlers = [];
+  var comp = null;
+  var pending = false;
+
+  function look(path, scope) {
+    path = path.trim();
+    if (path === 'true') return true;
+    if (path === 'false') return false;
+    var cur = scope, parts = path.split('.');
+    for (var i = 0; i < parts.length; i++) {
+      if (cur != null && typeof cur === 'object' && parts[i] in cur) cur = cur[parts[i]];
+      else return undefined;
+    }
+    return cur;
+  }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function holesText(s, scope) {
+    return s.replace(/\{\{\s*([^}]+?)\s*\}\}/g, function (m, p) {
+      var v = look(p, scope);
+      if (v == null || typeof v === 'object' || typeof v === 'function') return '';
+      return esc(v);
+    });
+  }
+  function holesInTag(tag, scope) {
+    tag = tag.replace(/\s(on[A-Z]\w*)="\{\{\s*([^}]+?)\s*\}\}"/g, function (m, ev, p) {
+      var f = look(p, scope);
+      if (typeof f !== 'function') return '';
+      handlers.push(f);
+      return ' data-dcev-' + ev.slice(2).toLowerCase() + '="' + (handlers.length - 1) + '"';
+    });
+    tag = tag.replace(/\svalue="\{\{\s*([^}]+?)\s*\}\}"/g, function (m, p) {
+      var v = look(p, scope); v = v == null ? '' : v;
+      return ' value="' + esc(v) + '" data-dcval="' + esc(v) + '"';
+    });
+    return holesText(tag, scope);
+  }
+  function processChunk(s, scope) {
+    return s.replace(/<!--[\s\S]*?-->|<\/[^>]*>|<[a-zA-Z][^>]*>|[^<]+/g, function (t) {
+      if (t.charAt(0) !== '<') return holesText(t, scope);
+      if (t.charAt(1) === '/' || t.charAt(1) === '!') return t;
+      return holesInTag(t, scope);
+    });
+  }
+  function expand(s, scope) {
+    var out = '', i = 0, re = /<(sc-if|sc-for)\b([^>]*)>/g;
+    while (true) {
+      re.lastIndex = i;
+      var m = re.exec(s);
+      if (!m) return out + processChunk(s.slice(i), scope);
+      out += processChunk(s.slice(i, m.index), scope);
+      var tag = m[1], attrs = m[2], oe = re.lastIndex;
+      var rc = new RegExp('<(/?)' + tag + '\\b[^>]*>', 'g'), depth = 0, cs = s.length, ce = s.length, mm;
+      rc.lastIndex = m.index;
+      while ((mm = rc.exec(s))) {
+        depth += mm[1] ? -1 : 1;
+        if (depth === 0) { cs = mm.index; ce = rc.lastIndex; break; }
+      }
+      var inner = s.slice(oe, cs);
+      if (tag === 'sc-if') {
+        var vm = /value="\{\{([^}]*)\}\}"/.exec(attrs);
+        if (vm && look(vm[1], scope)) out += expand(inner, scope);
+      } else {
+        var lm = /list="\{\{([^}]*)\}\}"/.exec(attrs), am = /as="(\w+)"/.exec(attrs);
+        var lst = (lm && look(lm[1], scope)) || [];
+        for (var k = 0; k < lst.length; k++) {
+          var sc = Object.assign({}, scope); sc[am ? am[1] : 'item'] = lst[k]; sc.$index = k;
+          out += expand(inner, sc);
+        }
+      }
+      i = ce;
+    }
+  }
+  function pathOf(el) {
+    var p = [];
+    while (el && el !== root) { var par = el.parentNode; if (!par) return null; p.unshift(Array.prototype.indexOf.call(par.children, el)); el = par; }
+    return el === root ? p : null;
+  }
+  function render() {
+    pending = false;
+    var a = document.activeElement, fp = null, sel = null;
+    if (a && root.contains(a)) { fp = pathOf(a); try { sel = [a.selectionStart, a.selectionEnd]; } catch (e) { sel = null; } }
+    var vals = comp.renderVals() || {};
+    handlers = [];
+    root.innerHTML = expand(tpl, vals);
+    var all = root.querySelectorAll('*');
+    for (var i = 0; i < all.length; i++) {
+      var el = all[i], at = el.attributes;
+      for (var j = 0; j < at.length; j++) {
+        if (at[j].name.indexOf('data-dcev-') === 0) {
+          (function (el, ev, f) {
+            var type = ev;
+            if (ev === 'change' && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA')) type = 'input';
+            el.addEventListener(type, function (e) { f(e); });
+          })(el, at[j].name.slice(10), handlers[+at[j].value]);
+        }
+      }
+      if (el.hasAttribute('data-dcval')) el.value = el.getAttribute('data-dcval');
+    }
+    if (fp) {
+      var t = root;
+      for (var q = 0; q < fp.length && t; q++) t = t.children[fp[q]];
+      if (t && t.focus) { t.focus(); if (sel) { try { t.setSelectionRange(sel[0], sel[1]); } catch (e) {} } }
+    }
+  }
+  function schedule() { if (!pending) { pending = true; Promise.resolve().then(render); } }
+  window.DCLogic = function () { this.props = {}; this.state = undefined; };
+  window.DCLogic.prototype.setState = function (o) {
+    if (typeof o === 'function') o = o(this.state || {}, this.props);
+    this.state = Object.assign({}, this.state || {}, o);
+    schedule();
+  };
+  window.DCLogic.prototype.forceUpdate = function () { schedule(); };
+  window.__dcStart = function (C) {
+    comp = new C();
+    render();
+    if (comp.componentDidMount) comp.componentDidMount();
+  };
+})();
+
+</script>
+<script>
+
+class Component extends DCLogic {
+toastMsg(m) {
+this.setState({ toast: m });
+clearTimeout(this._tt);
+this._tt = setTimeout(() => this.setState({ toast: '' }), 3800);
+}
+componentWillUnmount() { clearTimeout(this._tt); }
+menuVals(s, key, opts, def, note) {
+const cur = s[key] || def;
+return {
+menuOpen: !!s.menuOpen,
+menuLabel: cur,
+toggleMenu: () => this.setState({ menuOpen: !s.menuOpen }),
+menuItems: opts.map((l) => ({
+label: l,
+style: 'font: inherit; font-size: 14px; text-align: left; border: 0; border-radius: 8px; padding: 10px 12px; min-height: 44px; color: #1F4242; background: ' + (l === cur ? '#EEFCD9' : '#FFFFFF') + '; font-weight: ' + (l === cur ? '700' : '400'),
+pick: () => { this.setState({ [key]: l, menuOpen: false }); if (l !== cur && note) this.toastMsg(note); }
+}))
+};
+}
+renderVals() {
+const s = this.state || {};
+const r = (s.r != null) ? s.r : 14;
+const kg = r * 23.7;
+const econ = kg * 15.64;
+const fmt0 = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 0 });
+const anual = fmt0.format(econ * 12);
+return {
+...this.menuVals(s, 'planta', ['Planta Betim · novembro', 'Planta Betim · outubro', 'Planta Contagem · novembro'], 'Planta Betim · novembro', 'No protótipo os números são os mesmos para qualquer unidade ou mês.'),
+r: r, kg: fmt0.format(kg), econ: fmt0.format(econ),
+frase: r === 0 ? 'Arraste para ver quanto a cozinha economiza ao reduzir o desperdício.' : (r >= 14 ? 'Bate a meta de 140 g. Em 12 meses, cerca de R$ ' + anual + '.' : 'Ainda acima da meta de 140 g. Em 12 meses, cerca de R$ ' + anual + '.'),
+onR: (e) => this.setState({ r: Number(e.target.value) }),
+toastOn: !!s.toast, toast: s.toast || ''
+};
+}
+}
+
+window.__dcStart(Component);
+</script>
+</body>
+</html>

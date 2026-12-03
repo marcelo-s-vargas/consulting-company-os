@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Massalas · Clientes</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F6F6}
+a{color:#1F4242}a:hover{color:#000000}
+.narrow{display:none}
+@media (max-width:720px){
+.hdr{gap:12px!important;padding:0 16px!important}
+.tabs{order:3;flex:1 1 100%!important;flex-wrap:nowrap!important;overflow-x:auto}
+.tabs a{padding:12px!important;white-space:nowrap}
+.tools button{display:none!important}
+.pg{padding:20px 16px 40px!important;gap:24px!important}
+.hero{padding:32px 16px 88px!important}
+.big{font-size:30px!important;line-height:38px!important;letter-spacing:-0.5px!important}
+.lead{font-size:19px!important;line-height:27px!important}
+.eq{grid-template-columns:1fr!important}
+.wide{display:none!important}
+.narrow{display:flex!important}
+}
+</style>
+</helmet>
+<div style="font-family: Sora, ui-sans-serif, system-ui, sans-serif; color: #1F4242; background: #F4F6F6; min-height: 833px">
+<header style="background: #1F4242; color: #FFFFFF">
+<div class="hdr" style="max-width: 1280px; margin: 0 auto; padding: 0 32px; display: flex; align-items: center; gap: 32px; flex-wrap: wrap; min-height: 72px">
+<div style="display: flex; flex-direction: column; gap: 2px; padding: 12px 0"><span style="font-size: 17px; letter-spacing: 0.3em">MASSALAS</span><span style="font-size: 11px; color: rgba(255,255,255,0.85)">Operação MGR®</span></div>
+<nav class="tabs" aria-label="Principal" style="display: flex; gap: 4px; flex-wrap: wrap; flex: 1 1 auto">
+<a href="Operacao-Hoje.dc.html" style="text-decoration: none; color: #FFFFFF; font-size: 14.5px; font-weight: 700; padding: 24px 14px; display: flex; gap: 8px; align-items: center">Hoje <span style="background: #FF6F00; color: #000000; font-size: 12px; padding: 1px 8px; border-radius: 999px">6</span></a>
+<a href="Operacao-Clientes.dc.html" aria-current="page" style="text-decoration: none; color: #BDF567; font-size: 14.5px; font-weight: 700; padding: 24px 14px 21px; border-bottom: 3px solid #BDF567; display: flex; gap: 8px; align-items: center">Clientes</a>
+<a href="Operacao-Coletas.dc.html" style="text-decoration: none; color: #FFFFFF; font-size: 14.5px; font-weight: 700; padding: 24px 14px; display: flex; gap: 8px; align-items: center">Coletas</a>
+<a href="Operacao-Balancas-Status.dc.html" style="text-decoration: none; color: #FFFFFF; font-size: 14.5px; font-weight: 700; padding: 24px 14px; display: flex; gap: 8px; align-items: center">Balanças</a>
+<a href="Operacao-Faturamento.dc.html" style="text-decoration: none; color: #FFFFFF; font-size: 14.5px; font-weight: 700; padding: 24px 14px; display: flex; gap: 8px; align-items: center">Faturamento</a>
+<a href="Operacao-Cadastros.dc.html" style="text-decoration: none; color: #FFFFFF; font-size: 14.5px; font-weight: 700; padding: 24px 14px; display: flex; gap: 8px; align-items: center">Cadastros</a>
+</nav>
+<span aria-label="Bruno Teixeira, Operação" style="width: 40px; height: 40px; border-radius: 999px; background: #BDF567; color: #1F4242; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center">BT</span>
+</div>
+</header>
+<main class="pg" style="max-width: 1280px; margin: 0 auto; padding: 32px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap">
+<div>
+<h1 style="margin: 0; font-size: 28px; line-height: 34px; letter-spacing: -0.4px">Clientes</h1>
+<p style="margin: 6px 0 0; font-size: 14px; color: rgba(31,66,66,0.8)">Carteira da Massalas: módulo, desperdício, fatura e alertas de cada cliente</p>
+</div>
+<button type="button" onClick="{{toggleForm}}" style="font: inherit; font-size: 14px; font-weight: 700; min-height: 44px; padding: 0 16px; border-radius: 10px; border: 0; background: #BDF567; color: #1F4242">+ Novo cliente</button>
+</div>
+
+<sc-if value="{{formOpen}}" hint-placeholder-val="{{ false }}">
+<div role="group" style="background: #FFFFFF; border-radius: 10px; box-shadow: 0 0 0 1px rgba(31,66,66,0.12); padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<b style="font-size: 16px">Novo cliente</b>
+<div style="display: flex; gap: 12px; flex-wrap: wrap">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; flex: 1 1 180px; min-width: 0">Nome da empresa<input type="text" required value="{{fNome}}" onChange="{{setNome}}" placeholder="Ex.: Construtora Exemplo" style="font: inherit; font-size: 14px; min-height: 44px; border: 1px solid rgba(31,66,66,0.3); border-radius: 10px; padding: 0 12px; color: #1F4242; background: #FFFFFF; box-sizing: border-box; width: 100%"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; flex: 1 1 180px; min-width: 0">Segmento<select value="{{fSeg}}" onChange="{{setSeg}}" style="font: inherit; font-size: 14px; min-height: 44px; border: 1px solid rgba(31,66,66,0.3); border-radius: 10px; padding: 0 12px; color: #1F4242; background: #FFFFFF; box-sizing: border-box; width: 100%"><option>Indústria</option><option>Food service</option><option>Saúde</option><option>Educação</option><option>Shopping</option><option>Indústria alimentícia</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; flex: 1 1 180px; min-width: 0">Módulo<select value="{{fMod}}" onChange="{{setMod}}" style="font: inherit; font-size: 14px; min-height: 44px; border: 1px solid rgba(31,66,66,0.3); border-radius: 10px; padding: 0 12px; color: #1F4242; background: #FFFFFF; box-sizing: border-box; width: 100%"><option>1</option><option>2</option><option>N</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; flex: 1 1 180px; min-width: 0">Preço por kg (R$)<input type="text" value="{{fPreco}}" onChange="{{setPreco}}" style="font: inherit; font-size: 14px; min-height: 44px; border: 1px solid rgba(31,66,66,0.3); border-radius: 10px; padding: 0 12px; color: #1F4242; background: #FFFFFF; box-sizing: border-box; width: 100%"></label>
+</div>
+<div style="display: flex; gap: 12px; flex-wrap: wrap"><button type="button" onClick="{{criar}}" style="font: inherit; font-size: 14px; font-weight: 700; min-height: 44px; padding: 0 16px; border-radius: 10px; border: 0; background: #1F4242; color: #FFFFFF">Criar cliente</button><button type="button" onClick="{{toggleForm}}" style="font: inherit; font-size: 14px; font-weight: 700; min-height: 44px; padding: 0 16px; border-radius: 10px; border: 2px solid #1F4242; background: #FFFFFF; color: #1F4242">Cancelar</button></div>
+</div>
+</sc-if>
+<section style="background: #FFFFFF; border-radius: 10px; box-shadow: 0 0 0 1px rgba(31,66,66,0.12); padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; max-width: 360px">Buscar cliente<input type="search" value="{{busca}}" onChange="{{setBusca}}" placeholder="Nome ou segmento" style="font: inherit; font-size: 14px; min-height: 44px; border: 1px solid rgba(31,66,66,0.3); border-radius: 10px; padding: 0 12px; color: #1F4242; background: #FFFFFF; box-sizing: border-box; width: 100%"></label>
+<div style="overflow-x: auto"><table style="width: 100%; border-collapse: collapse; font-size: 14px; min-width: 900px">
+<thead><tr style="text-align: left; font-size: 12px; color: rgba(31,66,66,0.8)"><th style="padding: 8px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">Cliente</th><th style="padding: 8px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">Segmento</th><th style="padding: 8px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">Módulo</th><th style="padding: 8px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">Lixeiras</th><th style="padding: 8px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">g por refeição × meta</th><th style="padding: 8px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">Fatura de novembro</th><th style="padding: 8px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">Situação</th><th style="padding: 8px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">Alertas</th></tr></thead>
+<tbody>
+<sc-for list="{{lista}}" as="c" hint-placeholder-count="5">
+<tr><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)"><a href="Operacao-Balancas.dc.html" style="font-weight: 700">{{c.nome}}</a></td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">{{c.seg}}</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">{{c.mod}}</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">{{c.lix}}</td><td style="{{c.gStyle}}">{{c.g}}</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">{{c.fat}}</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)"><span style="{{c.stStyle}}">{{c.st}}</span></td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15); font-size: 13px">{{c.alerta}}</td></tr>
+</sc-for>
+</tbody></table></div>
+<sc-if value="{{vazio}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 14px">Nenhum cliente encontrado para "{{busca}}".</p></sc-if>
+<p style="margin: 0; font-size: 13px; color: rgba(31,66,66,0.8)">No protótipo, qualquer cliente abre a ficha da Metalúrgica Exemplo.</p>
+</section>
+<p style="margin: 0; font-size: 13px; color: rgba(31,66,66,0.8)">Dados ilustrativos para a proposta.</p>
+</main>
+
+<sc-if value="{{toastOn}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #1F4242; color: #FFFFFF; font-size: 14px; line-height: 20px; padding: 14px 20px; border-radius: 10px; box-shadow: 0 18px 40px -20px rgba(0,0,0,0.55), 0 0 0 1px rgba(189,245,103,0.6); max-width: min(560px, 90%); z-index: 60">{{toast}}</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":833}}'>
+class Component extends DCLogic {
+toastMsg(m) {
+this.setState({ toast: m });
+clearTimeout(this._tt);
+this._tt = setTimeout(() => this.setState({ toast: '' }), 3800);
+}
+componentWillUnmount() { clearTimeout(this._tt); }
+menuVals(s, key, opts, def, note) {
+const cur = s[key] || def;
+return {
+menuOpen: !!s.menuOpen,
+menuLabel: cur,
+toggleMenu: () => this.setState({ menuOpen: !s.menuOpen }),
+menuItems: opts.map((l) => ({
+label: l,
+style: 'font: inherit; font-size: 14px; text-align: left; border: 0; border-radius: 8px; padding: 10px 12px; min-height: 44px; color: #1F4242; background: ' + (l === cur ? '#EEFCD9' : '#FFFFFF') + '; font-weight: ' + (l === cur ? '700' : '400'),
+pick: () => { this.setState({ [key]: l, menuOpen: false }); if (l !== cur && note) this.toastMsg(note); }
+}))
+};
+}
+renderVals() {
+const s = this.state || {};
+const BASE = [
+{nome: 'Metalúrgica Exemplo', seg: 'Indústria', mod: 'N', lix: '12', g: '152 g / 140', acima: true, fat: 'R$ 8.270,68', st: 'Ativo', alerta: '1 balança offline · 13 pesagens a classificar'},
+{nome: 'Restaurante Corporativo Exemplo', seg: 'Food service', mod: '2', lix: '6', g: '158 g / 150', acima: true, fat: 'R$ 7.410,00', st: 'Ativo', alerta: 'Bateria em 12% na L19'},
+{nome: 'Hospital Exemplo', seg: 'Saúde', mod: '2', lix: '3', g: '143 g / 160', acima: false, fat: 'R$ 4.120,00', st: 'Ativo', alerta: 'Refeições de 2 dias sem lançamento'},
+{nome: 'Shopping Exemplo', seg: 'Shopping', mod: '1', lix: '2', g: '173 g · sem meta', acima: false, fat: 'R$ 6.214,00', st: 'Ativo', alerta: '—'},
+{nome: 'Laticínio Exemplo', seg: 'Indústria alimentícia', mod: '1', lix: '1', g: '—', acima: false, fat: '—', st: 'Em implantação', alerta: 'Piloto da balança'}
+];
+const todos = BASE.concat(s.novos || []);
+const q = (s.busca || '').toLowerCase();
+const lista = todos.filter((c) => !q || c.nome.toLowerCase().indexOf(q) >= 0 || c.seg.toLowerCase().indexOf(q) >= 0).map((c) => Object.assign({}, c, {
+gStyle: 'padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15); font-weight: 700' + (c.acima ? '; color: #C0521A' : ''),
+stStyle: 'font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; ' + (c.st === 'Ativo' ? 'background: #EEFCD9' : 'background: #FFE9D9; color: #C0521A')
+}));
+return {
+busca: s.busca || '', setBusca: (e) => this.setState({ busca: e.target.value }),
+lista: lista, vazio: lista.length === 0,
+formOpen: !!s.formOpen, toggleForm: () => this.setState({ formOpen: !s.formOpen }),
+fNome: s.fNome || '', fSeg: s.fSeg || 'Indústria', fMod: s.fMod || '2', fPreco: s.fPreco || '0,95',
+setNome: (e) => this.setState({ fNome: e.target.value }), setSeg: (e) => this.setState({ fSeg: e.target.value }),
+setMod: (e) => this.setState({ fMod: e.target.value }), setPreco: (e) => this.setState({ fPreco: e.target.value }),
+criar: (e) => {
+e.preventDefault();
+if (!s.fNome) { this.toastMsg('Informe o nome da empresa.'); return; }
+const n = {nome: s.fNome, seg: s.fSeg || 'Indústria', mod: s.fMod || '2', lix: '0', g: '—', acima: false, fat: '—', st: 'Em implantação', alerta: 'Cadastrar unidades, refeitórios e balanças'};
+this.setState({ novos: (s.novos || []).concat([n]), formOpen: false, fNome: '' });
+this.toastMsg(n.nome + ' criado em implantação. Próximo passo: estrutura e balanças.');
+},
+toastOn: !!s.toast, toast: s.toast || ''
+};
+}
+}
+</script>
+</body>
+</html>

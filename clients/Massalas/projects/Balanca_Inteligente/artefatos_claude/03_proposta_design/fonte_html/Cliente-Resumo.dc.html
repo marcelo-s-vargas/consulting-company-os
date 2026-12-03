@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Cliente · Resumo do mês</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F6F6}
+a{color:#1F4242}a:hover{color:#000000}
+.narrow{display:none}
+@media (max-width:720px){
+.hdr{gap:12px!important;padding:0 16px!important}
+.tabs{order:3;flex:1 1 100%!important;flex-wrap:nowrap!important;overflow-x:auto}
+.tabs a{padding:12px!important;white-space:nowrap}
+.tools button{display:none!important}
+.pg{padding:20px 16px 40px!important;gap:24px!important}
+.hero{padding:32px 16px 88px!important}
+.big{font-size:30px!important;line-height:38px!important;letter-spacing:-0.5px!important}
+.lead{font-size:19px!important;line-height:27px!important}
+.eq{grid-template-columns:1fr!important}
+.wide{display:none!important}
+.narrow{display:flex!important}
+}
+input[type=range]{accent-color:#1F4242}
+</style>
+</helmet>
+<div style="font-family: Sora, ui-sans-serif, system-ui, sans-serif; color: #1F4242; background: #F4F6F6; min-height: 1862px">
+
+<header style="background: #773F3F; color: #FFFFFF">
+<div class="hdr" style="max-width: 1280px; margin: 0 auto; padding: 0 32px; display: flex; align-items: center; gap: 32px; flex-wrap: wrap; min-height: 72px">
+<div style="display: flex; flex-direction: column; gap: 2px; padding: 12px 0"><span style="font-size: 17px; letter-spacing: 0.3em">MASSALAS</span><span style="font-size: 11px; color: rgba(255,255,255,0.85)">Painel MGR®</span></div>
+<nav class="tabs" aria-label="Principal" style="display: flex; gap: 4px; flex-wrap: wrap; flex: 1 1 auto">
+<a href="Cliente-Resumo.dc.html" aria-current="page" style="text-decoration: none; color: #BDF567; font-size: 14.5px; font-weight: 700; padding: 24px 14px 21px; border-bottom: 3px solid #BDF567; display: flex; gap: 8px; align-items: center">Resumo</a>
+<a href="Cliente-Desperdicio.dc.html" style="text-decoration: none; color: #FFFFFF; font-size: 14.5px; font-weight: 700; padding: 24px 14px; display: flex; gap: 8px; align-items: center">Desperdício</a>
+<a href="Cliente-Coletas.dc.html" style="text-decoration: none; color: #FFFFFF; font-size: 14.5px; font-weight: 700; padding: 24px 14px; display: flex; gap: 8px; align-items: center">Coletas e faturas</a>
+<a href="Cliente-Lancamentos-mobile.dc.html" style="text-decoration: none; color: #FFFFFF; font-size: 14.5px; font-weight: 700; padding: 24px 14px; display: flex; gap: 8px; align-items: center">Lançamentos <span style="background: #FF6F00; color: #000000; font-size: 12px; padding: 1px 8px; border-radius: 999px">2</span></a>
+</nav>
+<div class="tools" style="display: flex; gap: 12px; align-items: center"><div style="position: relative"><button type="button" aria-haspopup="menu" aria-expanded="{{menuOpen}}" onClick="{{toggleMenu}}" style="font: inherit; font-size: 14px; color: #FFFFFF; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.4); border-radius: 10px; padding: 10px 14px; min-height: 44px">{{menuLabel}} ▾</button><sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}"><div role="menu" style="position: absolute; right: 0; top: calc(100% + 6px); background: #FFFFFF; color: #1F4242; border-radius: 10px; box-shadow: 0 0 0 1px rgba(31,66,66,0.12), 0 18px 40px -20px rgba(0,0,0,0.55); padding: 6px; width: 260px; z-index: 50; display: flex; flex-direction: column; gap: 2px"><sc-for list="{{menuItems}}" as="mi" hint-placeholder-count="3"><button type="button" role="menuitem" onClick="{{mi.pick}}" style="{{mi.style}}">{{mi.label}}</button></sc-for></div></sc-if></div><span aria-label="Rafael Souza" style="width: 40px; height: 40px; border-radius: 999px; background: #BDF567; color: #1F4242; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center">RS</span></div>
+</div>
+</header>
+
+<div style="background: #FF6F00; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 40px), 0 100%)">
+<section class="hero" aria-label="Placar do mês" style="background: #1F4242; color: #FFFFFF; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 48px), 0 calc(100% - 8px)); padding: 48px 32px 104px">
+<div style="max-width: 1216px; margin: 0 auto; display: flex; gap: 48px; flex-wrap: wrap; align-items: center">
+<div style="flex: 999 1 560px; display: flex; flex-direction: column; gap: 18px">
+<span style="align-self: flex-start; background: #FF6F00; color: #000000; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; padding: 6px 12px; border-radius: 999px">NOVEMBRO · 1 A 29</span>
+<h1 class="big" style="margin: 0; font-size: 46px; line-height: 54px; font-weight: 700; letter-spacing: -0.9px">A cada 100 refeições, <span style="background: #BDF567; color: #1F4242; padding: 0 8px; border-radius: 4px">15,4 kg</span> de comida foram para o lixo.</h1>
+<p class="lead" style="margin: 0; font-size: 26px; line-height: 34px; font-weight: 300; color: #BDF567">Isso custou R$ 226 em alimento. Em outubro eram R$ 241.</p>
+</div>
+<div style="flex: 1 1 380px; background: rgba(255,255,255,0.08); border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><span style="font-size: 15px; color: rgba(255,255,255,0.85)">Por refeição</span><span style="font-size: 40px; line-height: 44px; font-weight: 700">154 <span style="font-size: 18px">g</span></span></div>
+<div role="img" aria-label="154 gramas por refeição; meta de 140 gramas" style="position: relative; height: 16px; background: rgba(255,255,255,0.15); border-radius: 999px">
+<div style="position: absolute; left: 0; top: 0; height: 16px; width: 70%; background: #BDF567; border-radius: 999px 0 0 999px"></div>
+<div style="position: absolute; left: 70%; top: 0; height: 16px; width: 7%; background: #FF6F00; border-radius: 0 999px 999px 0"></div>
+<div style="position: absolute; left: 70%; top: -6px; width: 2px; height: 28px; background: #FFFFFF"></div>
+</div>
+<div style="display: flex; justify-content: space-between; font-size: 13px; color: rgba(255,255,255,0.85)"><span>0 g</span><span>meta 140 g</span><span>200 g</span></div>
+<p style="margin: 0; font-size: 15px; line-height: 22px">Faltam <b style="color: #BDF567">14 g por refeição</b> para a meta. A tendência das últimas 4 semanas é de queda: 160 → 149 g.</p>
+</div>
+</div>
+</section>
+</div>
+
+<main class="pg" style="max-width: 1280px; margin: 0 auto; padding: 8px 32px 48px; display: flex; flex-direction: column; gap: 32px">
+
+<section aria-label="Para hoje" style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center">
+<b style="font-size: 15px; margin-right: 4px">Para hoje</b>
+<a href="Cliente-Lancamentos-mobile.dc.html" style="text-decoration: none; display: flex; gap: 10px; align-items: center; background: #FFFFFF; border-radius: 999px; padding: 10px 16px; box-shadow: 0 0 0 1px rgba(31,66,66,0.12); font-size: 14px"><span style="width: 8px; height: 8px; border-radius: 999px; background: #FF6F00"></span>Lançar refeições do almoço e do jantar</a>
+<a href="Cliente-Classificar.dc.html" style="text-decoration: none; display: flex; gap: 10px; align-items: center; background: #FFFFFF; border-radius: 999px; padding: 10px 16px; box-shadow: 0 0 0 1px rgba(31,66,66,0.12); font-size: 14px"><span style="width: 8px; height: 8px; border-radius: 999px; background: #FF6F00"></span>Classificar 6 pesagens (18 kg fora dos números)</a>
+<a href="Cliente-Coletas.dc.html" style="text-decoration: none; color: #1F4242; display: flex; gap: 10px; align-items: center; background: #EEFCD9; border-radius: 999px; padding: 10px 16px; font-size: 14px"><span style="width: 8px; height: 8px; border-radius: 999px; background: #1F4242"></span>Próxima coleta: seg, 30/11, 7h–9h</a>
+</section>
+
+<section aria-label="Onde o alimento se perde" style="background: #FFFFFF; border-radius: 10px; box-shadow: 0 0 0 1px rgba(31,66,66,0.12); padding: 28px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap">
+<div>
+<h2 style="margin: 0; font-size: 24px; line-height: 32px; letter-spacing: -0.3px">Onde o alimento se perde</h2>
+<p style="margin: 4px 0 0; font-size: 14px; color: rgba(31,66,66,0.8)">O caminho da comida na cozinha, e quanto sai em cada etapa. 3.650 kg no mês.</p>
+</div>
+<a href="Cliente-Desperdicio.dc.html" style="font-size: 14px; font-weight: 700">Ver análise completa</a>
+</div>
+<svg class="wide" role="img" aria-label="Perdas por etapa: na bancada 1.240 kg, R$ 14.260; na panela 690 kg, R$ 10.316; no balcão 530 kg, R$ 8.533; no prato 1.190 kg, R$ 20.528, a etapa mais cara" viewBox="0 0 1120 300" style="width: 100%; height: auto; font-family: Sora, sans-serif">
+<rect x="40" y="36" width="1040" height="48" rx="24" fill="#F4F6F6" stroke="rgba(31,66,66,0.15)"/>
+<text x="64" y="66" font-size="14" fill="#1F4242" font-weight="600">Insumo recebido</text>
+<text x="1056" y="66" font-size="14" fill="#1F4242" font-weight="600" text-anchor="end">Refeição consumida</text>
+<path d="M 300 60 L 330 60 M 560 60 L 590 60 M 820 60 L 850 60" stroke="#1F4242" stroke-width="2" fill="none"/>
+<rect x="175" y="84" width="50" height="112" rx="4" fill="#1F4242"/>
+<rect x="446" y="84" width="28" height="112" rx="4" fill="#BDF567" stroke="rgba(31,66,66,0.35)"/>
+<rect x="710" y="84" width="21" height="112" rx="4" fill="#FF6F00"/>
+<rect x="956" y="84" width="48" height="112" rx="4" fill="#773F3F"/>
+<text x="200" y="224" font-size="16" font-weight="700" fill="#1F4242" text-anchor="middle">Na bancada</text>
+<text x="200" y="244" font-size="13" fill="#1F4242" text-anchor="middle">pré-preparo</text>
+<text x="200" y="270" font-size="15" font-weight="700" fill="#1F4242" text-anchor="middle">1.240 kg · R$ 14.260</text>
+<text x="200" y="290" font-size="13" fill="#1F4242" text-anchor="middle">52 g por refeição</text>
+<text x="460" y="224" font-size="16" font-weight="700" fill="#1F4242" text-anchor="middle">Na panela</text>
+<text x="460" y="244" font-size="13" fill="#1F4242" text-anchor="middle">sobra limpa</text>
+<text x="460" y="270" font-size="15" font-weight="700" fill="#1F4242" text-anchor="middle">690 kg · R$ 10.316</text>
+<text x="460" y="290" font-size="13" fill="#1F4242" text-anchor="middle">29 g por refeição</text>
+<text x="720" y="224" font-size="16" font-weight="700" fill="#1F4242" text-anchor="middle">No balcão</text>
+<text x="720" y="244" font-size="13" fill="#1F4242" text-anchor="middle">sobra suja</text>
+<text x="720" y="270" font-size="15" font-weight="700" fill="#1F4242" text-anchor="middle">530 kg · R$ 8.533</text>
+<text x="720" y="290" font-size="13" fill="#1F4242" text-anchor="middle">22 g por refeição</text>
+<rect x="1012" y="112" width="96" height="26" rx="13" fill="#FF6F00"/>
+<text x="1060" y="130" font-size="12" font-weight="700" fill="#000000" text-anchor="middle">maior custo</text>
+<text x="980" y="224" font-size="16" font-weight="700" fill="#1F4242" text-anchor="middle">No prato</text>
+<text x="980" y="244" font-size="13" fill="#1F4242" text-anchor="middle">resto-ingesta</text>
+<text x="980" y="270" font-size="15" font-weight="700" fill="#C0521A" text-anchor="middle">1.190 kg · R$ 20.528</text>
+<text x="980" y="290" font-size="13" fill="#1F4242" text-anchor="middle">50 g por refeição</text>
+</svg>
+<div class="narrow" style="flex-direction: column; gap: 14px">
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between; font-size: 14px"><b>Na bancada · pré-preparo</b><span>52 g</span></div><div style="height: 12px; background: #F4F6F6; border-radius: 4px"><div style="width: 69%; height: 12px; background: #1F4242; border-radius: 4px"></div></div><span style="font-size: 13px">1.240 kg · R$ 14.260</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between; font-size: 14px"><b>Na panela · sobra limpa</b><span>29 g</span></div><div style="height: 12px; background: #F4F6F6; border-radius: 4px"><div style="width: 50%; height: 12px; background: #BDF567; border-radius: 4px; box-shadow: inset 0 0 0 1px rgba(31,66,66,0.3)"></div></div><span style="font-size: 13px">690 kg · R$ 10.316</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between; font-size: 14px"><b>No balcão · sobra suja</b><span>22 g</span></div><div style="height: 12px; background: #F4F6F6; border-radius: 4px"><div style="width: 42%; height: 12px; background: #FF6F00; border-radius: 4px"></div></div><span style="font-size: 13px">530 kg · R$ 8.533</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between; font-size: 14px"><b>No prato · resto-ingesta</b><span>50 g</span></div><div style="height: 12px; background: #F4F6F6; border-radius: 4px"><div style="width: 100%; height: 12px; background: #773F3F; border-radius: 4px"></div></div><span style="font-size: 13px; color: #C0521A; font-weight: 700">1.190 kg · R$ 20.528 · maior custo</span></div>
+</div>
+<p style="margin: 0; font-size: 15px; line-height: 22px; background: #F4F6F6; border-radius: 10px; padding: 14px 16px">O prato é a etapa mais cara: <b>38% do valor perdido</b> com 33% do peso. A comida que volta já levou insumo, gás, energia e mão de obra.</p>
+</section>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr)); gap: 24px">
+
+<section aria-label="Duplo prejuízo" style="background: #1F4242; color: #FFFFFF; border-radius: 10px; padding: 28px; display: flex; flex-direction: column; gap: 18px; box-shadow: 0 18px 40px -20px rgba(0,0,0,0.55)">
+<span style="align-self: flex-start; background: #FF6F00; color: #000000; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; padding: 5px 12px; border-radius: 999px">DUPLO PREJUÍZO</span>
+<div class="eq" style="display: grid; grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr) 24px minmax(0, 1fr); gap: 8px; align-items: end">
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; color: rgba(255,255,255,0.85)">Alimento</span><b style="font-size: 26px; line-height: 32px">R$ 53.637</b></div>
+<span style="font-size: 26px; text-align: center; color: #BDF567">+</span>
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; color: rgba(255,255,255,0.85)">Coleta e destinação</span><b style="font-size: 26px; line-height: 32px">R$ 3.468</b></div>
+<span style="font-size: 26px; text-align: center; color: #BDF567">=</span>
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; color: rgba(255,255,255,0.85)">No mês</span><b style="font-size: 26px; line-height: 32px; color: #BDF567">R$ 57.105</b></div>
+</div>
+<div style="border-top: 1px solid rgba(255,255,255,0.2); padding-top: 16px; display: flex; gap: 16px; align-items: baseline; flex-wrap: wrap">
+<span style="font-size: 40px; line-height: 44px; font-weight: 700; color: #BDF567">R$ 15,64</span>
+<span style="font-size: 15px; line-height: 22px; color: rgba(255,255,255,0.85); flex: 1 1 220px">é quanto cada quilo que não vai para a lixeira economiza, somando as duas pontas.</span>
+</div>
+</section>
+
+<section aria-label="Simulador de meta" style="background: #EEFCD9; border-radius: 10px; padding: 28px; display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: 22px; line-height: 30px">E se a cozinha reduzir…</h2>
+<label style="display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 15px"><b style="font-size: 28px">{{r}} g</b> por refeição</span>
+<input type="range" min="0" max="40" step="1" value="{{r}}" onChange="{{onR}}" aria-label="Redução em gramas por refeição" style="width: 100%; min-height: 32px">
+</label>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<div style="background: #FFFFFF; border-radius: 10px; padding: 14px 16px"><span style="font-size: 13px">Menos lixo por mês</span><br><b style="font-size: 26px; line-height: 34px">{{kg}} kg</b></div>
+<div style="background: #FFFFFF; border-radius: 10px; padding: 14px 16px"><span style="font-size: 13px">Economia por mês</span><br><b style="font-size: 26px; line-height: 34px">R$ {{econ}}</b></div>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 20px">{{frase}}</p>
+</section>
+
+</div>
+
+<section aria-label="Onde agir primeiro" style="display: flex; flex-direction: column; gap: 16px">
+<div>
+<h2 style="margin: 0; font-size: 24px; line-height: 32px; letter-spacing: -0.3px">Onde agir primeiro</h2>
+<div style="width: 48px; height: 3px; background: #FF6F00; margin-top: 10px"></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 16px">
+<article style="background: #FFFFFF; border-radius: 10px; box-shadow: 0 0 0 1px rgba(31,66,66,0.12); padding: 24px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 40px; line-height: 44px; font-weight: 700; color: #FF6F00">1</span>
+<b style="font-size: 17px; line-height: 24px">Café da manhã do Refeitório Fábrica 2</b>
+<span style="font-size: 14px; line-height: 20px">210 g por refeição, 50% acima da meta. Sobra limpa é a maior parte: produção acima do consumo.</span>
+<a href="Cliente-Desperdicio.dc.html" style="font-size: 14px; font-weight: 700; margin-top: auto">Ver o café da manhã</a>
+</article>
+<article style="background: #FFFFFF; border-radius: 10px; box-shadow: 0 0 0 1px rgba(31,66,66,0.12); padding: 24px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 40px; line-height: 44px; font-weight: 700; color: #FF6F00">2</span>
+<b style="font-size: 17px; line-height: 24px">Pratos devolvidos no almoço</b>
+<span style="font-size: 14px; line-height: 20px">Pico de resto-ingesta entre 12h e 14h no Refeitório Central. Vale olhar porcionamento e aceitação.</span>
+<a href="Cliente-Desperdicio.dc.html" style="font-size: 14px; font-weight: 700; margin-top: auto">Ver horários</a>
+</article>
+<article style="background: #FFFFFF; border-radius: 10px; box-shadow: 0 0 0 1px rgba(31,66,66,0.12); padding: 24px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 40px; line-height: 44px; font-weight: 700; color: #FF6F00">3</span>
+<b style="font-size: 17px; line-height: 24px">Quiabo refogado</b>
+<span style="font-size: 14px; line-height: 20px">Nos 12 dias em que esteve no cardápio, a sobra foi 15% maior que a média do turno. Pista para testar porção ou troca.</span>
+<a href="Cliente-Desperdicio.dc.html" style="font-size: 14px; font-weight: 700; margin-top: auto">Ver pratos</a>
+</article>
+</div>
+</section>
+
+<p style="margin: 0; font-size: 13px; color: rgba(31,66,66,0.8)">Dados ilustrativos para a proposta. Valor do alimento: custo básico de R$ 11,50/kg + acréscimo por tipo (bancada 0%, panela 30%, balcão 40%, prato 50%), regra a validar com a Massalas. A jornada por etapa é do Módulo N; nos módulos 1 e 2 ela mostra uma ou duas etapas.</p>
+
+</main>
+
+<sc-if value="{{toastOn}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #1F4242; color: #FFFFFF; font-size: 14px; line-height: 20px; padding: 14px 20px; border-radius: 10px; box-shadow: 0 18px 40px -20px rgba(0,0,0,0.55), 0 0 0 1px rgba(189,245,103,0.6); max-width: min(560px, 90%); z-index: 60">{{toast}}</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1862}}'>
+class Component extends DCLogic {
+toastMsg(m) {
+this.setState({ toast: m });
+clearTimeout(this._tt);
+this._tt = setTimeout(() => this.setState({ toast: '' }), 3800);
+}
+componentWillUnmount() { clearTimeout(this._tt); }
+menuVals(s, key, opts, def, note) {
+const cur = s[key] || def;
+return {
+menuOpen: !!s.menuOpen,
+menuLabel: cur,
+toggleMenu: () => this.setState({ menuOpen: !s.menuOpen }),
+menuItems: opts.map((l) => ({
+label: l,
+style: 'font: inherit; font-size: 14px; text-align: left; border: 0; border-radius: 8px; padding: 10px 12px; min-height: 44px; color: #1F4242; background: ' + (l === cur ? '#EEFCD9' : '#FFFFFF') + '; font-weight: ' + (l === cur ? '700' : '400'),
+pick: () => { this.setState({ [key]: l, menuOpen: false }); if (l !== cur && note) this.toastMsg(note); }
+}))
+};
+}
+renderVals() {
+const s = this.state || {};
+const r = (s.r != null) ? s.r : 14;
+const kg = r * 23.7;
+const econ = kg * 15.64;
+const fmt0 = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 0 });
+const anual = fmt0.format(econ * 12);
+return {
+...this.menuVals(s, 'planta', ['Planta Betim · novembro', 'Planta Betim · outubro', 'Planta Contagem · novembro'], 'Planta Betim · novembro', 'No protótipo os números são os mesmos para qualquer unidade ou mês.'),
+r: r, kg: fmt0.format(kg), econ: fmt0.format(econ),
+frase: r === 0 ? 'Arraste para ver quanto a cozinha economiza ao reduzir o desperdício.' : (r >= 14 ? 'Bate a meta de 140 g. Em 12 meses, cerca de R$ ' + anual + '.' : 'Ainda acima da meta de 140 g. Em 12 meses, cerca de R$ ' + anual + '.'),
+onR: (e) => this.setState({ r: Number(e.target.value) }),
+toastOn: !!s.toast, toast: s.toast || ''
+};
+}
+}
+</script>
+</body>
+</html>

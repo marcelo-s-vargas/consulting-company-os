@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fases e esforço</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F6F6}
+a{color:#1F4242}a:hover{color:#000000}
+.narrow{display:none}
+@media (max-width:720px){
+.hdr{gap:12px!important;padding:0 16px!important}
+.tabs{order:3;flex:1 1 100%!important;flex-wrap:nowrap!important;overflow-x:auto}
+.tabs a{padding:12px!important;white-space:nowrap}
+.tools button{display:none!important}
+.pg{padding:20px 16px 40px!important;gap:24px!important}
+.hero{padding:32px 16px 88px!important}
+.big{font-size:30px!important;line-height:38px!important;letter-spacing:-0.5px!important}
+.lead{font-size:19px!important;line-height:27px!important}
+.eq{grid-template-columns:1fr!important}
+.wide{display:none!important}
+.narrow{display:flex!important}
+}
+</style>
+
+</head>
+<body>
+<div id="dc-root"></div>
+<script type="text/x-dc-template" id="dc-tpl">
+
+<div style="font-family: Sora, ui-sans-serif, system-ui, sans-serif; color: #1F4242; background: #F4F6F6; min-height: 2320px">
+
+<div style="background: #FF6F00; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 40px), 0 100%)">
+<header class="hero" style="background: #1F4242; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 48px), 0 calc(100% - 8px)); padding: 48px 48px 96px">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px">
+<span style="align-self: flex-start; background: #FF6F00; color: #000000; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; padding: 6px 12px; border-radius: 999px">PLANO DE ENTREGA · V1</span>
+<h1 class="big" style="margin: 0; font-size: 48px; line-height: 56px; font-weight: 700; letter-spacing: -1.2px; color: #FFFFFF">5 fases, <span style="color: #BDF567">12 semanas</span>, 488 horas</h1>
+<p class="lead" style="margin: 0; font-size: 22px; line-height: 30px; font-weight: 300; color: rgba(255,255,255,0.85); max-width: 860px">Primeira versão em produção com um cliente piloto e balança real ao fim do terceiro mês. Escopo fechado nas hipóteses abaixo.</p>
+</div>
+</header>
+</div>
+
+<main class="pg" style="max-width: 1200px; margin: 0 auto; padding: 16px 48px 64px; display: flex; flex-direction: column; gap: 40px">
+
+<section aria-label="Cronograma" style="background: #FFFFFF; border-radius: 10px; box-shadow: 0 0 0 1px rgba(31,66,66,0.12); padding: 24px; display: flex; flex-direction: column; gap: 10px; overflow-x: auto">
+<div style="display: grid; grid-template-columns: 200px repeat(12, minmax(min(48px, 100%), 1fr)); gap: 4px; min-width: 860px; font-size: 12px; font-weight: 600; color: rgba(31,66,66,0.8)">
+<span>Semana</span><span style="text-align: center">1</span><span style="text-align: center">2</span><span style="text-align: center">3</span><span style="text-align: center">4</span><span style="text-align: center">5</span><span style="text-align: center">6</span><span style="text-align: center">7</span><span style="text-align: center">8</span><span style="text-align: center">9</span><span style="text-align: center">10</span><span style="text-align: center">11</span><span style="text-align: center">12</span>
+</div>
+<div style="display: grid; grid-template-columns: 200px repeat(12, minmax(min(48px, 100%), 1fr)); gap: 4px; min-width: 860px; align-items: center"><b style="font-size: 14px">0 · Imersão e definição</b><span style="grid-column: 2 / 4; background: #FF6F00; color: #000000; font-size: 13px; font-weight: 700; padding: 10px 12px; border-radius: 10px">56 h</span></div>
+<div style="display: grid; grid-template-columns: 200px repeat(12, minmax(min(48px, 100%), 1fr)); gap: 4px; min-width: 860px; align-items: center"><b style="font-size: 14px">1 · Fundação e balança</b><span style="grid-column: 3 / 7; background: #1F4242; color: #FFFFFF; font-size: 13px; font-weight: 700; padding: 10px 12px; border-radius: 10px">104 h</span></div>
+<div style="display: grid; grid-template-columns: 200px repeat(12, minmax(min(48px, 100%), 1fr)); gap: 4px; min-width: 860px; align-items: center"><b style="font-size: 14px">2 · Indicadores e portal</b><span style="grid-column: 6 / 11; background: #1F4242; color: #FFFFFF; font-size: 13px; font-weight: 700; padding: 10px 12px; border-radius: 10px">152 h</span></div>
+<div style="display: grid; grid-template-columns: 200px repeat(12, minmax(min(48px, 100%), 1fr)); gap: 4px; min-width: 860px; align-items: center"><b style="font-size: 14px">3 · Operação e faturamento</b><span style="grid-column: 9 / 13; background: #773F3F; color: #FFFFFF; font-size: 13px; font-weight: 700; padding: 10px 12px; border-radius: 10px">112 h</span></div>
+<div style="display: grid; grid-template-columns: 200px repeat(12, minmax(min(48px, 100%), 1fr)); gap: 4px; min-width: 860px; align-items: center"><b style="font-size: 14px">4 · Piloto e implantação</b><span style="grid-column: 11 / 14; background: #BDF567; color: #1F4242; font-size: 13px; font-weight: 700; padding: 10px 12px; border-radius: 10px">64 h</span></div>
+<p style="margin: 6px 0 0; font-size: 13px; color: rgba(31,66,66,0.8); min-width: 860px">Fases se sobrepõem uma semana: a fundação começa enquanto as regras são validadas, e a operação Massalas é construída sobre o motor de indicadores já pronto.</p>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 20px">
+<div>
+<h2 style="margin: 0; font-size: 32px; line-height: 40px; letter-spacing: -0.6px">O que cada fase entrega</h2>
+<div style="width: 48px; height: 3px; background: #FF6F00; margin-top: 12px"></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 16px">
+
+<article style="background: #FFFFFF; border-radius: 10px; box-shadow: 0 0 0 1px rgba(31,66,66,0.12); padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><h3 style="margin: 0; font-size: 18px">0 · Imersão e definição</h3><span style="font-size: 13px; font-weight: 700">sem. 1–2</span></div>
+<div style="display: flex; gap: 10px; align-items: center"><span style="font-size: 32px; font-weight: 700">56 h</span><div style="flex: 1; height: 8px; background: #F4F6F6; border-radius: 4px"><div style="width: 11.5%; height: 8px; background: #FF6F00; border-radius: 4px"></div></div><span style="font-size: 13px">11%</span></div>
+<ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 22px"><li>Workshop com a Massalas e visita a 1 cozinha piloto</li><li>Regras de cálculo, perfis e meta validados por escrito</li><li>Contrato de mensagem da balança com o time de hardware</li><li>Telas finais aprovadas e estimativa do custo de nuvem</li></ul>
+<p style="margin: 0; font-size: 13px; background: #F4F6F6; padding: 10px 12px; border-radius: 10px"><b>Aceite:</b> especificação assinada e balança de teste enviando para homologação.</p>
+</article>
+
+<article style="background: #FFFFFF; border-radius: 10px; box-shadow: 0 0 0 1px rgba(31,66,66,0.12); padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><h3 style="margin: 0; font-size: 18px">1 · Fundação e balança</h3><span style="font-size: 13px; font-weight: 700">sem. 2–5</span></div>
+<div style="display: flex; gap: 10px; align-items: center"><span style="font-size: 32px; font-weight: 700">104 h</span><div style="flex: 1; height: 8px; background: #F4F6F6; border-radius: 4px"><div style="width: 21.3%; height: 8px; background: #1F4242; border-radius: 4px"></div></div><span style="font-size: 13px">21%</span></div>
+<ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 22px"><li>Nuvem com homologação e produção, CI/CD, backups, logs</li><li>Login, 5 perfis e separação por cliente</li><li>Cadastro empresa → unidade → refeitório → lixeira → balança</li><li>API de pesagens (HTTP/MQTT), deduplicação, alerta de offline e simulador de balança</li></ul>
+<p style="margin: 0; font-size: 13px; background: #F4F6F6; padding: 10px 12px; border-radius: 10px"><b>Aceite:</b> pesagem real chega e aparece em Pesagens em menos de 1 minuto.</p>
+</article>
+
+<article style="background: #FFFFFF; border-radius: 10px; box-shadow: 0 0 0 1px rgba(31,66,66,0.12); padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><h3 style="margin: 0; font-size: 18px">2 · Indicadores e portal do cliente</h3><span style="font-size: 13px; font-weight: 700">sem. 5–9</span></div>
+<div style="display: flex; gap: 10px; align-items: center"><span style="font-size: 32px; font-weight: 700">152 h</span><div style="flex: 1; height: 8px; background: #F4F6F6; border-radius: 4px"><div style="width: 31.1%; height: 8px; background: #1F4242; border-radius: 4px"></div></div><span style="font-size: 13px">31%</span></div>
+<ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 22px"><li>Classificação por lixeira e horário, fila a classificar (módulos 1, 2 e N)</li><li>Refeições, cardápio e custo do alimento: tela e planilha</li><li>Motor de indicadores do documento de escopo</li><li>Resumo, Desperdício, Lançamentos no celular e exportação CSV</li></ul>
+<p style="margin: 0; font-size: 13px; background: #F4F6F6; padding: 10px 12px; border-radius: 10px"><b>Aceite:</b> indicadores batem com o exemplo do documento de escopo (450 comensais, 1.300 kg, R$ 3.800).</p>
+</article>
+
+<article style="background: #FFFFFF; border-radius: 10px; box-shadow: 0 0 0 1px rgba(31,66,66,0.12); padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><h3 style="margin: 0; font-size: 18px">3 · Operação e faturamento</h3><span style="font-size: 13px; font-weight: 700">sem. 8–11</span></div>
+<div style="display: flex; gap: 10px; align-items: center"><span style="font-size: 32px; font-weight: 700">112 h</span><div style="flex: 1; height: 8px; background: #F4F6F6; border-radius: 4px"><div style="width: 23%; height: 8px; background: #773F3F; border-radius: 4px"></div></div><span style="font-size: 13px">23%</span></div>
+<ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 22px"><li>Tela Hoje com a fila de pendências de todos os clientes</li><li>Carteira e visão do cliente pela Massalas</li><li>Agendamento de coletas: calendário por cliente, recorrência, situação e aviso ao cliente</li><li>Lançamento de coleta e conferência com a balança (tolerância 5%)</li><li>Fatura mensal calculada, projeção do mês e custo de destinação por refeição</li></ul>
+<p style="margin: 0; font-size: 13px; background: #F4F6F6; padding: 10px 12px; border-radius: 10px"><b>Aceite:</b> fatura de um mês fechado confere com a planilha atual da Massalas.</p>
+</article>
+
+<article style="background: #FFFFFF; border-radius: 10px; box-shadow: 0 0 0 1px rgba(31,66,66,0.12); padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><h3 style="margin: 0; font-size: 18px">4 · Piloto e implantação</h3><span style="font-size: 13px; font-weight: 700">sem. 10–12</span></div>
+<div style="display: flex; gap: 10px; align-items: center"><span style="font-size: 32px; font-weight: 700">64 h</span><div style="flex: 1; height: 8px; background: #F4F6F6; border-radius: 4px"><div style="width: 13.1%; height: 8px; background: #BDF567; border-radius: 4px; box-shadow: inset 0 0 0 1px rgba(31,66,66,0.3)"></div></div><span style="font-size: 13px">13%</span></div>
+<ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 22px"><li>Produção com 1 cliente piloto e balança real</li><li>Correções do que aparecer no piloto</li><li>Treinamento da equipe Massalas e do cliente</li><li>Manual de uso e 2 semanas de operação assistida</li></ul>
+<p style="margin: 0; font-size: 13px; background: #F4F6F6; padding: 10px 12px; border-radius: 10px"><b>Aceite:</b> piloto sem defeito crítico aberto; garantia de 90 dias começa.</p>
+</article>
+
+<article style="background: #1F4242; border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 10px; justify-content: center; box-shadow: 0 18px 40px -20px rgba(0,0,0,0.55)">
+<span style="font-size: 14px; color: rgba(255,255,255,0.85)">Total da v1</span>
+<span style="font-size: 56px; line-height: 60px; font-weight: 700; color: #BDF567">488 h</span>
+<span style="font-size: 14px; line-height: 20px; color: rgba(255,255,255,0.85)">2 desenvolvedores sênior com agentes de IA e padrão Node + React, mais produto e design. Investimento: [VALOR DA PROPOSTA].</span>
+</article>
+
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 20px">
+<div>
+<h2 style="margin: 0; font-size: 32px; line-height: 40px; letter-spacing: -0.6px">Fora da v1: próximas fases</h2>
+<div style="width: 48px; height: 3px; background: #FF6F00; margin-top: 12px"></div>
+</div>
+<div style="background: #FFFFFF; border-radius: 10px; box-shadow: 0 0 0 1px rgba(31,66,66,0.12); padding: 8px 24px; overflow-x: auto">
+<table style="width: 100%; border-collapse: collapse; font-size: 14px; min-width: 760px">
+<thead><tr style="text-align: left; font-size: 12px; color: rgba(31,66,66,0.8)"><th style="padding: 14px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">Item</th><th style="padding: 14px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">Por que fica para depois</th><th style="padding: 14px 6px; border-bottom: 1px solid rgba(31,66,66,0.15); text-align: right">Estimativa inicial</th></tr></thead>
+<tbody>
+<tr><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15); font-weight: 700">Indicadores ESG e CO₂e evitado</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">Metodologia GHG e fatores de emissão ainda a validar</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15); text-align: right">80–120 h</td></tr>
+<tr><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15); font-weight: 700">App de rotas da frota</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">Agendamento entrou na v1; o app de rotas precisa de um entendimento da operação da frota antes de qualquer estimativa</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15); text-align: right">a dimensionar</td></tr>
+<tr><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15); font-weight: 700">MTR, CDF e DMR na plataforma</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">Hoje enviados por e-mail; depende do processo documental</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15); text-align: right">60–100 h</td></tr>
+<tr><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15); font-weight: 700">Leitura automática do cardápio</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">v1 usa planilha modelo; formatos das cozinhas variam</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15); text-align: right">40–60 h</td></tr>
+<tr><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15); font-weight: 700">Integração com ERP, compras e catracas</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">Cada cliente tem um sistema</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15); text-align: right">40–80 h cada</td></tr>
+<tr><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15); font-weight: 700">Relatório em PDF e insights automáticos</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">Melhor desenhar depois de ver o uso real no piloto</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15); text-align: right">40–60 h</td></tr>
+<tr><td style="padding: 12px 6px; font-weight: 700">App nativo (Android e iOS)</td><td style="padding: 12px 6px">O portal responsivo atende o celular na v1</td><td style="padding: 12px 6px; text-align: right">160–240 h</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section aria-label="Opcionais para revisar depois" style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px">
+<div>
+<h2 style="margin: 0; font-size: 32px; line-height: 40px; letter-spacing: -0.6px">Opcionais para revisar depois: engajamento</h2>
+<div style="width: 48px; height: 3px; background: #FF6F00; margin-top: 12px"></div>
+</div>
+<span style="font-size: 12px; font-weight: 600; background: #FFE9D9; color: #C0521A; border-radius: 999px; padding: 6px 12px">Em revisão · fora das 488 h</span>
+</div>
+<p style="margin: 0; font-size: 15px; line-height: 24px; max-width: 880px">Ideias de efeito "uau" que reusam os dados da v1, sem hardware novo. Inspiradas em Spotify Wrapped, Winnow, Orbisk e selos públicos de certificação.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 16px">
+
+<article style="background: #FFFFFF; border-radius: 10px; box-shadow: 0 0 0 1px rgba(31,66,66,0.12), inset 0 4px 0 #BDF567; padding: 24px 20px 20px; display: flex; flex-direction: column; gap: 10px">
+<span style="align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; background: #EEFCD9; color: #1F4242; border-radius: 999px; padding: 4px 10px">Recomendado</span>
+<h3 style="margin: 0; font-size: 18px; line-height: 24px">Modo TV do refeitório</h3>
+<p style="margin: 0; font-size: 14px; line-height: 21px; flex: 1">Tela cheia para a TV da cozinha ou do refeitório: kg desviados no mês, meta e o "prato do dia que mais sobrou". Atualiza sozinha.</p>
+<div style="font-size: 13px; color: rgba(31,66,66,0.75)">Ref.: painéis de cozinha Winnow e Orbisk</div>
+<div style="font-size: 22px; font-weight: 700; color: #1F4242">16–24 h</div>
+</article>
+
+<article style="background: #FFFFFF; border-radius: 10px; box-shadow: 0 0 0 1px rgba(31,66,66,0.12), inset 0 4px 0 #BDF567; padding: 24px 20px 20px; display: flex; flex-direction: column; gap: 10px">
+<span style="align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; background: #EEFCD9; color: #1F4242; border-radius: 999px; padding: 4px 10px">Recomendado</span>
+<h3 style="margin: 0; font-size: 18px; line-height: 24px">Retrospectiva MGR® do ano</h3>
+<p style="margin: 0; font-size: 14px; line-height: 21px; flex: 1">Sequência de cards no estilo Wrapped: toneladas compostadas, mês recorde, etapa que mais melhorou. Pronta para o cliente postar no LinkedIn.</p>
+<div style="font-size: 13px; color: rgba(31,66,66,0.75)">Ref.: Spotify Wrapped, Strava Year in Sport</div>
+<div style="font-size: 22px; font-weight: 700; color: #1F4242">24–32 h</div>
+</article>
+
+<article style="background: #FFFFFF; border-radius: 10px; box-shadow: 0 0 0 1px rgba(31,66,66,0.12); padding: 24px 20px 20px; display: flex; flex-direction: column; gap: 10px">
+<span style="align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; background: #F4F6F6; color: #1F4242; border-radius: 999px; padding: 4px 10px">Pacote Engajamento</span>
+<h3 style="margin: 0; font-size: 18px; line-height: 24px">Comparativo com a carteira</h3>
+<p style="margin: 0; font-size: 14px; line-height: 21px; flex: 1">"Seu resto-ingesta está 18% abaixo da média dos refeitórios industriais da Massalas." Média anônima por segmento, com a faixa de 15 a 45 g por pessoa.</p>
+<div style="font-size: 13px; color: rgba(31,66,66,0.75)">Ref.: benchmarks de grupo do Leanpath</div>
+<div style="font-size: 22px; font-weight: 700; color: #1F4242">16–24 h</div>
+</article>
+
+<article style="background: #FFFFFF; border-radius: 10px; box-shadow: 0 0 0 1px rgba(31,66,66,0.12); padding: 24px 20px 20px; display: flex; flex-direction: column; gap: 10px">
+<span style="align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; background: #F4F6F6; color: #1F4242; border-radius: 999px; padding: 4px 10px">Pacote Engajamento</span>
+<h3 style="margin: 0; font-size: 18px; line-height: 24px">Prioridade vira meta com alerta</h3>
+<p style="margin: 0; font-size: 14px; line-height: 21px; flex: 1">A prioridade da home ganha meta, prazo e alerta por e-mail ou WhatsApp quando a etapa piora. Fecha o ciclo medir, agir e conferir.</p>
+<div style="font-size: 13px; color: rgba(31,66,66,0.75)">Ref.: metas e alertas do Winnow</div>
+<div style="font-size: 22px; font-weight: 700; color: #1F4242">24–32 h</div>
+</article>
+
+<article style="background: #FFFFFF; border-radius: 10px; box-shadow: 0 0 0 1px rgba(31,66,66,0.12); padding: 24px 20px 20px; display: flex; flex-direction: column; gap: 10px">
+<span style="align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; background: #F4F6F6; color: #1F4242; border-radius: 999px; padding: 4px 10px">Pacote Engajamento</span>
+<h3 style="margin: 0; font-size: 18px; line-height: 24px">Selo "Rumo ao Aterro Zero"</h3>
+<p style="margin: 0; font-size: 14px; line-height: 21px; flex: 1">Página pública com QR code para o mural do refeitório ou o site do cliente, mostrando kg desviados ao vivo. Cada selo também divulga a Massalas.</p>
+<div style="font-size: 13px; color: rgba(31,66,66,0.75)">Ref.: selos verificáveis B Corp e Lixo Zero</div>
+<div style="font-size: 22px; font-weight: 700; color: #1F4242">16–24 h</div>
+</article>
+
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 16px">
+<div style="background: #1F4242; color: #FFFFFF; border-radius: 10px; padding: 20px 24px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 13px; color: #BDF567; font-weight: 600">Sugestão: somar à v1</span>
+<span style="font-size: 18px; font-weight: 700">Modo TV + Retrospectiva · 40–56 h</span>
+</div>
+<div style="background: #FFFFFF; border-radius: 10px; box-shadow: 0 0 0 1px rgba(31,66,66,0.12); padding: 20px 24px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 13px; color: rgba(31,66,66,0.8); font-weight: 600">Opcional: pacote Engajamento (3 itens)</span>
+<span style="font-size: 18px; font-weight: 700">56–80 h</span>
+</div>
+<div style="background: #F4F6F6; border-radius: 10px; padding: 20px 24px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 13px; color: rgba(31,66,66,0.8); font-weight: 600">Descartado por custo</span>
+<span style="font-size: 15px; line-height: 22px">Câmera com IA no descarte: exige hardware em cada ponto</span>
+</div>
+</div>
+</section>
+
+<section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 16px">
+<div style="background: #FFFFFF; border-radius: 10px; box-shadow: 0 0 0 1px rgba(31,66,66,0.12); padding: 24px; display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-size: 18px">Premissas</h3>
+<ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 22px"><li>Balança envia por HTTP ou MQTT, com documentação até a semana 2</li><li>Massalas contrata a conta de nuvem e indica um ponto focal com autonomia</li><li>Regras de cálculo validadas até o fim da semana 2</li><li>Um cliente aceita o piloto com balança instalada na semana 9</li><li>Nota fiscal e boleto seguem no sistema financeiro atual</li></ul>
+</div>
+<div style="background: #FFFFFF; border-radius: 10px; box-shadow: 0 0 0 1px rgba(31,66,66,0.12); padding: 24px; display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-size: 18px">Riscos</h3>
+<ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 22px"><li><b style="color: #C0521A">Crítico:</b> protocolo da balança indefinido ou proprietário</li><li><b style="color: #C0521A">Alto:</b> cozinha não lança refeições e os indicadores per capita ficam vazios</li><li><b>Médio:</b> lixeiras mistas geram muita pesagem a classificar</li><li><b>Médio:</b> Wi-Fi ou sinal 4G fraco nas cozinhas</li></ul>
+</div>
+<div style="background: #EEFCD9; border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-size: 18px">Para fechar na reunião</h3>
+<ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 22px"><li>Em que estágio está a balança e como ela se comunica?</li><li>Quem classifica pesagens e quem lança a coleta?</li><li>O custo por kg é do insumo cru ou da refeição pronta?</li><li>ESG entra na v1 ou na fase seguinte?</li><li>Já existe conta de nuvem ou preferência de provedor?</li></ul>
+</div>
+</section>
+
+</main>
+</div>
+</script>
+<script>
+/* Mini-runtime do protótipo: lê o modelo da tela, aplica os valores e liga os botões. Funciona offline. */
+(function () {
+  var tpl = document.getElementById('dc-tpl').textContent;
+  var root = document.getElementById('dc-root');
+  var handlers = [];
+  var comp = null;
+  var pending = false;
+
+  function look(path, scope) {
+    path = path.trim();
+    if (path === 'true') return true;
+    if (path === 'false') return false;
+    var cur = scope, parts = path.split('.');
+    for (var i = 0; i < parts.length; i++) {
+      if (cur != null && typeof cur === 'object' && parts[i] in cur) cur = cur[parts[i]];
+      else return undefined;
+    }
+    return cur;
+  }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function holesText(s, scope) {
+    return s.replace(/\{\{\s*([^}]+?)\s*\}\}/g, function (m, p) {
+      var v = look(p, scope);
+      if (v == null || typeof v === 'object' || typeof v === 'function') return '';
+      return esc(v);
+    });
+  }
+  function holesInTag(tag, scope) {
+    tag = tag.replace(/\s(on[A-Z]\w*)="\{\{\s*([^}]+?)\s*\}\}"/g, function (m, ev, p) {
+      var f = look(p, scope);
+      if (typeof f !== 'function') return '';
+      handlers.push(f);
+      return ' data-dcev-' + ev.slice(2).toLowerCase() + '="' + (handlers.length - 1) + '"';
+    });
+    tag = tag.replace(/\svalue="\{\{\s*([^}]+?)\s*\}\}"/g, function (m, p) {
+      var v = look(p, scope); v = v == null ? '' : v;
+      return ' value="' + esc(v) + '" data-dcval="' + esc(v) + '"';
+    });
+    return holesText(tag, scope);
+  }
+  function processChunk(s, scope) {
+    return s.replace(/<!--[\s\S]*?-->|<\/[^>]*>|<[a-zA-Z][^>]*>|[^<]+/g, function (t) {
+      if (t.charAt(0) !== '<') return holesText(t, scope);
+      if (t.charAt(1) === '/' || t.charAt(1) === '!') return t;
+      return holesInTag(t, scope);
+    });
+  }
+  function expand(s, scope) {
+    var out = '', i = 0, re = /<(sc-if|sc-for)\b([^>]*)>/g;
+    while (true) {
+      re.lastIndex = i;
+      var m = re.exec(s);
+      if (!m) return out + processChunk(s.slice(i), scope);
+      out += processChunk(s.slice(i, m.index), scope);
+      var tag = m[1], attrs = m[2], oe = re.lastIndex;
+      var rc = new RegExp('<(/?)' + tag + '\\b[^>]*>', 'g'), depth = 0, cs = s.length, ce = s.length, mm;
+      rc.lastIndex = m.index;
+      while ((mm = rc.exec(s))) {
+        depth += mm[1] ? -1 : 1;
+        if (depth === 0) { cs = mm.index; ce = rc.lastIndex; break; }
+      }
+      var inner = s.slice(oe, cs);
+      if (tag === 'sc-if') {
+        var vm = /value="\{\{([^}]*)\}\}"/.exec(attrs);
+        if (vm && look(vm[1], scope)) out += expand(inner, scope);
+      } else {
+        var lm = /list="\{\{([^}]*)\}\}"/.exec(attrs), am = /as="(\w+)"/.exec(attrs);
+        var lst = (lm && look(lm[1], scope)) || [];
+        for (var k = 0; k < lst.length; k++) {
+          var sc = Object.assign({}, scope); sc[am ? am[1] : 'item'] = lst[k]; sc.$index = k;
+          out += expand(inner, sc);
+        }
+      }
+      i = ce;
+    }
+  }
+  function pathOf(el) {
+    var p = [];
+    while (el && el !== root) { var par = el.parentNode; if (!par) return null; p.unshift(Array.prototype.indexOf.call(par.children, el)); el = par; }
+    return el === root ? p : null;
+  }
+  function render() {
+    pending = false;
+    var a = document.activeElement, fp = null, sel = null;
+    if (a && root.contains(a)) { fp = pathOf(a); try { sel = [a.selectionStart, a.selectionEnd]; } catch (e) { sel = null; } }
+    var vals = comp.renderVals() || {};
+    handlers = [];
+    root.innerHTML = expand(tpl, vals);
+    var all = root.querySelectorAll('*');
+    for (var i = 0; i < all.length; i++) {
+      var el = all[i], at = el.attributes;
+      for (var j = 0; j < at.length; j++) {
+        if (at[j].name.indexOf('data-dcev-') === 0) {
+          (function (el, ev, f) {
+            var type = ev;
+            if (ev === 'change' && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA')) type = 'input';
+            el.addEventListener(type, function (e) { f(e); });
+          })(el, at[j].name.slice(10), handlers[+at[j].value]);
+        }
+      }
+      if (el.hasAttribute('data-dcval')) el.value = el.getAttribute('data-dcval');
+    }
+    if (fp) {
+      var t = root;
+      for (var q = 0; q < fp.length && t; q++) t = t.children[fp[q]];
+      if (t && t.focus) { t.focus(); if (sel) { try { t.setSelectionRange(sel[0], sel[1]); } catch (e) {} } }
+    }
+  }
+  function schedule() { if (!pending) { pending = true; Promise.resolve().then(render); } }
+  window.DCLogic = function () { this.props = {}; this.state = undefined; };
+  window.DCLogic.prototype.setState = function (o) {
+    if (typeof o === 'function') o = o(this.state || {}, this.props);
+    this.state = Object.assign({}, this.state || {}, o);
+    schedule();
+  };
+  window.DCLogic.prototype.forceUpdate = function () { schedule(); };
+  window.__dcStart = function (C) {
+    comp = new C();
+    render();
+    if (comp.componentDidMount) comp.componentDidMount();
+  };
+})();
+
+</script>
+<script>
+
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+
+window.__dcStart(Component);
+</script>
+</body>
+</html>

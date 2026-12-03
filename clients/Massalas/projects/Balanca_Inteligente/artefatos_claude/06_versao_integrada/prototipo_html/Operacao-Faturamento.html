@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Massalas · Faturamento do mês</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F6F6}
+a{color:#1F4242}a:hover{color:#000000}
+.narrow{display:none}
+@media (max-width:720px){
+.hdr{gap:12px!important;padding:0 16px!important}
+.tabs{order:3;flex:1 1 100%!important;flex-wrap:nowrap!important;overflow-x:auto}
+.tabs a{padding:12px!important;white-space:nowrap}
+.tools button{display:none!important}
+.pg{padding:20px 16px 40px!important;gap:24px!important}
+.hero{padding:32px 16px 88px!important}
+.big{font-size:30px!important;line-height:38px!important;letter-spacing:-0.5px!important}
+.lead{font-size:19px!important;line-height:27px!important}
+.eq{grid-template-columns:1fr!important}
+.wide{display:none!important}
+.narrow{display:flex!important}
+}
+</style>
+
+</head>
+<body>
+<div id="dc-root"></div>
+<script type="text/x-dc-template" id="dc-tpl">
+
+<div style="font-family: Sora, ui-sans-serif, system-ui, sans-serif; color: #1F4242; background: #F4F6F6; min-height: 1120px">
+
+<header style="background: #1F4242; color: #FFFFFF; box-shadow: inset 0 -1px 0 rgba(255,255,255,0.12)">
+<div class="hdr" style="max-width: 1280px; margin: 0 auto; padding: 0 32px; display: flex; align-items: center; gap: 24px; flex-wrap: wrap; min-height: 68px">
+<div style="display: flex; flex-direction: column; gap: 2px; padding: 12px 0"><span style="font-size: 17px; letter-spacing: 0.3em">MASSALAS</span><span style="font-size: 11px; color: rgba(255,255,255,0.85)">Painel MGR® · 70+ clientes</span></div>
+<nav aria-label="Trocar de visão" style="display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(255,255,255,0.1); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.18)"><a href="Cliente-Coletas.html" title="Ver esta tela como o cliente vê" style="text-decoration: none; background: transparent; color: #FFFFFF; font-weight: 600; border-radius: 999px; display: flex; align-items: center; justify-content: center; box-sizing: border-box; white-space: nowrap; font-size: 14px; min-height: 40px; padding: 0 18px; gap: 8px"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 999px; background: #BDF567; flex: none"></span>Visão do cliente</a><a href="Operacao-Faturamento.html" aria-current="page" style="text-decoration: none; background: #BDF567; color: #1F4242; font-weight: 700; border-radius: 999px; display: flex; align-items: center; justify-content: center; box-sizing: border-box; white-space: nowrap; font-size: 14px; min-height: 40px; padding: 0 18px; gap: 8px"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 999px; background: #1F4242; flex: none"></span>Operação Massalas</a></nav>
+<div class="tools" style="display: flex; gap: 12px; align-items: center; margin-left: auto"><span aria-label="Bruno Teixeira, Operação Massalas" style="width: 40px; height: 40px; border-radius: 999px; background: #BDF567; color: #1F4242; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center">BT</span></div>
+<nav class="tabs" aria-label="Principal" style="display: flex; gap: 4px; flex-wrap: wrap; flex: 1 1 100%; margin: 0 -14px">
+<a href="Operacao-Hoje.html" style="text-decoration: none; color: #FFFFFF; font-size: 14.5px; font-weight: 700; padding: 6px 14px 14px; display: flex; gap: 8px; align-items: center">Hoje <span style="background: #FF6F00; color: #000000; font-size: 12px; padding: 1px 8px; border-radius: 999px">6</span></a>
+<a href="Operacao-Clientes.html" style="text-decoration: none; color: #FFFFFF; font-size: 14.5px; font-weight: 700; padding: 6px 14px 14px; display: flex; gap: 8px; align-items: center">Clientes</a>
+<a href="Operacao-Coletas.html" style="text-decoration: none; color: #FFFFFF; font-size: 14.5px; font-weight: 700; padding: 6px 14px 14px; display: flex; gap: 8px; align-items: center">Coletas</a>
+<a href="Operacao-Balancas-Status.html" style="text-decoration: none; color: #FFFFFF; font-size: 14.5px; font-weight: 700; padding: 6px 14px 14px; display: flex; gap: 8px; align-items: center">Balanças</a>
+<a href="Operacao-Faturamento.html" aria-current="page" style="text-decoration: none; color: #BDF567; font-size: 14.5px; font-weight: 700; padding: 6px 14px 11px; border-bottom: 3px solid #BDF567; display: flex; gap: 8px; align-items: center">Faturamento</a>
+<a href="Operacao-Cadastros.html" style="text-decoration: none; color: #FFFFFF; font-size: 14.5px; font-weight: 700; padding: 6px 14px 14px; display: flex; gap: 8px; align-items: center">Cadastros</a>
+</nav>
+</div>
+</header>
+
+<main class="pg" style="max-width: 1280px; margin: 0 auto; padding: 32px; display: flex; flex-direction: column; gap: 24px">
+
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap">
+<div>
+<h1 style="margin: 0; font-size: 28px; line-height: 34px; letter-spacing: -0.4px">Faturamento</h1>
+<p style="margin: 6px 0 0; font-size: 14px; color: rgba(31,66,66,0.8)">Peso do mês × preço por kg do contrato. Nota fiscal e boleto continuam no sistema financeiro atual.</p>
+</div>
+<div style="display: flex; gap: 12px; flex-wrap: wrap">
+<div style="position: relative"><button type="button" aria-haspopup="menu" aria-expanded="{{menuOpen}}" onClick="{{toggleMenu}}" style="font: inherit; font-size: 14px; min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid rgba(31,66,66,0.3); background: #FFFFFF; color: #1F4242">{{menuLabel}} ▾</button><sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}"><div role="menu" style="position: absolute; right: 0; top: calc(100% + 6px); background: #FFFFFF; color: #1F4242; border-radius: 10px; box-shadow: 0 0 0 1px rgba(31,66,66,0.12), 0 18px 40px -20px rgba(0,0,0,0.55); padding: 6px; width: 220px; z-index: 50; display: flex; flex-direction: column; gap: 2px"><sc-for list="{{menuItems}}" as="mi" hint-placeholder-count="3"><button type="button" role="menuitem" onClick="{{mi.pick}}" style="{{mi.style}}">{{mi.label}}</button></sc-for></div></sc-if></div>
+<button type="button" onClick="{{toggleForm}}" style="font: inherit; font-size: 14px; font-weight: 700; min-height: 44px; padding: 0 16px; border-radius: 10px; border: 0; background: #BDF567; color: #1F4242">+ Lançar coleta</button>
+</div>
+</div>
+
+
+<sc-if value="{{formOpen}}" hint-placeholder-val="{{ false }}">
+<div role="group" style="background: #FFFFFF; border-radius: 10px; box-shadow: 0 0 0 1px rgba(31,66,66,0.12); padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<b style="font-size: 16px">Lançar coleta realizada</b>
+<div style="display: flex; gap: 12px; flex-wrap: wrap">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; flex: 1 1 180px; min-width: 0">Coleta agendada<select value="{{fCli}}" onChange="{{setCli}}" style="font: inherit; font-size: 14px; min-height: 44px; border: 1px solid rgba(31,66,66,0.3); border-radius: 10px; padding: 0 12px; color: #1F4242; background: #FFFFFF; box-sizing: border-box; width: 100%"><option>seg, 30/11 · Metalúrgica Exemplo · Betim</option><option>seg, 30/11 · Restaurante Corporativo Ex.</option><option>seg, 30/11 · Hospital Exemplo</option><option>ter, 01/12 · Shopping Exemplo</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; flex: 1 1 180px; min-width: 0">Peso coletado (kg)<input type="number" required value="{{fPeso}}" onChange="{{setPeso}}" style="font: inherit; font-size: 14px; min-height: 44px; border: 1px solid rgba(31,66,66,0.3); border-radius: 10px; padding: 0 12px; color: #1F4242; background: #FFFFFF; box-sizing: border-box; width: 100%"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; flex: 1 1 180px; min-width: 0">Bombonas<input type="number" value="{{fBomb}}" onChange="{{setBomb}}" style="font: inherit; font-size: 14px; min-height: 44px; border: 1px solid rgba(31,66,66,0.3); border-radius: 10px; padding: 0 12px; color: #1F4242; background: #FFFFFF; box-sizing: border-box; width: 100%"></label>
+</div>
+<span style="font-size: 13px; color: rgba(31,66,66,0.8)">Soma das balanças no período: <b>{{balRef}} kg</b>. Acima de 5% de diferença, a coleta vai para conferência.</span>
+<div style="display: flex; gap: 12px; flex-wrap: wrap"><button type="button" onClick="{{lancar}}" style="font: inherit; font-size: 14px; font-weight: 700; min-height: 44px; padding: 0 16px; border-radius: 10px; border: 0; background: #1F4242; color: #FFFFFF">Lançar e conferir</button><button type="button" onClick="{{toggleForm}}" style="font: inherit; font-size: 14px; font-weight: 700; min-height: 44px; padding: 0 16px; border-radius: 10px; border: 2px solid #1F4242; background: #FFFFFF; color: #1F4242">Cancelar</button></div>
+</div>
+</sc-if>
+<sc-if value="{{temNovas}}" hint-placeholder-val="{{ false }}">
+<section style="background: #FFFFFF; border-radius: 10px; box-shadow: 0 0 0 1px rgba(31,66,66,0.12); padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-size: 18px; line-height: 26px">Lançadas agora</h2>
+<sc-for list="{{novas}}" as="n" hint-placeholder-count="1">
+<div style="display: flex; gap: 16px; align-items: center; padding: 10px 0; border-bottom: 1px solid rgba(31,66,66,0.15); flex-wrap: wrap; font-size: 14px"><b style="flex: 1 1 280px">{{n.cli}}</b><span>balanças {{n.bal}} kg × coletado {{n.peso}} kg</span><span style="{{n.difStyle}}">{{n.dif}}</span></div>
+</sc-for>
+</section>
+</sc-if>
+<section aria-label="Resumo do mês" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 16px">
+<div style="background: #FFFFFF; border-radius: 10px; box-shadow: 0 0 0 1px rgba(31,66,66,0.12); padding: 20px 24px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 600; color: rgba(31,66,66,0.8)">Acumulado de novembro</span><span style="font-size: 40px; line-height: 44px; font-weight: 700; letter-spacing: -0.8px">R$ 26.015</span><span style="font-size: 13px; color: rgba(31,66,66,0.8)">projeção até 30/11: R$ 26.912</span></div>
+<div style="background: #FFFFFF; border-radius: 10px; box-shadow: 0 0 0 1px rgba(31,66,66,0.12); padding: 20px 24px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 600; color: rgba(31,66,66,0.8)">Coletas lançadas</span><span style="font-size: 40px; line-height: 44px; font-weight: 700; letter-spacing: -0.8px">16</span><span style="font-size: 13px; color: rgba(31,66,66,0.8)">diferença média +3,8% sobre a balança</span></div>
+<div style="background: #FFFFFF; border-radius: 10px; box-shadow: 0 0 0 1px rgba(31,66,66,0.12); padding: 20px 24px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 600; color: rgba(31,66,66,0.8)">Acima da tolerância de 5%</span><span style="font-size: 40px; line-height: 44px; font-weight: 700; letter-spacing: -0.8px; color: #C0521A">2</span><span style="font-size: 13px; color: rgba(31,66,66,0.8)">conferir antes de fechar</span></div>
+<div style="background: #1F4242; border-radius: 10px; padding: 20px 24px; display: flex; flex-direction: column; gap: 6px; box-shadow: 0 18px 40px -20px rgba(0,0,0,0.55)"><span style="font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.85)">Prontas para fechar</span><span style="font-size: 40px; line-height: 44px; font-weight: 700; color: #BDF567">4</span><span style="font-size: 13px; color: rgba(255,255,255,0.85)">faturas de outubro · R$ 29.534,71</span></div>
+</section>
+
+<section style="background: #FFFFFF; border-radius: 10px; box-shadow: 0 0 0 1px rgba(31,66,66,0.12); padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap">
+<h2 style="margin: 0; font-size: 18px; line-height: 26px">Coletas a conferir</h2>
+<span style="font-size: 13px; color: rgba(31,66,66,0.8)">diferença entre o peso coletado e a soma das balanças no período</span>
+</div>
+<div style="overflow-x: auto">
+<table style="width: 100%; border-collapse: collapse; font-size: 14px; min-width: 860px">
+<thead><tr style="text-align: left; font-size: 12px; color: rgba(31,66,66,0.8)"><th style="padding: 8px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">Data</th><th style="padding: 8px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">Cliente · unidade</th><th style="padding: 8px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">Balanças</th><th style="padding: 8px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">Coletado</th><th style="padding: 8px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">Diferença</th><th style="padding: 8px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">Bombonas</th><th style="padding: 8px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">Decisão</th></tr></thead>
+<tbody>
+<tr style="background: #FFE9D9"><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">23/11</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">Metalúrgica Exemplo · Contagem</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">288 kg</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">306 kg</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15); color: #C0521A; font-weight: 700">+6,1%</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">7</td><td style="padding: 8px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)"><sc-if value="{{dec0.open}}" hint-placeholder-val="{{ true }}"><div style="display: flex; gap: 8px; flex-wrap: wrap"><button type="button" onClick="{{dec0.bal}}" style="font: inherit; font-size: 13px; font-weight: 700; min-height: 40px; padding: 0 12px; border-radius: 10px; border: 0; background: #1F4242; color: #FFFFFF">Usar balança</button><button type="button" onClick="{{dec0.col}}" style="font: inherit; font-size: 13px; font-weight: 700; min-height: 40px; padding: 0 12px; border-radius: 10px; border: 2px solid #1F4242; background: #FFFFFF; color: #1F4242">Usar coleta</button></div></sc-if><sc-if value="{{dec0.done}}" hint-placeholder-val="{{ false }}"><span style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap"><span style="background: #EEFCD9; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px">✓ {{dec0.txt}}</span><button type="button" onClick="{{dec0.undo}}" style="font: inherit; font-size: 13px; min-height: 40px; border: 0; background: transparent; color: #1F4242; text-decoration: underline">Desfazer</button></span></sc-if></td></tr>
+<tr style="background: #FFE9D9"><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">16/11</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">Metalúrgica Exemplo · Betim</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">768 kg</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">815 kg</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15); color: #C0521A; font-weight: 700">+6,2%</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">17</td><td style="padding: 8px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)"><sc-if value="{{dec1.open}}" hint-placeholder-val="{{ true }}"><div style="display: flex; gap: 8px; flex-wrap: wrap"><button type="button" onClick="{{dec1.bal}}" style="font: inherit; font-size: 13px; font-weight: 700; min-height: 40px; padding: 0 12px; border-radius: 10px; border: 0; background: #1F4242; color: #FFFFFF">Usar balança</button><button type="button" onClick="{{dec1.col}}" style="font: inherit; font-size: 13px; font-weight: 700; min-height: 40px; padding: 0 12px; border-radius: 10px; border: 2px solid #1F4242; background: #FFFFFF; color: #1F4242">Usar coleta</button></div></sc-if><sc-if value="{{dec1.done}}" hint-placeholder-val="{{ false }}"><span style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap"><span style="background: #EEFCD9; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px">✓ {{dec1.txt}}</span><button type="button" onClick="{{dec1.undo}}" style="font: inherit; font-size: 13px; min-height: 40px; border: 0; background: transparent; color: #1F4242; text-decoration: underline">Desfazer</button></span></sc-if></td></tr>
+<tr><td style="padding: 12px 6px">26/11</td><td style="padding: 12px 6px">Metalúrgica Exemplo · Betim</td><td style="padding: 12px 6px">791 kg</td><td style="padding: 12px 6px">830 kg</td><td style="padding: 12px 6px">+4,9%</td><td style="padding: 12px 6px">17</td><td style="padding: 12px 6px"><span style="background: #EEFCD9; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px">dentro da tolerância</span></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section style="background: #FFFFFF; border-radius: 10px; box-shadow: 0 0 0 1px rgba(31,66,66,0.12); padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-size: 18px; line-height: 26px">Faturas</h2>
+<div style="overflow-x: auto">
+<table style="width: 100%; border-collapse: collapse; font-size: 14px; min-width: 860px">
+<thead><tr style="text-align: left; font-size: 12px; color: rgba(31,66,66,0.8)"><th style="padding: 8px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">Mês</th><th style="padding: 8px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">Cliente</th><th style="padding: 8px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">Base</th><th style="padding: 8px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">Peso</th><th style="padding: 8px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">R$/kg</th><th style="padding: 8px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">Valor</th><th style="padding: 8px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">Situação</th></tr></thead>
+<tbody>
+<tr><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">out/26</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">Metalúrgica Exemplo</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">Balança</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">10.095 kg</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">0,95</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15); font-weight: 700">R$ 9.590,69</td><td style="padding: 8px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)"><sc-if value="{{fat0.open}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{fat0.fechar}}" style="font: inherit; font-size: 13px; font-weight: 700; min-height: 40px; padding: 0 12px; border-radius: 10px; border: 0; background: #BDF567; color: #1F4242">Fechar e enviar</button></sc-if><sc-if value="{{fat0.done}}" hint-placeholder-val="{{ false }}"><span style="background: #EEFCD9; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px">✓ enviada ao cliente</span></sc-if></td></tr>
+<tr><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">out/26</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">Shopping Exemplo</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">Coleta</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">10.698 kg</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">1,10</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15); font-weight: 700">R$ 11.767,80</td><td style="padding: 8px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)"><sc-if value="{{fat1.open}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{fat1.fechar}}" style="font: inherit; font-size: 13px; font-weight: 700; min-height: 40px; padding: 0 12px; border-radius: 10px; border: 0; background: #BDF567; color: #1F4242">Fechar e enviar</button></sc-if><sc-if value="{{fat1.done}}" hint-placeholder-val="{{ false }}"><span style="background: #EEFCD9; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px">✓ enviada ao cliente</span></sc-if></td></tr>
+<tr><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">nov/26</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">Metalúrgica Exemplo</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">Balança</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">8.706 kg</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">0,95</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15); font-weight: 700">R$ 8.270,68</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)"><span style="background: #F4F6F6; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px">em aberto</span></td></tr>
+<tr><td style="padding: 12px 6px">set/26</td><td style="padding: 12px 6px">Metalúrgica Exemplo</td><td style="padding: 12px 6px">Balança</td><td style="padding: 12px 6px">9.884 kg</td><td style="padding: 12px 6px">0,95</td><td style="padding: 12px 6px; font-weight: 700">R$ 9.390,08</td><td style="padding: 12px 6px"><span style="background: #EEFCD9; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px">enviada</span></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<p style="margin: 0; font-size: 13px; color: rgba(31,66,66,0.8)">Dados ilustrativos para a proposta. "Fechar e enviar" manda o demonstrativo da fatura ao cliente; nota fiscal e boleto seguem no financeiro atual. Tolerância de 5% e responsável pelo lançamento da coleta a validar com a Massalas.</p>
+</main>
+
+<sc-if value="{{toastOn}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #1F4242; color: #FFFFFF; font-size: 14px; line-height: 20px; padding: 14px 20px; border-radius: 10px; box-shadow: 0 18px 40px -20px rgba(0,0,0,0.55), 0 0 0 1px rgba(189,245,103,0.6); max-width: min(560px, 90%); z-index: 60">{{toast}}</div>
+</sc-if>
+</div>
+</script>
+<script>
+/* Mini-runtime do protótipo: lê o modelo da tela, aplica os valores e liga os botões. Funciona offline. */
+(function () {
+  var tpl = document.getElementById('dc-tpl').textContent;
+  var root = document.getElementById('dc-root');
+  var handlers = [];
+  var comp = null;
+  var pending = false;
+
+  function look(path, scope) {
+    path = path.trim();
+    if (path === 'true') return true;
+    if (path === 'false') return false;
+    var cur = scope, parts = path.split('.');
+    for (var i = 0; i < parts.length; i++) {
+      if (cur != null && typeof cur === 'object' && parts[i] in cur) cur = cur[parts[i]];
+      else return undefined;
+    }
+    return cur;
+  }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function holesText(s, scope) {
+    return s.replace(/\{\{\s*([^}]+?)\s*\}\}/g, function (m, p) {
+      var v = look(p, scope);
+      if (v == null || typeof v === 'object' || typeof v === 'function') return '';
+      return esc(v);
+    });
+  }
+  function holesInTag(tag, scope) {
+    tag = tag.replace(/\s(on[A-Z]\w*)="\{\{\s*([^}]+?)\s*\}\}"/g, function (m, ev, p) {
+      var f = look(p, scope);
+      if (typeof f !== 'function') return '';
+      handlers.push(f);
+      return ' data-dcev-' + ev.slice(2).toLowerCase() + '="' + (handlers.length - 1) + '"';
+    });
+    tag = tag.replace(/\svalue="\{\{\s*([^}]+?)\s*\}\}"/g, function (m, p) {
+      var v = look(p, scope); v = v == null ? '' : v;
+      return ' value="' + esc(v) + '" data-dcval="' + esc(v) + '"';
+    });
+    return holesText(tag, scope);
+  }
+  function processChunk(s, scope) {
+    return s.replace(/<!--[\s\S]*?-->|<\/[^>]*>|<[a-zA-Z][^>]*>|[^<]+/g, function (t) {
+      if (t.charAt(0) !== '<') return holesText(t, scope);
+      if (t.charAt(1) === '/' || t.charAt(1) === '!') return t;
+      return holesInTag(t, scope);
+    });
+  }
+  function expand(s, scope) {
+    var out = '', i = 0, re = /<(sc-if|sc-for)\b([^>]*)>/g;
+    while (true) {
+      re.lastIndex = i;
+      var m = re.exec(s);
+      if (!m) return out + processChunk(s.slice(i), scope);
+      out += processChunk(s.slice(i, m.index), scope);
+      var tag = m[1], attrs = m[2], oe = re.lastIndex;
+      var rc = new RegExp('<(/?)' + tag + '\\b[^>]*>', 'g'), depth = 0, cs = s.length, ce = s.length, mm;
+      rc.lastIndex = m.index;
+      while ((mm = rc.exec(s))) {
+        depth += mm[1] ? -1 : 1;
+        if (depth === 0) { cs = mm.index; ce = rc.lastIndex; break; }
+      }
+      var inner = s.slice(oe, cs);
+      if (tag === 'sc-if') {
+        var vm = /value="\{\{([^}]*)\}\}"/.exec(attrs);
+        if (vm && look(vm[1], scope)) out += expand(inner, scope);
+      } else {
+        var lm = /list="\{\{([^}]*)\}\}"/.exec(attrs), am = /as="(\w+)"/.exec(attrs);
+        var lst = (lm && look(lm[1], scope)) || [];
+        for (var k = 0; k < lst.length; k++) {
+          var sc = Object.assign({}, scope); sc[am ? am[1] : 'item'] = lst[k]; sc.$index = k;
+          out += expand(inner, sc);
+        }
+      }
+      i = ce;
+    }
+  }
+  function pathOf(el) {
+    var p = [];
+    while (el && el !== root) { var par = el.parentNode; if (!par) return null; p.unshift(Array.prototype.indexOf.call(par.children, el)); el = par; }
+    return el === root ? p : null;
+  }
+  function render() {
+    pending = false;
+    var a = document.activeElement, fp = null, sel = null;
+    if (a && root.contains(a)) { fp = pathOf(a); try { sel = [a.selectionStart, a.selectionEnd]; } catch (e) { sel = null; } }
+    var vals = comp.renderVals() || {};
+    handlers = [];
+    root.innerHTML = expand(tpl, vals);
+    var all = root.querySelectorAll('*');
+    for (var i = 0; i < all.length; i++) {
+      var el = all[i], at = el.attributes;
+      for (var j = 0; j < at.length; j++) {
+        if (at[j].name.indexOf('data-dcev-') === 0) {
+          (function (el, ev, f) {
+            var type = ev;
+            if (ev === 'change' && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA')) type = 'input';
+            el.addEventListener(type, function (e) { f(e); });
+          })(el, at[j].name.slice(10), handlers[+at[j].value]);
+        }
+      }
+      if (el.hasAttribute('data-dcval')) el.value = el.getAttribute('data-dcval');
+    }
+    if (fp) {
+      var t = root;
+      for (var q = 0; q < fp.length && t; q++) t = t.children[fp[q]];
+      if (t && t.focus) { t.focus(); if (sel) { try { t.setSelectionRange(sel[0], sel[1]); } catch (e) {} } }
+    }
+  }
+  function schedule() { if (!pending) { pending = true; Promise.resolve().then(render); } }
+  window.DCLogic = function () { this.props = {}; this.state = undefined; };
+  window.DCLogic.prototype.setState = function (o) {
+    if (typeof o === 'function') o = o(this.state || {}, this.props);
+    this.state = Object.assign({}, this.state || {}, o);
+    schedule();
+  };
+  window.DCLogic.prototype.forceUpdate = function () { schedule(); };
+  window.__dcStart = function (C) {
+    comp = new C();
+    render();
+    if (comp.componentDidMount) comp.componentDidMount();
+  };
+})();
+
+</script>
+<script>
+
+class Component extends DCLogic {
+toastMsg(m) {
+this.setState({ toast: m });
+clearTimeout(this._tt);
+this._tt = setTimeout(() => this.setState({ toast: '' }), 3800);
+}
+componentWillUnmount() { clearTimeout(this._tt); }
+menuVals(s, key, opts, def, note) {
+const cur = s[key] || def;
+return {
+menuOpen: !!s.menuOpen,
+menuLabel: cur,
+toggleMenu: () => this.setState({ menuOpen: !s.menuOpen }),
+menuItems: opts.map((l) => ({
+label: l,
+style: 'font: inherit; font-size: 14px; text-align: left; border: 0; border-radius: 8px; padding: 10px 12px; min-height: 44px; color: #1F4242; background: ' + (l === cur ? '#EEFCD9' : '#FFFFFF') + '; font-weight: ' + (l === cur ? '700' : '400'),
+pick: () => { this.setState({ [key]: l, menuOpen: false }); if (l !== cur && note) this.toastMsg(note); }
+}))
+};
+}
+renderVals() {
+const s = this.state || {};
+const BAL = {'seg, 30/11 · Metalúrgica Exemplo · Betim': 786, 'seg, 30/11 · Restaurante Corporativo Ex.': 412, 'seg, 30/11 · Hospital Exemplo': 176, 'ter, 01/12 · Shopping Exemplo': 352};
+const cli = s.fCli || 'seg, 30/11 · Metalúrgica Exemplo · Betim';
+const dd = s.dec || {};
+const ff = s.fat || {};
+const mkDec = (i) => ({ open: !dd[i], done: !!dd[i], txt: dd[i] === 'bal' ? 'Fatura pelo peso da balança' : 'Fatura pelo peso coletado',
+bal: () => { this.setState({ dec: Object.assign({}, dd, { [i]: 'bal' }) }); this.toastMsg('Decisão registrada: vale o peso da balança. Fica no histórico da fatura.'); },
+col: () => { this.setState({ dec: Object.assign({}, dd, { [i]: 'col' }) }); this.toastMsg('Decisão registrada: vale o peso coletado. Fica no histórico da fatura.'); },
+undo: () => { const n = Object.assign({}, dd); delete n[i]; this.setState({ dec: n }); } });
+const mkFat = (i, nome) => ({ open: !ff[i], done: !!ff[i], fechar: () => { this.setState({ fat: Object.assign({}, ff, { [i]: true }) }); this.toastMsg('Fatura de outubro da ' + nome + ' fechada. Demonstrativo enviado por e-mail ao cliente.'); } });
+return {
+...this.menuVals(s, 'mes', ['Novembro de 2026', 'Outubro de 2026', 'Setembro de 2026'], 'Novembro de 2026', 'No protótipo os números são os de novembro em qualquer mês.'),
+formOpen: !!s.formOpen, toggleForm: () => this.setState({ formOpen: !s.formOpen }),
+fCli: cli, fPeso: s.fPeso || '', fBomb: s.fBomb || '17', balRef: BAL[cli],
+setCli: (e) => this.setState({ fCli: e.target.value }), setPeso: (e) => this.setState({ fPeso: e.target.value }), setBomb: (e) => this.setState({ fBomb: e.target.value }),
+lancar: (e) => {
+e.preventDefault();
+const peso = Number(s.fPeso || 0); const bal = BAL[cli];
+if (!peso) { this.toastMsg('Informe o peso coletado.'); return; }
+const pct = (peso - bal) / bal * 100;
+const fora = Math.abs(pct) > 5;
+const n = { cli: cli, bal: bal, peso: peso, dif: (pct >= 0 ? '+' : '') + pct.toFixed(1).replace('.', ',') + '% · ' + (fora ? 'vai para conferência' : 'dentro da tolerância'),
+difStyle: 'font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; ' + (fora ? 'background: #FFE9D9; color: #C0521A' : 'background: #EEFCD9') };
+this.setState({ novas: (s.novas || []).concat([n]), formOpen: false, fPeso: '' });
+this.toastMsg(fora ? 'Coleta lançada com diferença acima de 5%: entrou na fila de conferência.' : 'Coleta lançada e conferida com a balança.');
+},
+temNovas: (s.novas || []).length > 0, novas: s.novas || [],
+dec0: mkDec(0), dec1: mkDec(1),
+fat0: mkFat(0, 'Metalúrgica Exemplo'), fat1: mkFat(1, 'Shopping Exemplo'),
+toastOn: !!s.toast, toast: s.toast || ''
+};
+}
+}
+
+window.__dcStart(Component);
+</script>
+</body>
+</html>

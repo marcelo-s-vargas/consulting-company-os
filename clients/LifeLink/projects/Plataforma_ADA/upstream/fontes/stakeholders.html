@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Inter, sans-serif; color: #1d2433; background: #fff; width: 2400px; }
+  .wrap { padding: 36px 40px 30px; position: relative; }
+  h1 { margin: 0; font-size: 34px; }
+  .sub { color: #5a6275; font-size: 17px; margin: 6px 0 24px; }
+  .grid { display: grid; grid-template-columns: 300px 290px 1fr; gap: 34px; position: relative; }
+  .col { background: #f4f6fb; border: 1px solid #d7dceb; border-radius: 14px; padding: 16px 16px 18px; }
+  .col h2 { margin: 0 0 14px; text-align: center; font-size: 17px; letter-spacing: .06em; color: #2e3a8c; }
+  .card { background: #eef0fb; border: 1.5px solid #4f55b8; border-radius: 10px; padding: 10px 12px; margin-bottom: 14px; text-align: center; position: relative; z-index: 2; }
+  .card b { display: block; font-size: 16px; }
+  .card span { font-size: 12.5px; color: #4a4f80; }
+  .ch { border-width: 2.5px; background: #fff; box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 4.5px currentColor; }
+  .ch b { font-size: 15.5px; }
+  .cut { border-style: dashed !important; }
+  .c-dev { color: #c0392b; border-color: #c0392b; background: #fde8e6; }
+  .c-voz { color: #0f7f74; border-color: #0f7f74; background: #ddf6f1; }
+  .c-tg  { color: #1f6fb2; border-color: #1f6fb2; background: #e2effa; }
+  .c-web { color: #6c3fc5; border-color: #6c3fc5; background: #efe8fc; }
+  .c-por { color: #b06d00; border-color: #b06d00; background: #fff3d6; }
+  .c-app { color: #b06d00; border-color: #b06d00; background: #fff3d6; }
+  .c-tel { color: #444; border-color: #666; background: #eee; }
+  .ch span { color: #444; }
+  .sys { border: 1.5px solid #8b93a8; border-radius: 16px; padding: 16px 16px 10px; background: #fafbfc; }
+  .sys > h2 { margin: 0 0 12px; font-size: 19px; color: #333c55; letter-spacing: .04em; }
+  .groups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .g { border: 1.5px solid #e7c55a; background: #fffbea; border-radius: 12px; padding: 10px 10px 6px; }
+  .g.core { border-color: #2563eb; background: #eef4ff; border-width: 2.5px; }
+  .g.cutg { border-color: #c0392b; background: #fff4f2; border-style: dashed; }
+  .g h3 { margin: 0 0 8px; text-align: center; font-size: 16px; color: #8a4b00; }
+  .g.core h3 { color: #1e40af; } .g.cutg h3 { color: #a52a1c; }
+  .uc { background: #fff; border: 1.4px solid #6b7280; border-radius: 999px; padding: 7px 12px 8px; margin: 0 0 8px; text-align: center; font-size: 13.5px; line-height: 1.25; }
+  .uc.key { border: 2.6px solid #2563eb; font-weight: 600; }
+  .uc.out { border: 1.6px dashed #c0392b; background: #fff7f6; color: #7a2a20; }
+  .uc.gap { border: 1.6px dashed #d97706; background: #fffaf0; }
+  .tag { display: inline-block; font-size: 10.5px; font-weight: 600; border-radius: 6px; padding: 1px 6px; margin: 3px 2px 0; border: 1px solid; }
+  .t-dev { color: #c0392b; background: #fde8e6; } .t-voz { color: #0f7f74; background: #ddf6f1; }
+  .t-tg { color: #1f6fb2; background: #e2effa; } .t-web { color: #6c3fc5; background: #efe8fc; }
+  .t-por { color: #b06d00; background: #fff3d6; } .t-app { color: #b06d00; background: #fff3d6; }
+  .t-auto { color: #475569; background: #e2e8f0; } .t-tel { color: #444; background: #eee; }
+  .note { font-size: 11.5px; color: #a52a1c; text-align: center; margin: -2px 0 6px; }
+  .legend { margin-top: 22px; display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px; }
+  .lg { border: 1px solid #d7dceb; border-radius: 12px; padding: 12px 16px; background: #f8f9fc; font-size: 13.5px; }
+  .lg b { font-size: 15px; } .lg .row { margin: 6px 0; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .sw { display: inline-block; width: 46px; height: 20px; border-radius: 999px; background: #fff; }
+  svg#lines { position: absolute; left: 0; top: 0; pointer-events: none; z-index: 1; }
+</style></head>
+<body><div class="wrap" id="wrap">
+<h1>LifeLink · Plataforma ADA+ — stakeholders, canais e casos de uso</h1>
+<div class="sub">Visão para a proposta · base: briefing da reunião de 10/09/2026, proposta Raro v2 (R$ 217 mil) e briefing do Anderson · nov/2026 · a validar com o MVP e o LIFELINK_ADA_Requisitos_V1</div>
+
+<div class="grid">
+  <div class="col"><h2>STAKEHOLDERS</h2>
+    <div class="card" id="s-mon"><b>Pessoa monitorada</b><span>idoso (B2B2C) ou trabalhador isolado (B2B: minas, cabines)</span></div>
+    <div class="card" id="s-fam"><b>Familiar / responsável</b><span>contato de emergência · supervisão do usuário</span></div>
+    <div class="card" id="s-ges"><b>Gestor do cliente</b><span>empresa contratante ou titular do plano familiar</span></div>
+    <div class="card" id="s-op"><b>Operador da central</b><span>atendimento 24h · 2 turnos</span></div>
+    <div class="card" id="s-sup"><b>Supervisor da central</b><span>escala, fila parada, apoio</span></div>
+    <div class="card" id="s-bo"><b>Backoffice LifeLink</b><span>comercial, cadastros, logística, financeiro</span></div>
+    <div class="card" id="s-ext"><b>Equipes externas</b><span>SAMU, bombeiros, ambulância</span></div>
+    <div class="card" id="s-dir"><b>Diretoria LifeLink</b><span>sponsor · fez o protótipo · decide o escopo</span></div>
+  </div>
+
+  <div class="col"><h2>CANAIS</h2>
+    <div class="card ch c-dev" id="c-dev"><b>Dispositivo</b><span>relógio, botão, rastreador<br>Eview · Suntech (celular) · Globalstar (satélite) → Flespi</span></div>
+    <div class="card ch c-voz" id="c-voz"><b>Voz, SMS e WhatsApp</b><span>Zenvia · recebe a chamada do aparelho</span></div>
+    <div class="card ch c-tg" id="c-tg"><b>Telegram</b><span>contingência → celular corporativo (sem VoIP)</span></div>
+    <div class="card ch c-web" id="c-web"><b>Central web</b><span>ada.lifelink.com.br · tempo real · 2FA</span></div>
+    <div class="card ch c-por cut" id="c-por"><b>Portal do cliente</b><span>cliente.lifelink.com.br · checkout, ficha, aceite<br><i>fora da Raro v2</i></span></div>
+    <div class="card ch c-app cut" id="c-app"><b>App usuário e familiar</b><span><i>fora da Raro v2</i></span></div>
+    <div class="card ch c-tel" id="c-tel"><b>Telefone da central</b><span>telefonia atual da LifeLink · gravação hoje terceirizada</span></div>
+  </div>
+
+  <div class="sys"><h2>PLATAFORMA ADA+</h2>
+    <div class="groups">
+      <div class="g"><h3>1 · Captura de eventos</h3>
+        <div class="uc">Receber evento normalizado<br><span class="tag t-dev">Dispositivo</span><span class="tag t-auto">Automático</span></div>
+        <div class="uc key">Abrir alarme de emergência<br><small>SOS, queda, ajuda, check-in</small><br><span class="tag t-auto">Automático</span></div>
+        <div class="uc">Calcular alarme técnico<br><small>cerca, sinal fraco, bateria, desconexão</small><br><span class="tag t-auto">Automático</span></div>
+        <div class="uc gap">Sinalizar tipo de conexão e contingência satélite × celular<br><span class="tag t-auto">Automático</span></div>
+        <div class="uc gap">Contingência sem servidor<br><small>Flespi → Telegram → celular corporativo</small><br><span class="tag t-tg">Telegram</span></div>
+      </div>
+
+      <div class="g core"><h3>2 · Atendimento de emergência</h3>
+        <div class="uc">Assumir alarme da fila<br><span class="tag t-web">Central web</span></div>
+        <div class="uc key">Conduzir atendimento com ficha médica, contatos e plano de ação<br><span class="tag t-web">Central web</span></div>
+        <div class="uc">Ligar para usuário e contatos<br><span class="tag t-voz">Zenvia</span><span class="tag t-tel">Telefone</span></div>
+        <div class="uc">Mobilizar equipe externa e registrar desfecho<br><span class="tag t-tel">Telefone</span><span class="tag t-web">Central web</span></div>
+        <div class="uc">Escalar alarme sem operador → supervisor · cópia no Telegram<br><span class="tag t-auto">Automático</span><span class="tag t-tg">Telegram</span></div>
+        <div class="uc out">Triagem automática pela LIA<br><span class="tag t-voz">Zenvia</span><span class="tag t-auto">Automático</span></div>
+        <div class="uc out">Gravar ligações na plataforma<br><span class="tag t-tel">Telefone</span><span class="tag t-voz">Zenvia</span></div>
+        <div class="uc out">Pontos de interesse e KML<br><small>(rota no mapa está no protótipo)</small><br><span class="tag t-web">Central web</span></div>
+      </div>
+
+      <div class="g"><h3>3 · Cadastros e regras</h3>
+        <div class="uc">Cliente Familiar ou Empresarial, licenças, período de medição<br><span class="tag t-web">Central web</span></div>
+        <div class="uc">Supervisões (quem acompanha quem)<br><span class="tag t-web">Central web</span></div>
+        <div class="uc key">Usuário monitorado: ficha médica, contatos, plano de ação<br><span class="tag t-web">Central web</span></div>
+        <div class="uc">Convite de acesso<br><span class="tag t-voz">Zenvia</span></div>
+        <div class="uc">Regras de alarme por cliente ou dispositivo<br><small>queda, tempo sem resposta, cerca no mapa</small><br><span class="tag t-web">Central web</span></div>
+        <div class="uc out">Regras por grupo e por usuário<br><span class="tag t-web">Central web</span></div>
+      </div>
+
+      <div class="g"><h3>4 · Dispositivos</h3>
+        <div class="uc">Inventário: dispositivos, SIM cards, acessórios<br><span class="tag t-web">Central web</span></div>
+        <div class="uc">Comando remoto e mapa ao vivo<br><span class="tag t-web">Central web</span><span class="tag t-dev">Dispositivo</span></div>
+        <div class="uc gap">Saúde do dispositivo e checklist de testes<br><small>objetivo da reunião · Raro v2 não cita checklist</small><br><span class="tag t-web">Central web</span></div>
+        <div class="uc out">Movimentações, envio, devolução e laudo de avaria<br><span class="tag t-web">Central web</span></div>
+      </div>
+
+      <div class="g"><h3>5 · Operação da central</h3>
+        <div class="uc">Status dos operadores e escala de 2 turnos<br><span class="tag t-web">Central web</span></div>
+        <div class="uc">Checagem de bem-estar recorrente<br><span class="tag t-voz">Zenvia</span></div>
+        <div class="uc">Chamados de suporte<br><span class="tag t-web">Central web</span></div>
+        <div class="uc out">Escala 12x36, plantões, férias, reservista<br><span class="tag t-web">Central web</span></div>
+        <div class="uc out">Comunicados em massa (e-mail, WhatsApp)<br><span class="tag t-voz">Zenvia</span></div>
+      </div>
+
+      <div class="g cutg"><h3>6 · Comercial e financeiro</h3>
+        <div class="note">grupo inteiro fora da Raro v2 — mas é a arquitetura descrita na reunião</div>
+        <div class="uc out">Lead ganho vira cliente (Kommo)<br><span class="tag t-auto">Automático</span></div>
+        <div class="uc out">Contratar pelo checkout · ativação PF e PJ<br><span class="tag t-por">Portal</span></div>
+        <div class="uc out">Assinar contrato (Autentique) e ver na ficha<br><span class="tag t-por">Portal</span><span class="tag t-web">Central web</span></div>
+        <div class="uc out">Medir uso, cobrar (Iugu, só PF) e emitir NF (Omie)<br><span class="tag t-auto">Automático</span></div>
+      </div>
+
+      <div class="g cutg" style="grid-column: span 3;"><h3>7 · Clientes, gestão e conformidade</h3>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;">
+          <div class="uc out">Portal do gestor, supervisor e familiar<br><span class="tag t-por">Portal</span></div>
+          <div class="uc out">App do usuário e familiar<br><span class="tag t-app">App</span></div>
+          <div class="uc out">Relatórios e medição mensal em PDF<br><span class="tag t-web">Central web</span><span class="tag t-por">Portal</span></div>
+          <div class="uc out">Tela de auditoria e dossiê<br><small>(a trilha é gravada na Raro v2)</small><br><span class="tag t-web">Central web</span></div>
+          <div class="uc out">Exportar e anonimizar dados pessoais (LGPD)<br><span class="tag t-web">Central web</span></div>
+          <div class="uc out">Migrar dados da ADA em produção<br><span class="tag t-auto">Automático</span></div>
+          <div class="uc out">Google Chat e Google Agenda<br><span class="tag t-auto">Automático</span></div>
+          <div class="uc out">Modo demonstração<br><span class="tag t-web">Central web</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="legend">
+  <div class="lg"><b>Legenda</b>
+    <div class="row"><span class="sw" style="border:2.6px solid #2563eb"></span> Núcleo de valor (o que a central não pode deixar de fazer)</div>
+    <div class="row"><span class="sw" style="border:1.4px solid #6b7280"></span> Coberto pela proposta Raro v2</div>
+    <div class="row"><span class="sw" style="border:1.6px dashed #d97706;background:#fffaf0"></span> Pedido na reunião, mas não explícito na Raro v2 — confirmar</div>
+    <div class="row"><span class="sw" style="border:1.6px dashed #c0392b;background:#fff7f6"></span> Fora do escopo da Raro v2 (cortado para caber no preço)</div>
+    <div class="row">Etiquetas = canal por onde o caso de uso acontece:
+      <span class="tag t-dev">Dispositivo</span><span class="tag t-voz">Zenvia</span><span class="tag t-tg">Telegram</span><span class="tag t-web">Central web</span><span class="tag t-por">Portal</span><span class="tag t-app">App</span><span class="tag t-tel">Telefone</span><span class="tag t-auto">Automático</span></div>
+  </div>
+  <div class="lg"><b>O que o diagrama mostra</b>
+    <div class="row" style="display:block">• Gravação de chamadas e contingência entre canais foram <b>objetivos ditos na reunião</b> e ficaram de fora ou implícitos na Raro v2.</div>
+    <div class="row" style="display:block">• Há uma ADA <b>em produção</b>: sem migração, a LifeLink recadastraria clientes e dispositivos à mão.</div>
+    <div class="row" style="display:block">• Os stakeholders do lado do cliente (gestor e familiar) só têm canal próprio nos itens cortados.</div>
+  </div>
+</div>
+<svg id="lines"></svg>
+</div>
+<script>
+const links = [
+ ['s-mon','c-dev'],['s-mon','c-voz'],['s-mon','c-app'],
+ ['s-fam','c-voz'],['s-fam','c-app'],['s-fam','c-por'],
+ ['s-ges','c-por'],['s-ges','c-web'],
+ ['s-op','c-web'],['s-op','c-tel'],['s-op','c-voz'],['s-op','c-tg'],
+ ['s-sup','c-web'],['s-sup','c-tg'],
+ ['s-bo','c-web'],
+ ['s-ext','c-tel'],
+ ['s-dir','c-web']
+];
+const colors = {'c-dev':'#c0392b','c-voz':'#0f7f74','c-tg':'#1f6fb2','c-web':'#6c3fc5','c-por':'#b06d00','c-app':'#b06d00','c-tel':'#666'};
+const wrap = document.getElementById('wrap'), svg = document.getElementById('lines');
+const W = wrap.getBoundingClientRect();
+svg.setAttribute('width', W.width); svg.setAttribute('height', W.height);
+let html = '<defs>' + Object.entries(colors).map(([k,c]) => `<marker id="m${k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="${c}"/></marker>`).join('') + '</defs>';
+for (const [a,b] of links) {
+  const A = document.getElementById(a).getBoundingClientRect(), B = document.getElementById(b).getBoundingClientRect();
+  const x1 = A.right - W.left, y1 = A.top + A.height/2 - W.top, x2 = B.left - W.left - 2, y2 = B.top + B.height/2 - W.top;
+  const dash = (b==='c-por'||b==='c-app') ? 'stroke-dasharray="6,5"' : '';
+  html += `<path d="M${x1},${y1} C${x1+40},${y1} ${x2-40},${y2} ${x2},${y2}" fill="none" stroke="${colors[b]}" stroke-width="1.8" opacity=".75" ${dash} marker-end="url(#m${b})"/>`;
+}
+svg.innerHTML = html;
+</script>
+</body></html>

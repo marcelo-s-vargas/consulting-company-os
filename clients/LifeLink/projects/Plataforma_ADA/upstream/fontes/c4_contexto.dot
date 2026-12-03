@@ -1,0 +1,71 @@
+digraph C4_Contexto {
+  layout=neato; splines=true; overlap=true;
+  graph [rankdir=TB, fontname="Inter", fontsize=22, labelloc=t, pad=0.5, nodesep=0.5, ranksep=0.9, bgcolor="white",
+         label=<<B>LifeLink · Plataforma ADA — C4 nível 1: Contexto</B><BR/><FONT POINT-SIZE="13" COLOR="#555555">Base: briefing da reunião de 10/09/2026 (arquitetura macro) e proposta Raro v2 · nov/2026 · a validar com a LifeLink</FONT>>];
+  node [fontname="Inter", fontsize=12, shape=box, style="rounded,filled", penwidth=1.5, margin="0.2,0.12"];
+  edge [fontname="Inter", fontsize=10, color="#555555", fontcolor="#333333", penwidth=1.2];
+
+  // Pessoas
+    operador   [pos="10,8!", label=<<B>Operador da central</B><BR/><FONT POINT-SIZE="10">[Pessoa]<BR/>assume alarmes, conduz atendimento,<BR/>liga e mobiliza ajuda · 24h</FONT>>, fillcolor="#08427b", fontcolor="white", color="#073b6f"];
+    supervisor [pos="12.8,8!", label=<<B>Supervisor da central</B><BR/><FONT POINT-SIZE="10">[Pessoa]<BR/>escala, alarmes sem operador,<BR/>suporte ao operador</FONT>>, fillcolor="#08427b", fontcolor="white", color="#073b6f"];
+    backoffice [pos="15.6,8!", label=<<B>Backoffice LifeLink</B><BR/><FONT POINT-SIZE="10">[Pessoa]<BR/>comercial, cadastros, logística<BR/>de dispositivos, financeiro</FONT>>, fillcolor="#08427b", fontcolor="white", color="#073b6f"];
+    monitorado [pos="1,8!", label=<<B>Pessoa monitorada</B><BR/><FONT POINT-SIZE="10">[Pessoa]<BR/>idoso ou trabalhador isolado<BR/>com relógio, botão ou rastreador</FONT>>, fillcolor="#08427b", fontcolor="white", color="#073b6f"];
+    familiar   [pos="3.8,8!", label=<<B>Familiar / responsável</B><BR/><FONT POINT-SIZE="10">[Pessoa]<BR/>contato de emergência;<BR/>acompanha o monitorado</FONT>>, fillcolor="#08427b", fontcolor="white", color="#073b6f"];
+    gestorcli  [pos="6.6,8!", label=<<B>Gestor do cliente</B><BR/><FONT POINT-SIZE="10">[Pessoa]<BR/>empresa contratante (ex.: mineradora)<BR/>ou titular do plano familiar</FONT>>, fillcolor="#08427b", fontcolor="white", color="#073b6f"];
+  externos [pos="15.8,0.9!", label=<<B>Equipes externas</B><BR/><FONT POINT-SIZE="10">[Pessoa]<BR/>SAMU, bombeiros, ambulância</FONT>>, fillcolor="#6b6b6b", fontcolor="white", color="#555555"];
+
+  cap1 [shape=plaintext, style="", pos="3.8,9.05!", label=<<B><FONT COLOR="#666666">Clientes da LifeLink (B2B e B2B2C)</FONT></B>>];
+  cap2 [shape=plaintext, style="", pos="12.8,9.05!", label=<<B><FONT COLOR="#666666">LifeLink (equipe interna)</FONT></B>>];
+  cap3 [shape=plaintext, style="", pos="20.2,8.55!", label=<<B><FONT COLOR="#666666">Sistemas de negócio</FONT></B>>];
+  // Sistema em foco
+  ada [pos="10,4.8!", label=<<B>Plataforma ADA+</B><BR/><FONT POINT-SIZE="11">[Sistema em foco]</FONT><BR/><FONT POINT-SIZE="10">fila única de alarmes, atendimento com ficha médica<BR/>e plano de ação, cadastros, dispositivos e regras,<BR/>escala, bem-estar, suporte, auditoria (2FA · LGPD)</FONT>>,
+       fillcolor="#1168bd", fontcolor="white", color="#0b4884", fontsize=15, margin="0.35,0.25"];
+
+  // Sistemas externos
+  aparelhos [pos="1,1.8!", label=<<B>Aparelhos</B><BR/><FONT POINT-SIZE="10">[Hardware]<BR/>Eview, Suntech (celular) · Globalstar (satélite)<BR/>SOS, queda, posição, bateria</FONT>>, fillcolor="#999999", fontcolor="white", color="#777777"];
+  flespi    [pos="4.2,0.2!", label=<<B>Flespi</B><BR/><FONT POINT-SIZE="10">[Sistema externo]<BR/>normaliza protocolos em<BR/>formato único de evento</FONT>>, fillcolor="#999999", fontcolor="white", color="#777777"];
+  zenvia    [pos="4.2,3.6!", label=<<B>Zenvia</B><BR/><FONT POINT-SIZE="10">[Sistema externo]<BR/>voz, SMS e WhatsApp;<BR/>recebe a chamada do aparelho</FONT>>, fillcolor="#999999", fontcolor="white", color="#777777"];
+  telegram  [pos="7,-1.6!", label=<<B>Telegram</B><BR/><FONT POINT-SIZE="10">[Sistema externo]<BR/>contingência de alerta,<BR/>independente do servidor</FONT>>, fillcolor="#999999", fontcolor="white", color="#777777"];
+  celular   [pos="1,-1.6!", label=<<B>Celular corporativo</B><BR/><FONT POINT-SIZE="10">[Externo · sem VoIP]<BR/>recebe contingência</FONT>>, fillcolor="#999999", fontcolor="white", color="#777777"];
+  gravacao  [pos="12.9,0.9!", label=<<B>Gravação de chamadas</B><BR/><FONT POINT-SIZE="10">[Terceiro atual]<BR/>a trazer para dentro da plataforma<BR/>(fora da Raro v2)</FONT>>, fillcolor="#f2f2f2", fontcolor="#444444", color="#c0392b", style="rounded,filled,dashed"];
+  kommo     [pos="20.2,7.4!", label=<<B>Kommo</B><BR/><FONT POINT-SIZE="10">[CRM]<BR/>lead, negociação, ganho<BR/>(fora da Raro v2)</FONT>>, fillcolor="#f2f2f2", fontcolor="#444444", color="#c0392b", style="rounded,filled,dashed"];
+  autentique[pos="20.2,5.5!", label=<<B>Autentique</B><BR/><FONT POINT-SIZE="10">[Assinatura]<BR/>contrato e OS<BR/>(fora da Raro v2)</FONT>>, fillcolor="#f2f2f2", fontcolor="#444444", color="#c0392b", style="rounded,filled,dashed"];
+  iugu      [pos="20.2,3.6!", label=<<B>Iugu (só PF)</B><BR/><FONT POINT-SIZE="10">[Cobrança]<BR/>assinatura e cobrança<BR/>(fora da Raro v2)</FONT>>, fillcolor="#f2f2f2", fontcolor="#444444", color="#c0392b", style="rounded,filled,dashed"];
+  omie      [pos="20.2,1.7!", label=<<B>Omie</B><BR/><FONT POINT-SIZE="10">[ERP]<BR/>nota fiscal, contas a receber<BR/>(fora da Raro v2)</FONT>>, fillcolor="#f2f2f2", fontcolor="#444444", color="#c0392b", style="rounded,filled,dashed"];
+  mapas     [pos="10,0.9!", label=<<B>Serviço de mapas</B><BR/><FONT POINT-SIZE="10">[Sistema externo]<BR/>mapa ao vivo, rota, POIs<BR/>(Google Maps no protótipo)</FONT>>, fillcolor="#999999", fontcolor="white", color="#777777"];
+
+
+  // Relações
+  monitorado -> aparelhos [label="aciona SOS /\nusa no dia a dia"];
+  aparelhos -> flespi [label="(1) telemetria\ne eventos"];
+  flespi -> ada [label="(2) eventos normalizados", color="#1168bd", penwidth=2];
+  aparelhos -> zenvia [label="(3) chamada de voz\ndo aparelho"];
+  ada -> zenvia [label="(4) liga, SMS, WhatsApp,\nconvites, bem-estar", dir=both];
+  flespi -> telegram [label="(5) contingência\nsem o servidor", style=dashed, color="#c0392b"];
+  telegram -> celular [style=dashed, color="#c0392b"];
+  aparelhos -> celular [label="alerta direto", style=dashed];
+
+  operador -> ada [label="atende alarmes\nem tempo real", color="#08427b"];
+  supervisor -> ada [label="escala e supervisão", color="#08427b"];
+  backoffice -> ada [label="cadastros, dispositivos,\ncontratos", color="#08427b"];
+  gestorcli -> ada [label="portal", style=dashed, color="#08427b"];
+  familiar -> ada [label="app / portal", style=dashed, color="#08427b"];
+  ada -> externos [label="operador mobiliza\npor telefone"];
+  zenvia -> familiar [label="ligações e mensagens"];
+
+  ada -> mapas [label="mapa, rota"];
+  ada -> gravacao [label="grava ligações", style=dashed, color="#c0392b"];
+  kommo -> ada [label="(9) cliente ganho", style=dashed, color="#c0392b"];
+  ada -> autentique [label="(10) envia e recebe\ncontrato assinado", style=dashed, color="#c0392b", dir=both];
+  iugu -> ada [label="(11) cobrança", style=dashed, color="#c0392b"];
+  iugu -> omie [label="(12)", style=dashed, color="#c0392b"];
+  ada -> omie [label="(13/14) NF", style=dashed, color="#c0392b", dir=both];
+
+  legenda [pos="18.8,-1.7!", shape=plaintext, style="", label=<
+    <TABLE BORDER="1" COLOR="#bbbbbb" CELLBORDER="0" CELLPADDING="4" CELLSPACING="0">
+      <TR><TD ALIGN="LEFT"><B>Legenda</B></TD></TR>
+      <TR><TD ALIGN="LEFT">(n) = número da seta no diagrama de arquitetura macro do briefing</TD></TR>
+      <TR><TD ALIGN="LEFT"><FONT COLOR="#c0392b">Vermelho tracejado = fora do escopo da proposta Raro v2 (R$ 217 mil)</FONT></TD></TR>
+      <TR><TD ALIGN="LEFT">LIA (agente de triagem e bem-estar) é container da ADA+: ver nível 2</TD></TR>
+    </TABLE>>];
+}

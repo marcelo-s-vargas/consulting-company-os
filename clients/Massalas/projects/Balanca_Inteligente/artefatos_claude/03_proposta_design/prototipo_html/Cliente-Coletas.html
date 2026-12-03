@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cliente · Coletas e faturas</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F6F6}
+a{color:#1F4242}a:hover{color:#000000}
+.narrow{display:none}
+@media (max-width:720px){
+.hdr{gap:12px!important;padding:0 16px!important}
+.tabs{order:3;flex:1 1 100%!important;flex-wrap:nowrap!important;overflow-x:auto}
+.tabs a{padding:12px!important;white-space:nowrap}
+.tools button{display:none!important}
+.pg{padding:20px 16px 40px!important;gap:24px!important}
+.hero{padding:32px 16px 88px!important}
+.big{font-size:30px!important;line-height:38px!important;letter-spacing:-0.5px!important}
+.lead{font-size:19px!important;line-height:27px!important}
+.eq{grid-template-columns:1fr!important}
+.wide{display:none!important}
+.narrow{display:flex!important}
+}
+</style>
+
+</head>
+<body>
+<div id="dc-root"></div>
+<script type="text/x-dc-template" id="dc-tpl">
+
+<div style="font-family: Sora, ui-sans-serif, system-ui, sans-serif; color: #1F4242; background: #F4F6F6; min-height: 1303px">
+<header style="background: #773F3F; color: #FFFFFF">
+<div class="hdr" style="max-width: 1280px; margin: 0 auto; padding: 0 32px; display: flex; align-items: center; gap: 32px; flex-wrap: wrap; min-height: 72px">
+<div style="display: flex; flex-direction: column; gap: 2px; padding: 12px 0"><span style="font-size: 17px; letter-spacing: 0.3em">MASSALAS</span><span style="font-size: 11px; color: rgba(255,255,255,0.85)">Painel MGR®</span></div>
+<nav class="tabs" aria-label="Principal" style="display: flex; gap: 4px; flex-wrap: wrap; flex: 1 1 auto">
+<a href="Cliente-Resumo.html" style="text-decoration: none; color: #FFFFFF; font-size: 14.5px; font-weight: 700; padding: 24px 14px; display: flex; gap: 8px; align-items: center">Resumo</a>
+<a href="Cliente-Desperdicio.html" style="text-decoration: none; color: #FFFFFF; font-size: 14.5px; font-weight: 700; padding: 24px 14px; display: flex; gap: 8px; align-items: center">Desperdício</a>
+<a href="Cliente-Coletas.html" aria-current="page" style="text-decoration: none; color: #BDF567; font-size: 14.5px; font-weight: 700; padding: 24px 14px 21px; border-bottom: 3px solid #BDF567; display: flex; gap: 8px; align-items: center">Coletas e faturas</a>
+<a href="Cliente-Lancamentos-mobile.html" style="text-decoration: none; color: #FFFFFF; font-size: 14.5px; font-weight: 700; padding: 24px 14px; display: flex; gap: 8px; align-items: center">Lançamentos <span style="background: #FF6F00; color: #000000; font-size: 12px; padding: 1px 8px; border-radius: 999px">2</span></a>
+</nav>
+<div class="tools" style="display: flex; gap: 12px; align-items: center"><div style="position: relative"><button type="button" aria-haspopup="menu" aria-expanded="{{menuOpen}}" onClick="{{toggleMenu}}" style="font: inherit; font-size: 14px; color: #FFFFFF; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.4); border-radius: 10px; padding: 10px 14px; min-height: 44px">{{menuLabel}} ▾</button><sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}"><div role="menu" style="position: absolute; right: 0; top: calc(100% + 6px); background: #FFFFFF; color: #1F4242; border-radius: 10px; box-shadow: 0 0 0 1px rgba(31,66,66,0.12), 0 18px 40px -20px rgba(0,0,0,0.55); padding: 6px; width: 260px; z-index: 50; display: flex; flex-direction: column; gap: 2px"><sc-for list="{{menuItems}}" as="mi" hint-placeholder-count="3"><button type="button" role="menuitem" onClick="{{mi.pick}}" style="{{mi.style}}">{{mi.label}}</button></sc-for></div></sc-if></div><span aria-label="Rafael Souza" style="width: 40px; height: 40px; border-radius: 999px; background: #BDF567; color: #1F4242; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center">RS</span></div>
+</div>
+</header>
+<main class="pg" style="max-width: 1280px; margin: 0 auto; padding: 32px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap">
+<div>
+<h1 style="margin: 0; font-size: 28px; line-height: 34px; letter-spacing: -0.4px">Coletas e faturas</h1>
+<p style="margin: 6px 0 0; font-size: 14px; color: rgba(31,66,66,0.8)">Agenda de coletas, peso coletado × balança e faturas da Massalas</p>
+</div>
+</div>
+
+<section aria-label="Agenda de coletas" style="background: #FFFFFF; border-radius: 10px; box-shadow: 0 0 0 1px rgba(31,66,66,0.12); padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
+<div><h2 style="margin: 0; font-size: 18px; line-height: 26px">Próximas coletas</h2><span style="font-size: 13px; color: rgba(31,66,66,0.8)">Recorrência do contrato: segunda, quarta e sexta, das 7h às 9h</span></div>
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><span title="Ponto a confirmar com a Massalas" style="background: #FFE9D9; color: #C0521A; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; padding: 3px 8px; border-radius: 999px; white-space: nowrap">A CONFIRMAR NA V1</span><button type="button" onClick="{{toggleForm}}" style="font: inherit; font-size: 14px; font-weight: 700; min-height: 44px; padding: 0 16px; border-radius: 10px; border: 0; background: #BDF567; color: #1F4242">+ Pedir coleta extra</button></div>
+</div>
+<sc-if value="{{formOpen}}" hint-placeholder-val="{{ false }}">
+<div role="group" style="background: #F4F6F6; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<b style="font-size: 15px">Pedir coleta extra</b>
+<div style="display: flex; gap: 12px; flex-wrap: wrap">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; flex: 1 1 180px; min-width: 0">Data<input type="date" value="{{fData}}" onChange="{{setData}}" style="font: inherit; font-size: 14px; min-height: 44px; border: 1px solid rgba(31,66,66,0.3); border-radius: 10px; padding: 0 12px; color: #1F4242; background: #FFFFFF; box-sizing: border-box; width: 100%"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; flex: 1 1 180px; min-width: 0">Refeitório<select value="{{fRef}}" onChange="{{setRef}}" style="font: inherit; font-size: 14px; min-height: 44px; border: 1px solid rgba(31,66,66,0.3); border-radius: 10px; padding: 0 12px; color: #1F4242; background: #FFFFFF; box-sizing: border-box; width: 100%"><option>Refeitório Central</option><option>Refeitório Fábrica 2</option><option>Os dois refeitórios</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; flex: 1 1 180px; min-width: 0">Bombonas (estimativa)<input type="number" min="1" value="{{fBomb}}" onChange="{{setBomb}}" style="font: inherit; font-size: 14px; min-height: 44px; border: 1px solid rgba(31,66,66,0.3); border-radius: 10px; padding: 0 12px; color: #1F4242; background: #FFFFFF; box-sizing: border-box; width: 100%"></label>
+</div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; flex: 1 1 180px; min-width: 0">Observação<input type="text" placeholder="Ex.: evento no sábado, volume acima do normal" value="{{fObs}}" onChange="{{setObs}}" style="font: inherit; font-size: 14px; min-height: 44px; border: 1px solid rgba(31,66,66,0.3); border-radius: 10px; padding: 0 12px; color: #1F4242; background: #FFFFFF; box-sizing: border-box; width: 100%"></label>
+<div style="display: flex; gap: 12px; flex-wrap: wrap"><button type="button" onClick="{{enviar}}" style="font: inherit; font-size: 14px; font-weight: 700; min-height: 44px; padding: 0 16px; border-radius: 10px; border: 0; background: #1F4242; color: #FFFFFF">Enviar pedido</button><button type="button" onClick="{{toggleForm}}" style="font: inherit; font-size: 14px; font-weight: 700; min-height: 44px; padding: 0 16px; border-radius: 10px; border: 2px solid #1F4242; background: #FFFFFF; color: #1F4242">Cancelar</button></div>
+</div>
+</sc-if>
+<div style="display: flex; flex-direction: column">
+<sc-for list="{{agenda}}" as="c" hint-placeholder-count="3">
+<div style="display: flex; gap: 16px; align-items: center; padding: 14px 0; border-bottom: 1px solid rgba(31,66,66,0.15); flex-wrap: wrap">
+<div style="min-width: 120px; display: flex; flex-direction: column"><b style="font-size: 16px">{{c.dia}}</b><span style="font-size: 13px; color: rgba(31,66,66,0.8)">{{c.hora}}</span></div>
+<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 600">{{c.ref}}</span><span style="font-size: 13px; color: rgba(31,66,66,0.8)">{{c.tipo}}</span></div>
+<span style="{{c.stStyle}}">{{c.st}}</span>
+</div>
+</sc-for>
+</div>
+<p style="margin: 0; font-size: 13px; color: rgba(31,66,66,0.8)">Aviso por e-mail um dia antes de cada coleta. A agenda entra na v1; o pedido de coleta extra pelo portal ainda está a confirmar.</p>
+</section>
+<section style="background: #FFFFFF; border-radius: 10px; box-shadow: 0 0 0 1px rgba(31,66,66,0.12); padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap"><h2 style="margin: 0; font-size: 18px; line-height: 26px">Coletas de novembro</h2><span style="font-size: 13px; color: rgba(31,66,66,0.8)">peso coletado × soma das balanças · tolerância de 5%</span></div>
+<div style="overflow-x: auto"><table style="width: 100%; border-collapse: collapse; font-size: 14px; min-width: 760px">
+<thead><tr style="text-align: left; font-size: 12px; color: rgba(31,66,66,0.8)"><th style="padding: 8px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">Data</th><th style="padding: 8px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">Refeitórios</th><th style="padding: 8px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">Balanças</th><th style="padding: 8px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">Coletado</th><th style="padding: 8px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">Diferença</th><th style="padding: 8px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">Bombonas</th><th style="padding: 8px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">Conferência</th></tr></thead>
+<tbody>
+<tr><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">26/11</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">Central e Fábrica 2</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">791 kg</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">830 kg</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">+4,9%</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">17</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)"><span style="background: #EEFCD9; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px">conferida</span></td></tr>
+<tr><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">19/11</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">Central e Fábrica 2</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">772 kg</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">795 kg</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">+3,0%</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">16</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)"><span style="background: #EEFCD9; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px">conferida</span></td></tr>
+<tr style="background: #FFE9D9"><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">16/11</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">Central e Fábrica 2</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">768 kg</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">815 kg</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15); color: #C0521A; font-weight: 700">+6,2%</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">17</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)"><span style="background: #FFE9D9; color: #C0521A; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px">em conferência pela Massalas</span></td></tr>
+<tr><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">12/11</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">Central e Fábrica 2</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">744 kg</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">760 kg</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">+2,2%</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">16</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)"><span style="background: #EEFCD9; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px">conferida</span></td></tr>
+<tr><td style="padding: 12px 6px">09/11</td><td style="padding: 12px 6px">Central e Fábrica 2</td><td style="padding: 12px 6px">781 kg</td><td style="padding: 12px 6px">802 kg</td><td style="padding: 12px 6px">+2,7%</td><td style="padding: 12px 6px">17</td><td style="padding: 12px 6px"><span style="background: #EEFCD9; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px">conferida</span></td></tr>
+</tbody></table></div>
+<p style="margin: 0; font-size: 13px; color: rgba(31,66,66,0.8)">MTR e certificado de destinação continuam chegando por e-mail na v1.</p>
+</section>
+<section style="background: #FFFFFF; border-radius: 10px; box-shadow: 0 0 0 1px rgba(31,66,66,0.12); padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-size: 18px; line-height: 26px">Faturas da Massalas</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 16px">
+<div style="background: #1F4242; color: #FFFFFF; border-radius: 10px; padding: 20px 24px; display: flex; flex-direction: column; gap: 6px; box-shadow: 0 18px 40px -20px rgba(0,0,0,0.55)">
+<span style="font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.85)">Novembro · em aberto</span>
+<span style="font-size: 36px; line-height: 40px; font-weight: 700; color: #BDF567">R$ 3.468</span>
+<span style="font-size: 13px; color: rgba(255,255,255,0.85)">parcial até 28/11 · projeção do mês R$ 3.590</span>
+</div>
+<sc-for list="{{faturas}}" as="f" hint-placeholder-count="2">
+<div style="background: #FFFFFF; border-radius: 10px; box-shadow: 0 0 0 1px rgba(31,66,66,0.12); padding: 20px 24px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><span style="font-size: 13px; font-weight: 600; color: rgba(31,66,66,0.8)">{{f.mes}}</span><span style="background: #EEFCD9; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px">enviada</span></div>
+<span style="font-size: 28px; line-height: 34px; font-weight: 700">{{f.valor}}</span>
+<button type="button" onClick="{{f.toggle}}" aria-expanded="{{f.open}}" style="align-self: flex-start; font: inherit; font-size: 13px; font-weight: 700; min-height: 40px; padding: 0; border: 0; background: transparent; color: #1F4242; text-decoration: underline">{{f.btn}}</button>
+<sc-if value="{{f.open}}" hint-placeholder-val="{{ false }}">
+<dl style="margin: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; font-size: 13px; background: #F4F6F6; border-radius: 10px; padding: 12px">
+<dt>Peso pela balança</dt><dd style="margin: 0; font-weight: 700">{{f.peso}}</dd>
+<dt>Preço do contrato</dt><dd style="margin: 0; font-weight: 700">R$ 0,95/kg</dd>
+<dt>Refeições servidas</dt><dd style="margin: 0; font-weight: 700">{{f.ref}}</dd>
+<dt>Custo por refeição</dt><dd style="margin: 0; font-weight: 700">{{f.porRef}}</dd>
+</dl>
+</sc-if>
+</div>
+</sc-for>
+</div>
+<p style="margin: 0; font-size: 13px; color: rgba(31,66,66,0.8)">Nota fiscal e boleto chegam pelo financeiro da Massalas, como hoje.</p>
+</section>
+<p style="margin: 0; font-size: 13px; color: rgba(31,66,66,0.8)">Dados ilustrativos para a proposta.</p>
+</main>
+
+<sc-if value="{{toastOn}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #1F4242; color: #FFFFFF; font-size: 14px; line-height: 20px; padding: 14px 20px; border-radius: 10px; box-shadow: 0 18px 40px -20px rgba(0,0,0,0.55), 0 0 0 1px rgba(189,245,103,0.6); max-width: min(560px, 90%); z-index: 60">{{toast}}</div>
+</sc-if>
+</div>
+</script>
+<script>
+/* Mini-runtime do protótipo: lê o modelo da tela, aplica os valores e liga os botões. Funciona offline. */
+(function () {
+  var tpl = document.getElementById('dc-tpl').textContent;
+  var root = document.getElementById('dc-root');
+  var handlers = [];
+  var comp = null;
+  var pending = false;
+
+  function look(path, scope) {
+    path = path.trim();
+    if (path === 'true') return true;
+    if (path === 'false') return false;
+    var cur = scope, parts = path.split('.');
+    for (var i = 0; i < parts.length; i++) {
+      if (cur != null && typeof cur === 'object' && parts[i] in cur) cur = cur[parts[i]];
+      else return undefined;
+    }
+    return cur;
+  }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function holesText(s, scope) {
+    return s.replace(/\{\{\s*([^}]+?)\s*\}\}/g, function (m, p) {
+      var v = look(p, scope);
+      if (v == null || typeof v === 'object' || typeof v === 'function') return '';
+      return esc(v);
+    });
+  }
+  function holesInTag(tag, scope) {
+    tag = tag.replace(/\s(on[A-Z]\w*)="\{\{\s*([^}]+?)\s*\}\}"/g, function (m, ev, p) {
+      var f = look(p, scope);
+      if (typeof f !== 'function') return '';
+      handlers.push(f);
+      return ' data-dcev-' + ev.slice(2).toLowerCase() + '="' + (handlers.length - 1) + '"';
+    });
+    tag = tag.replace(/\svalue="\{\{\s*([^}]+?)\s*\}\}"/g, function (m, p) {
+      var v = look(p, scope); v = v == null ? '' : v;
+      return ' value="' + esc(v) + '" data-dcval="' + esc(v) + '"';
+    });
+    return holesText(tag, scope);
+  }
+  function processChunk(s, scope) {
+    return s.replace(/<!--[\s\S]*?-->|<\/[^>]*>|<[a-zA-Z][^>]*>|[^<]+/g, function (t) {
+      if (t.charAt(0) !== '<') return holesText(t, scope);
+      if (t.charAt(1) === '/' || t.charAt(1) === '!') return t;
+      return holesInTag(t, scope);
+    });
+  }
+  function expand(s, scope) {
+    var out = '', i = 0, re = /<(sc-if|sc-for)\b([^>]*)>/g;
+    while (true) {
+      re.lastIndex = i;
+      var m = re.exec(s);
+      if (!m) return out + processChunk(s.slice(i), scope);
+      out += processChunk(s.slice(i, m.index), scope);
+      var tag = m[1], attrs = m[2], oe = re.lastIndex;
+      var rc = new RegExp('<(/?)' + tag + '\\b[^>]*>', 'g'), depth = 0, cs = s.length, ce = s.length, mm;
+      rc.lastIndex = m.index;
+      while ((mm = rc.exec(s))) {
+        depth += mm[1] ? -1 : 1;
+        if (depth === 0) { cs = mm.index; ce = rc.lastIndex; break; }
+      }
+      var inner = s.slice(oe, cs);
+      if (tag === 'sc-if') {
+        var vm = /value="\{\{([^}]*)\}\}"/.exec(attrs);
+        if (vm && look(vm[1], scope)) out += expand(inner, scope);
+      } else {
+        var lm = /list="\{\{([^}]*)\}\}"/.exec(attrs), am = /as="(\w+)"/.exec(attrs);
+        var lst = (lm && look(lm[1], scope)) || [];
+        for (var k = 0; k < lst.length; k++) {
+          var sc = Object.assign({}, scope); sc[am ? am[1] : 'item'] = lst[k]; sc.$index = k;
+          out += expand(inner, sc);
+        }
+      }
+      i = ce;
+    }
+  }
+  function pathOf(el) {
+    var p = [];
+    while (el && el !== root) { var par = el.parentNode; if (!par) return null; p.unshift(Array.prototype.indexOf.call(par.children, el)); el = par; }
+    return el === root ? p : null;
+  }
+  function render() {
+    pending = false;
+    var a = document.activeElement, fp = null, sel = null;
+    if (a && root.contains(a)) { fp = pathOf(a); try { sel = [a.selectionStart, a.selectionEnd]; } catch (e) { sel = null; } }
+    var vals = comp.renderVals() || {};
+    handlers = [];
+    root.innerHTML = expand(tpl, vals);
+    var all = root.querySelectorAll('*');
+    for (var i = 0; i < all.length; i++) {
+      var el = all[i], at = el.attributes;
+      for (var j = 0; j < at.length; j++) {
+        if (at[j].name.indexOf('data-dcev-') === 0) {
+          (function (el, ev, f) {
+            var type = ev;
+            if (ev === 'change' && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA')) type = 'input';
+            el.addEventListener(type, function (e) { f(e); });
+          })(el, at[j].name.slice(10), handlers[+at[j].value]);
+        }
+      }
+      if (el.hasAttribute('data-dcval')) el.value = el.getAttribute('data-dcval');
+    }
+    if (fp) {
+      var t = root;
+      for (var q = 0; q < fp.length && t; q++) t = t.children[fp[q]];
+      if (t && t.focus) { t.focus(); if (sel) { try { t.setSelectionRange(sel[0], sel[1]); } catch (e) {} } }
+    }
+  }
+  function schedule() { if (!pending) { pending = true; Promise.resolve().then(render); } }
+  window.DCLogic = function () { this.props = {}; this.state = undefined; };
+  window.DCLogic.prototype.setState = function (o) {
+    if (typeof o === 'function') o = o(this.state || {}, this.props);
+    this.state = Object.assign({}, this.state || {}, o);
+    schedule();
+  };
+  window.DCLogic.prototype.forceUpdate = function () { schedule(); };
+  window.__dcStart = function (C) {
+    comp = new C();
+    render();
+    if (comp.componentDidMount) comp.componentDidMount();
+  };
+})();
+
+</script>
+<script>
+
+class Component extends DCLogic {
+toastMsg(m) {
+this.setState({ toast: m });
+clearTimeout(this._tt);
+this._tt = setTimeout(() => this.setState({ toast: '' }), 3800);
+}
+componentWillUnmount() { clearTimeout(this._tt); }
+menuVals(s, key, opts, def, note) {
+const cur = s[key] || def;
+return {
+menuOpen: !!s.menuOpen,
+menuLabel: cur,
+toggleMenu: () => this.setState({ menuOpen: !s.menuOpen }),
+menuItems: opts.map((l) => ({
+label: l,
+style: 'font: inherit; font-size: 14px; text-align: left; border: 0; border-radius: 8px; padding: 10px 12px; min-height: 44px; color: #1F4242; background: ' + (l === cur ? '#EEFCD9' : '#FFFFFF') + '; font-weight: ' + (l === cur ? '700' : '400'),
+pick: () => { this.setState({ [key]: l, menuOpen: false }); if (l !== cur && note) this.toastMsg(note); }
+}))
+};
+}
+renderVals() {
+const s = this.state || {};
+const BASE = [
+{dia: 'seg, 30/11', hora: '7h às 9h', ref: 'Refeitório Central e Fábrica 2', tipo: 'Recorrente · seg, qua e sex', st: 'Agendada'},
+{dia: 'qua, 02/12', hora: '7h às 9h', ref: 'Refeitório Central e Fábrica 2', tipo: 'Recorrente · seg, qua e sex', st: 'Agendada'},
+{dia: 'sex, 04/12', hora: '7h às 9h', ref: 'Refeitório Central e Fábrica 2', tipo: 'Recorrente · seg, qua e sex', st: 'Agendada'}
+];
+const extras = s.extras || [];
+const agenda = BASE.concat(extras).map((c) => Object.assign({}, c, {
+stStyle: 'font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; ' + (c.st === 'Agendada' ? 'background: #EEFCD9; color: #1F4242' : 'background: #FFE9D9; color: #C0521A')
+}));
+const ab = s.aberta || {};
+const FAT = [
+{k: 'out', mes: 'Outubro', valor: 'R$ 3.512,15', peso: '3.697 kg', ref: '22.140', porRef: 'R$ 0,16'},
+{k: 'set', mes: 'Setembro', valor: 'R$ 3.388,65', peso: '3.567 kg', ref: '21.380', porRef: 'R$ 0,16'}
+];
+const fmtData = (v) => { const p = (v || '').split('-'); return p.length === 3 ? p[2] + '/' + p[1] : v; };
+return {
+...this.menuVals(s, 'planta', ['Planta Betim · novembro', 'Planta Betim · outubro', 'Planta Contagem · novembro'], 'Planta Betim · novembro', 'No protótipo os números são os mesmos para qualquer unidade ou mês.'),
+agenda: agenda,
+formOpen: !!s.formOpen,
+toggleForm: () => this.setState({ formOpen: !s.formOpen }),
+fData: s.fData || '2026-12-05', fRef: s.fRef || 'Os dois refeitórios', fBomb: s.fBomb || '10', fObs: s.fObs || '',
+setData: (e) => this.setState({ fData: e.target.value }),
+setRef: (e) => this.setState({ fRef: e.target.value }),
+setBomb: (e) => this.setState({ fBomb: e.target.value }),
+setObs: (e) => this.setState({ fObs: e.target.value }),
+enviar: (e) => {
+e.preventDefault();
+const n = {dia: fmtData(s.fData || '2026-12-05'), hora: 'horário a confirmar', ref: s.fRef || 'Os dois refeitórios', tipo: 'Coleta extra · ' + (s.fBomb || '10') + ' bombonas' + (s.fObs ? ' · ' + s.fObs : ''), st: 'Aguardando a Massalas'};
+this.setState({ extras: extras.concat([n]), formOpen: false, fObs: '' });
+this.toastMsg('Pedido enviado. A Massalas confirma o horário e a coleta entra na agenda.');
+},
+faturas: FAT.map((f) => Object.assign({}, f, {
+open: !!ab[f.k], btn: ab[f.k] ? 'Ocultar detalhes' : 'Ver detalhes',
+toggle: () => this.setState({ aberta: Object.assign({}, ab, { [f.k]: !ab[f.k] }) })
+})),
+toastOn: !!s.toast, toast: s.toast || ''
+};
+}
+}
+
+window.__dcStart(Component);
+</script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Arquitetura C4 · contêineres</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 1440px; height: 980px; background: #FFFFFF; font-family: Sora, ui-sans-serif, system-ui, sans-serif; color: #1F4242; overflow: hidden">
+
+<div style="position: absolute; left: 96px; top: 336px; width: 1248px; height: 432px; background: #F4F6F6; border: 2px dashed rgba(31,66,66,0.3); border-radius: 10px; box-sizing: border-box"></div>
+
+<svg role="img" aria-label="Do Cliente para o Portal web, usa no navegador ou celular" width="8" height="151" viewBox="0 0 8 151" preserveAspectRatio="none" style="position: absolute; left: 236px; top: 248px; width: 8px; height: 151px; overflow: visible; fill: none; stroke: #1F4242; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-1" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#1F4242" stroke="none" style="stroke: none; fill: #1F4242; fill: context-stroke"/></marker></defs><path d="M 4 0 L 4 147" marker-end="url(#dc-arrow-head-filled-1)"></path></svg>
+<svg aria-hidden="true" width="8" height="48" viewBox="0 0 8 48" preserveAspectRatio="none" style="position: absolute; left: 716px; top: 248px; width: 8px; height: 48px; overflow: visible; fill: none; stroke: #1F4242; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 4 0 L 4 48"></path></svg>
+<svg aria-hidden="true" width="400" height="8" viewBox="0 0 400 8" preserveAspectRatio="none" style="position: absolute; left: 320px; top: 292px; width: 400px; height: 8px; overflow: visible; fill: none; stroke: #1F4242; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 0 4 L 400 4"></path></svg>
+<svg role="img" aria-label="Da Equipe Massalas para o Portal web, com os perfis de operação" width="8" height="103" viewBox="0 0 8 103" preserveAspectRatio="none" style="position: absolute; left: 316px; top: 296px; width: 8px; height: 103px; overflow: visible; fill: none; stroke: #1F4242; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-2" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#1F4242" stroke="none" style="stroke: none; fill: #1F4242; fill: context-stroke"/></marker></defs><path d="M 4 0 L 4 99" marker-end="url(#dc-arrow-head-filled-2)"></path></svg>
+<svg role="img" aria-label="Da Balança Massalas para a Ingestão de pesagens, envia cada pesagem" width="8" height="151" viewBox="0 0 8 151" preserveAspectRatio="none" style="position: absolute; left: 1156px; top: 248px; width: 8px; height: 151px; overflow: visible; fill: none; stroke: #C0521A; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-3" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#C0521A" stroke="none" style="stroke: none; fill: #C0521A; fill: context-stroke"/></marker></defs><path d="M 4 0 L 4 147" marker-end="url(#dc-arrow-head-filled-3)"></path></svg>
+<svg role="img" aria-label="Do Portal web para a API de negócio, por HTTPS e JSON" width="199" height="8" viewBox="0 0 199 8" preserveAspectRatio="none" style="position: absolute; left: 400px; top: 448px; width: 199px; height: 8px; overflow: visible; fill: none; stroke: #1F4242; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-4" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#1F4242" stroke="none" style="stroke: none; fill: #1F4242; fill: context-stroke"/></marker></defs><path d="M 0 4 L 195 4" marker-end="url(#dc-arrow-head-filled-4)"></path></svg>
+<svg aria-hidden="true" width="120" height="8" viewBox="0 0 120 8" preserveAspectRatio="none" style="position: absolute; left: 920px; top: 476px; width: 120px; height: 8px; overflow: visible; fill: none; stroke: #1F4242; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 120 4 L 0 4"></path></svg>
+<svg aria-hidden="true" width="8" height="172" viewBox="0 0 8 172" preserveAspectRatio="none" style="position: absolute; left: 916px; top: 480px; width: 8px; height: 172px; overflow: visible; fill: none; stroke: #1F4242; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 4 0 L 4 172"></path></svg>
+<svg role="img" aria-label="Da Ingestão de pesagens para o Banco de dados, grava cada pesagem" width="79" height="8" viewBox="0 0 79 8" preserveAspectRatio="none" style="position: absolute; left: 841px; top: 648px; width: 79px; height: 8px; overflow: visible; fill: none; stroke: #1F4242; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-5" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#1F4242" stroke="none" style="stroke: none; fill: #1F4242; fill: context-stroke"/></marker></defs><path d="M 79 4 L 4 4" marker-end="url(#dc-arrow-head-filled-5)"></path></svg>
+<svg role="img" aria-label="Da API de negócio para o Banco de dados, lê e grava" width="8" height="95" viewBox="0 0 8 95" preserveAspectRatio="none" style="position: absolute; left: 716px; top: 504px; width: 8px; height: 95px; overflow: visible; fill: none; stroke: #1F4242; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-6" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#1F4242" stroke="none" style="stroke: none; fill: #1F4242; fill: context-stroke"/></marker></defs><path d="M 4 0 L 4 91" marker-end="url(#dc-arrow-head-filled-6)"></path></svg>
+<svg role="img" aria-label="Do Motor de indicadores para o Banco de dados, consolida por dia, turno e hora" width="199" height="8" viewBox="0 0 199 8" preserveAspectRatio="none" style="position: absolute; left: 400px; top: 648px; width: 199px; height: 8px; overflow: visible; fill: none; stroke: #1F4242; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-7" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#1F4242" stroke="none" style="stroke: none; fill: #1F4242; fill: context-stroke"/></marker></defs><path d="M 0 4 L 195 4" marker-end="url(#dc-arrow-head-filled-7)"></path></svg>
+<svg role="img" aria-label="Da Ingestão de pesagens para Alertas e e-mail, quando a balança fica sem leitura" width="8" height="95" viewBox="0 0 8 95" preserveAspectRatio="none" style="position: absolute; left: 1156px; top: 504px; width: 8px; height: 95px; overflow: visible; fill: none; stroke: #1F4242; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-8" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#1F4242" stroke="none" style="stroke: none; fill: #1F4242; fill: context-stroke"/></marker></defs><path d="M 4 0 L 4 91" marker-end="url(#dc-arrow-head-filled-8)"></path></svg>
+
+<div style="position: absolute; left: 64px; top: 56px; font-size: 32px; line-height: 40px; font-weight: 700; letter-spacing: -0.6px">Arquitetura · C4 nível 2, contêineres</div>
+<div style="position: absolute; left: 64px; top: 104px; width: 900px; font-size: 15px; line-height: 22px; color: rgba(31,66,66,0.8)">Uma plataforma em nuvem, multi-cliente, com o padrão Node.js + React + PostgreSQL. A Massalas é dona da conta e dos dados.</div>
+
+<div style="position: absolute; left: 160px; top: 160px; width: 240px; height: 88px; box-sizing: border-box; padding: 10px; display: flex; align-items: center; justify-content: center; text-align: center; background: #773F3F; color: #FFFFFF; border-radius: 10px; font-size: 14px; line-height: 20px"><span><b>Cliente</b><br>gestor da empresa, refeitório, leitura</span></div>
+<div style="position: absolute; left: 600px; top: 160px; width: 240px; height: 88px; box-sizing: border-box; padding: 10px; display: flex; align-items: center; justify-content: center; text-align: center; background: #1F4242; color: #FFFFFF; border-radius: 10px; font-size: 14px; line-height: 20px"><span><b>Equipe Massalas</b><br>administração e operação</span></div>
+<div style="position: absolute; left: 1040px; top: 160px; width: 240px; height: 88px; box-sizing: border-box; padding: 10px; display: flex; align-items: center; justify-content: center; text-align: center; background: #FFE9D9; border: 2px dashed #C0521A; border-radius: 10px; font-size: 14px; line-height: 20px"><span><b>Balança Massalas</b><br>módulo IoT · sistema externo</span></div>
+
+<div style="position: absolute; left: 160px; top: 400px; width: 240px; height: 104px; box-sizing: border-box; padding: 10px; display: flex; align-items: center; justify-content: center; text-align: center; background: #FFFFFF; border: 2px solid #1F4242; border-radius: 10px; font-size: 14px; line-height: 20px"><span><b>Portal web</b><br>React, responsivo<br>cliente e operação</span></div>
+<div style="position: absolute; left: 600px; top: 400px; width: 240px; height: 104px; box-sizing: border-box; padding: 10px; display: flex; align-items: center; justify-content: center; text-align: center; background: #FFFFFF; border: 2px solid #1F4242; border-radius: 10px; font-size: 14px; line-height: 20px"><span><b>API de negócio</b><br>Node.js<br>cadastros, lançamentos, faturas</span></div>
+<div style="position: absolute; left: 1040px; top: 400px; width: 240px; height: 104px; box-sizing: border-box; padding: 10px; display: flex; align-items: center; justify-content: center; text-align: center; background: #FFFFFF; border: 2px solid #1F4242; border-radius: 10px; font-size: 14px; line-height: 20px"><span><b>Ingestão de pesagens</b><br>Node.js · HTTP ou MQTT<br>valida e deduplica</span></div>
+<div style="position: absolute; left: 160px; top: 600px; width: 240px; height: 104px; box-sizing: border-box; padding: 10px; display: flex; align-items: center; justify-content: center; text-align: center; background: #FFFFFF; border: 2px solid #1F4242; border-radius: 10px; font-size: 14px; line-height: 20px"><span><b>Motor de indicadores</b><br>rotinas Node.js<br>classifica e calcula</span></div>
+<div style="position: absolute; left: 600px; top: 600px; width: 240px; height: 104px; box-sizing: border-box; padding: 10px; display: flex; align-items: center; justify-content: center; text-align: center; background: #EEFCD9; border: 2px solid #1F4242; border-radius: 10px; font-size: 14px; line-height: 20px"><span><b>Banco de dados</b><br>PostgreSQL<br>separação por cliente</span></div>
+<div style="position: absolute; left: 1040px; top: 600px; width: 240px; height: 104px; box-sizing: border-box; padding: 10px; display: flex; align-items: center; justify-content: center; text-align: center; background: #FFFFFF; border: 2px solid #1F4242; border-radius: 10px; font-size: 14px; line-height: 20px"><span><b>Alertas e e-mail</b><br>balança offline, coleta<br>divergente, lembretes</span></div>
+
+<div style="position: absolute; left: 76px; top: 300px; width: 152px; text-align: right; font-size: 13px; line-height: 16px; color: rgba(31,66,66,0.8)">navegador e celular</div>
+<div style="position: absolute; left: 332px; top: 340px; width: 168px; font-size: 13px; line-height: 16px; color: rgba(31,66,66,0.8)">usa (perfis Massalas)</div>
+<div style="position: absolute; left: 1172px; top: 300px; width: 144px; font-size: 13px; line-height: 16px; color: #C0521A; font-weight: 600">envia cada pesagem</div>
+<div style="position: absolute; left: 452px; top: 424px; width: 96px; text-align: center; font-size: 13px; line-height: 16px; color: rgba(31,66,66,0.8)">HTTPS · JSON</div>
+<div style="position: absolute; left: 928px; top: 452px; width: 104px; text-align: center; font-size: 13px; line-height: 16px; color: rgba(31,66,66,0.8)">grava pesagem</div>
+<div style="position: absolute; left: 732px; top: 543px; width: 80px; font-size: 13px; line-height: 16px; color: rgba(31,66,66,0.8)">lê e grava</div>
+<div style="position: absolute; left: 416px; top: 664px; width: 168px; text-align: center; font-size: 13px; line-height: 16px; color: rgba(31,66,66,0.8)">por dia, turno e hora</div>
+<div style="position: absolute; left: 1172px; top: 543px; width: 144px; font-size: 13px; line-height: 16px; color: rgba(31,66,66,0.8)">sem leitura há 2 h</div>
+<div style="position: absolute; left: 116px; top: 736px; font-size: 13px; font-weight: 700; color: #1F4242">PAINEL MGR® · NUVEM DA MASSALAS (AWS OU EQUIVALENTE)</div>
+
+<div style="position: absolute; left: 96px; top: 812px; width: 1248px; display: flex; gap: 32px; flex-wrap: wrap; font-size: 14px; line-height: 20px">
+<span style="display: flex; gap: 8px; align-items: center"><span style="width: 20px; height: 14px; border-radius: 4px; background: #773F3F"></span>Pessoa (cliente)</span>
+<span style="display: flex; gap: 8px; align-items: center"><span style="width: 20px; height: 14px; border-radius: 4px; background: #1F4242"></span>Pessoa (Massalas)</span>
+<span style="display: flex; gap: 8px; align-items: center"><span style="width: 20px; height: 14px; border-radius: 4px; background: #FFFFFF; border: 2px solid #1F4242; box-sizing: border-box"></span>Contêiner da plataforma</span>
+<span style="display: flex; gap: 8px; align-items: center"><span style="width: 20px; height: 14px; border-radius: 4px; background: #FFE9D9; border: 2px dashed #C0521A; box-sizing: border-box"></span>Sistema externo (protocolo a definir na Fase 0)</span>
+</div>
+<div style="position: absolute; left: 96px; top: 856px; width: 1248px; font-size: 14px; line-height: 22px; color: rgba(31,66,66,0.8)">Também na fundação: homologação e produção, infraestrutura como código, CI/CD, backups diários, logs e monitoramento. Planilhas (CSV e XLSX) entram pela API de negócio.</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":980}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

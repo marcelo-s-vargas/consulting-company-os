@@ -1,0 +1,62 @@
+flowchart LR
+    subgraph ST["Stakeholders"]
+        MOT["Motorista / caminhoneiro"]
+        EMB["Embarcador da filial"]
+        N2["Operador N2 de plantão"]
+        GES["Gestor regional"]
+        CLI["Cliente que libera frete"]
+        DIR["Diretoria - Felipe"]
+        TI["TI e Segurança - Luan"]
+    end
+
+    subgraph CA["Canais"]
+        WPP(["WhatsApp central com IA"])
+        TEL(["Telefone - retorno do N2"])
+        PNL(["Painel web do operador"])
+        POR(["E-mail e portais GoFlux / Estrada"])
+        BI(["BI do parceiro"])
+    end
+
+    subgraph UC1["Casos de uso - Fase 1"]
+        U1(["Tirar dúvida simples N1"])
+        U2(["Enviar ticket de descarga"])
+        U3(["Enviar comprovante de despesa"])
+        U4(["Escalar para atendimento humano"])
+        U5(["Atender OS triada"])
+        U6(["Validar dados do OCR"])
+        U7(["Ofertar carga e captar motorista - funil"])
+    end
+
+    subgraph UC2["Casos de uso - Futuro"]
+        F1(["Avaliar atendimento do embarcador"])
+        F2(["Acompanhar desempenho e ranking"])
+        F3(["Receber liberação de frete automática"])
+        F4(["Rastreamento e alertas de parada"])
+    end
+
+    MOT --> WPP
+    MOT --> TEL
+    EMB --> WPP
+    EMB --> PNL
+    N2 --> PNL
+    N2 --> TEL
+    GES --> BI
+    DIR --> BI
+    CLI --> POR
+    TI -.-> PNL
+
+    WPP --> U1
+    WPP --> U2
+    WPP --> U3
+    WPP --> U4
+    WPP --> U7
+    PNL --> U5
+    PNL --> U6
+    TEL --> U5
+    WPP -.-> F1
+    BI -.-> F2
+    POR -.-> F3
+    PNL -.-> F4
+
+    classDef futuro stroke-dasharray: 5 5
+    class F1,F2,F3,F4 futuro

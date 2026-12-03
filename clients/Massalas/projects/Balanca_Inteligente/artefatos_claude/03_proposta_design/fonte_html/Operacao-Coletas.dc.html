@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Massalas · Coletas</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F6F6}
+a{color:#1F4242}a:hover{color:#000000}
+.narrow{display:none}
+@media (max-width:720px){
+.hdr{gap:12px!important;padding:0 16px!important}
+.tabs{order:3;flex:1 1 100%!important;flex-wrap:nowrap!important;overflow-x:auto}
+.tabs a{padding:12px!important;white-space:nowrap}
+.tools button{display:none!important}
+.pg{padding:20px 16px 40px!important;gap:24px!important}
+.hero{padding:32px 16px 88px!important}
+.big{font-size:30px!important;line-height:38px!important;letter-spacing:-0.5px!important}
+.lead{font-size:19px!important;line-height:27px!important}
+.eq{grid-template-columns:1fr!important}
+.wide{display:none!important}
+.narrow{display:flex!important}
+}
+</style>
+</helmet>
+<div style="font-family: Sora, ui-sans-serif, system-ui, sans-serif; color: #1F4242; background: #F4F6F6; min-height: 1376px">
+<header style="background: #1F4242; color: #FFFFFF">
+<div class="hdr" style="max-width: 1280px; margin: 0 auto; padding: 0 32px; display: flex; align-items: center; gap: 32px; flex-wrap: wrap; min-height: 72px">
+<div style="display: flex; flex-direction: column; gap: 2px; padding: 12px 0"><span style="font-size: 17px; letter-spacing: 0.3em">MASSALAS</span><span style="font-size: 11px; color: rgba(255,255,255,0.85)">Operação MGR®</span></div>
+<nav class="tabs" aria-label="Principal" style="display: flex; gap: 4px; flex-wrap: wrap; flex: 1 1 auto">
+<a href="Operacao-Hoje.dc.html" style="text-decoration: none; color: #FFFFFF; font-size: 14.5px; font-weight: 700; padding: 24px 14px; display: flex; gap: 8px; align-items: center">Hoje <span style="background: #FF6F00; color: #000000; font-size: 12px; padding: 1px 8px; border-radius: 999px">6</span></a>
+<a href="Operacao-Clientes.dc.html" style="text-decoration: none; color: #FFFFFF; font-size: 14.5px; font-weight: 700; padding: 24px 14px; display: flex; gap: 8px; align-items: center">Clientes</a>
+<a href="Operacao-Coletas.dc.html" aria-current="page" style="text-decoration: none; color: #BDF567; font-size: 14.5px; font-weight: 700; padding: 24px 14px 21px; border-bottom: 3px solid #BDF567; display: flex; gap: 8px; align-items: center">Coletas</a>
+<a href="Operacao-Balancas-Status.dc.html" style="text-decoration: none; color: #FFFFFF; font-size: 14.5px; font-weight: 700; padding: 24px 14px; display: flex; gap: 8px; align-items: center">Balanças</a>
+<a href="Operacao-Faturamento.dc.html" style="text-decoration: none; color: #FFFFFF; font-size: 14.5px; font-weight: 700; padding: 24px 14px; display: flex; gap: 8px; align-items: center">Faturamento</a>
+<a href="Operacao-Cadastros.dc.html" style="text-decoration: none; color: #FFFFFF; font-size: 14.5px; font-weight: 700; padding: 24px 14px; display: flex; gap: 8px; align-items: center">Cadastros</a>
+</nav>
+<span aria-label="Bruno Teixeira, Operação" style="width: 40px; height: 40px; border-radius: 999px; background: #BDF567; color: #1F4242; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center">BT</span>
+</div>
+</header>
+<main class="pg" style="max-width: 1280px; margin: 0 auto; padding: 32px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap">
+<div>
+<h1 style="margin: 0; font-size: 28px; line-height: 34px; letter-spacing: -0.4px">Coletas</h1>
+<p style="margin: 6px 0 0; font-size: 14px; color: rgba(31,66,66,0.8)">Agenda da semana de todos os clientes. Depois da coleta, o peso é registrado e conferido com a balança no Faturamento.</p>
+</div>
+<button type="button" onClick="{{toggleForm}}" style="font: inherit; font-size: 14px; font-weight: 700; min-height: 44px; padding: 0 16px; border-radius: 10px; border: 0; background: #BDF567; color: #1F4242">+ Agendar coleta</button>
+</div>
+
+<sc-if value="{{formOpen}}" hint-placeholder-val="{{ false }}">
+<div role="group" style="background: #FFFFFF; border-radius: 10px; box-shadow: 0 0 0 1px rgba(31,66,66,0.12); padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<b style="font-size: 16px">Agendar coleta</b>
+<div style="display: flex; gap: 12px; flex-wrap: wrap">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; flex: 1 1 180px; min-width: 0">Cliente e unidade<select value="{{fCli}}" onChange="{{setCli}}" style="font: inherit; font-size: 14px; min-height: 44px; border: 1px solid rgba(31,66,66,0.3); border-radius: 10px; padding: 0 12px; color: #1F4242; background: #FFFFFF; box-sizing: border-box; width: 100%"><option>Metalúrgica Exemplo · Betim</option><option>Metalúrgica Exemplo · Contagem</option><option>Restaurante Corporativo Ex.</option><option>Hospital Exemplo</option><option>Shopping Exemplo</option><option>Laticínio Exemplo</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; flex: 1 1 180px; min-width: 0">Dia<select value="{{fDia}}" onChange="{{setDia}}" style="font: inherit; font-size: 14px; min-height: 44px; border: 1px solid rgba(31,66,66,0.3); border-radius: 10px; padding: 0 12px; color: #1F4242; background: #FFFFFF; box-sizing: border-box; width: 100%"><option>seg, 30/11</option><option>ter, 01/12</option><option>qua, 02/12</option><option>qui, 03/12</option><option>sex, 04/12</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; flex: 1 1 180px; min-width: 0">Horário<input type="text" value="{{fHora}}" onChange="{{setHora}}" style="font: inherit; font-size: 14px; min-height: 44px; border: 1px solid rgba(31,66,66,0.3); border-radius: 10px; padding: 0 12px; color: #1F4242; background: #FFFFFF; box-sizing: border-box; width: 100%"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; flex: 1 1 180px; min-width: 0">Repetir<select value="{{fRep}}" onChange="{{setRep}}" style="font: inherit; font-size: 14px; min-height: 44px; border: 1px solid rgba(31,66,66,0.3); border-radius: 10px; padding: 0 12px; color: #1F4242; background: #FFFFFF; box-sizing: border-box; width: 100%"><option>Só esta vez</option><option>Toda semana</option></select></label>
+</div>
+<div style="display: flex; gap: 12px; flex-wrap: wrap"><button type="button" onClick="{{agendar}}" style="font: inherit; font-size: 14px; font-weight: 700; min-height: 44px; padding: 0 16px; border-radius: 10px; border: 0; background: #1F4242; color: #FFFFFF">Agendar e avisar o cliente</button><button type="button" onClick="{{toggleForm}}" style="font: inherit; font-size: 14px; font-weight: 700; min-height: 44px; padding: 0 16px; border-radius: 10px; border: 2px solid #1F4242; background: #FFFFFF; color: #1F4242">Cancelar</button></div>
+</div>
+</sc-if>
+<sc-if value="{{pedidoAberto}}" hint-placeholder-val="{{ true }}">
+<section aria-label="Pedido de coleta extra" style="background: #FFE9D9; border-radius: 10px; padding: 20px 24px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap">
+<div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 4px">
+<span style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><b style="font-size: 15px">Pedido de coleta extra · Metalúrgica Exemplo · Betim</b><span title="Ponto a confirmar com a Massalas" style="background: #FFE9D9; color: #C0521A; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; padding: 3px 8px; border-radius: 999px; white-space: nowrap">A CONFIRMAR NA V1</span></span>
+<span style="font-size: 13px">sáb, 05/12 · 10 bombonas · "evento de fim de ano no refeitório"</span>
+</div>
+<button type="button" onClick="{{confirmar}}" style="font: inherit; font-size: 14px; font-weight: 700; min-height: 44px; padding: 0 16px; border-radius: 10px; border: 0; background: #1F4242; color: #FFFFFF">Confirmar 8h às 10h</button>
+<button type="button" onClick="{{recusar}}" style="font: inherit; font-size: 14px; font-weight: 700; min-height: 44px; padding: 0 16px; border-radius: 10px; border: 2px solid #1F4242; background: #FFFFFF; color: #1F4242">Recusar</button>
+</section>
+</sc-if>
+<section aria-label="Agenda da semana" style="background: #FFFFFF; border-radius: 10px; box-shadow: 0 0 0 1px rgba(31,66,66,0.12); padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap"><h2 style="margin: 0; font-size: 18px; line-height: 26px">Semana de 30/11 a 05/12</h2><span style="font-size: 13px; color: rgba(31,66,66,0.8)">o cliente recebe aviso por e-mail um dia antes</span></div>
+<div style="display: flex; flex-direction: column">
+<sc-for list="{{agenda}}" as="c" hint-placeholder-count="8">
+<div style="display: flex; gap: 16px; align-items: center; padding: 12px 0; border-bottom: 1px solid rgba(31,66,66,0.15); flex-wrap: wrap">
+<div style="min-width: 120px; display: flex; flex-direction: column"><b style="font-size: 15px">{{c.dia}}</b><span style="font-size: 13px; color: rgba(31,66,66,0.8)">{{c.hora}}</span></div>
+<div style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 600">{{c.cli}}</span><span style="font-size: 13px; color: rgba(31,66,66,0.8)">{{c.tipo}}</span></div>
+<span style="{{c.stStyle}}">{{c.st}}</span>
+<a href="Operacao-Faturamento.dc.html" style="text-decoration: none; font-size: 13px; font-weight: 700; padding: 11px 14px; border-radius: 10px; box-shadow: inset 0 0 0 2px #1F4242">Registrar peso coletado</a>
+</div>
+</sc-for>
+</div>
+</section>
+<section style="background: #FFFFFF; border-radius: 10px; box-shadow: 0 0 0 1px rgba(31,66,66,0.12); padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-size: 18px; line-height: 26px">Recorrência por cliente</h2>
+<div style="overflow-x: auto"><table style="width: 100%; border-collapse: collapse; font-size: 14px; min-width: 700px">
+<thead><tr style="text-align: left; font-size: 12px; color: rgba(31,66,66,0.8)"><th style="padding: 8px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">Cliente · unidade</th><th style="padding: 8px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">Dias</th><th style="padding: 8px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">Horário</th><th style="padding: 8px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">Aviso ao cliente</th></tr></thead>
+<tbody>
+<tr><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">Metalúrgica Exemplo · Betim</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">seg, qua e sex</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">7h às 9h</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">e-mail, 1 dia antes</td></tr>
+<tr><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">Metalúrgica Exemplo · Contagem</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">ter e qui</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">7h às 9h</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">e-mail, 1 dia antes</td></tr>
+<tr><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">Restaurante Corporativo Ex.</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">seg a sex</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">9h às 10h</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">e-mail, 1 dia antes</td></tr>
+<tr><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">Hospital Exemplo</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">seg, qua e sex</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">14h às 15h</td><td style="padding: 12px 6px; border-bottom: 1px solid rgba(31,66,66,0.15)">e-mail, 1 dia antes</td></tr>
+<tr><td style="padding: 12px 6px">Shopping Exemplo</td><td style="padding: 12px 6px">ter e sáb</td><td style="padding: 12px 6px">6h às 7h</td><td style="padding: 12px 6px">e-mail, 1 dia antes</td></tr>
+</tbody></table></div>
+<p style="margin: 0; font-size: 13px; color: rgba(31,66,66,0.8)">Rotas da frota e app do motorista ficam fora da v1: a agenda diz quando e onde, não o trajeto.</p>
+</section>
+<p style="margin: 0; font-size: 13px; color: rgba(31,66,66,0.8)">Dados ilustrativos para a proposta.</p>
+</main>
+
+<sc-if value="{{toastOn}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #1F4242; color: #FFFFFF; font-size: 14px; line-height: 20px; padding: 14px 20px; border-radius: 10px; box-shadow: 0 18px 40px -20px rgba(0,0,0,0.55), 0 0 0 1px rgba(189,245,103,0.6); max-width: min(560px, 90%); z-index: 60">{{toast}}</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1376}}'>
+class Component extends DCLogic {
+toastMsg(m) {
+this.setState({ toast: m });
+clearTimeout(this._tt);
+this._tt = setTimeout(() => this.setState({ toast: '' }), 3800);
+}
+componentWillUnmount() { clearTimeout(this._tt); }
+menuVals(s, key, opts, def, note) {
+const cur = s[key] || def;
+return {
+menuOpen: !!s.menuOpen,
+menuLabel: cur,
+toggleMenu: () => this.setState({ menuOpen: !s.menuOpen }),
+menuItems: opts.map((l) => ({
+label: l,
+style: 'font: inherit; font-size: 14px; text-align: left; border: 0; border-radius: 8px; padding: 10px 12px; min-height: 44px; color: #1F4242; background: ' + (l === cur ? '#EEFCD9' : '#FFFFFF') + '; font-weight: ' + (l === cur ? '700' : '400'),
+pick: () => { this.setState({ [key]: l, menuOpen: false }); if (l !== cur && note) this.toastMsg(note); }
+}))
+};
+}
+renderVals() {
+const s = this.state || {};
+const BASE = [
+['seg, 30/11', '7h às 9h', 'Metalúrgica Exemplo · Betim', 'Recorrente · seg, qua e sex'],
+['seg, 30/11', '9h às 10h', 'Restaurante Corporativo Ex.', 'Recorrente · seg a sex'],
+['seg, 30/11', '14h às 15h', 'Hospital Exemplo', 'Recorrente · seg, qua e sex'],
+['ter, 01/12', '6h às 7h', 'Shopping Exemplo', 'Recorrente · ter e sáb'],
+['ter, 01/12', '7h às 9h', 'Metalúrgica Exemplo · Contagem', 'Recorrente · ter e qui'],
+['ter, 01/12', '9h às 10h', 'Restaurante Corporativo Ex.', 'Recorrente · seg a sex'],
+['qua, 02/12', '7h às 9h', 'Metalúrgica Exemplo · Betim', 'Recorrente · seg, qua e sex'],
+['qua, 02/12', '14h às 15h', 'Hospital Exemplo', 'Recorrente · seg, qua e sex']
+].map((x) => ({dia: x[0], hora: x[1], cli: x[2], tipo: x[3], st: 'Agendada'}));
+const lista = BASE.concat(s.novas || []);
+const ped = s.pedido || 'aberto';
+return {
+agenda: lista.map((c) => Object.assign({}, c, { stStyle: 'font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; ' + (c.st === 'Agendada' ? 'background: #EEFCD9' : 'background: #FFE9D9; color: #C0521A') })),
+pedidoAberto: ped === 'aberto',
+confirmar: () => { this.setState({ pedido: 'ok', novas: (s.novas || []).concat([{dia: 'sáb, 05/12', hora: '8h às 10h', cli: 'Metalúrgica Exemplo · Betim', tipo: 'Coleta extra pedida pelo cliente · 10 bombonas', st: 'Agendada'}]) }); this.toastMsg('Coleta extra confirmada. O cliente recebe o aviso por e-mail.'); },
+recusar: () => { this.setState({ pedido: 'nao' }); this.toastMsg('Pedido recusado. O cliente recebe o aviso com o motivo.'); },
+formOpen: !!s.formOpen, toggleForm: () => this.setState({ formOpen: !s.formOpen }),
+fCli: s.fCli || 'Metalúrgica Exemplo · Betim', fDia: s.fDia || 'qui, 03/12', fHora: s.fHora || '7h às 9h', fRep: s.fRep || 'Só esta vez',
+setCli: (e) => this.setState({ fCli: e.target.value }), setDia: (e) => this.setState({ fDia: e.target.value }),
+setHora: (e) => this.setState({ fHora: e.target.value }), setRep: (e) => this.setState({ fRep: e.target.value }),
+agendar: (e) => {
+e.preventDefault();
+const n = {dia: s.fDia || 'qui, 03/12', hora: s.fHora || '7h às 9h', cli: s.fCli || 'Metalúrgica Exemplo · Betim', tipo: (s.fRep || 'Só esta vez') === 'Toda semana' ? 'Nova recorrência semanal' : 'Coleta avulsa', st: 'Agendada'};
+this.setState({ novas: (s.novas || []).concat([n]), formOpen: false });
+this.toastMsg('Coleta agendada para ' + n.dia + ', ' + n.hora + '. Aviso ao cliente enviado.');
+},
+toastOn: !!s.toast, toast: s.toast || ''
+};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Cliente · Pesagens a classificar</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F6F6}
+a{color:#1F4242}a:hover{color:#000000}
+.narrow{display:none}
+@media (max-width:720px){
+.hdr{gap:12px!important;padding:0 16px!important}
+.tabs{order:3;flex:1 1 100%!important;flex-wrap:nowrap!important;overflow-x:auto}
+.tabs a{padding:12px!important;white-space:nowrap}
+.tools button{display:none!important}
+.pg{padding:20px 16px 40px!important;gap:24px!important}
+.hero{padding:32px 16px 88px!important}
+.big{font-size:30px!important;line-height:38px!important;letter-spacing:-0.5px!important}
+.lead{font-size:19px!important;line-height:27px!important}
+.eq{grid-template-columns:1fr!important}
+.wide{display:none!important}
+.narrow{display:flex!important}
+}
+</style>
+</helmet>
+<div style="font-family: Sora, ui-sans-serif, system-ui, sans-serif; color: #1F4242; background: #F4F6F6; min-height: 1031px">
+<header style="background: #773F3F; color: #FFFFFF">
+<div class="hdr" style="max-width: 1280px; margin: 0 auto; padding: 0 32px; display: flex; align-items: center; gap: 32px; flex-wrap: wrap; min-height: 72px">
+<div style="display: flex; flex-direction: column; gap: 2px; padding: 12px 0"><span style="font-size: 17px; letter-spacing: 0.3em">MASSALAS</span><span style="font-size: 11px; color: rgba(255,255,255,0.85)">Painel MGR®</span></div>
+<nav class="tabs" aria-label="Principal" style="display: flex; gap: 4px; flex-wrap: wrap; flex: 1 1 auto">
+<a href="Cliente-Resumo.dc.html" style="text-decoration: none; color: #FFFFFF; font-size: 14.5px; font-weight: 700; padding: 24px 14px; display: flex; gap: 8px; align-items: center">Resumo</a>
+<a href="Cliente-Desperdicio.dc.html" style="text-decoration: none; color: #FFFFFF; font-size: 14.5px; font-weight: 700; padding: 24px 14px; display: flex; gap: 8px; align-items: center">Desperdício</a>
+<a href="Cliente-Coletas.dc.html" style="text-decoration: none; color: #FFFFFF; font-size: 14.5px; font-weight: 700; padding: 24px 14px; display: flex; gap: 8px; align-items: center">Coletas e faturas</a>
+<a href="Cliente-Lancamentos-mobile.dc.html" aria-current="page" style="text-decoration: none; color: #BDF567; font-size: 14.5px; font-weight: 700; padding: 24px 14px 21px; border-bottom: 3px solid #BDF567; display: flex; gap: 8px; align-items: center">Lançamentos <span style="background: #FF6F00; color: #000000; font-size: 12px; padding: 1px 8px; border-radius: 999px">2</span></a>
+</nav>
+<div class="tools" style="display: flex; gap: 12px; align-items: center"><div style="position: relative"><button type="button" aria-haspopup="menu" aria-expanded="{{menuOpen}}" onClick="{{toggleMenu}}" style="font: inherit; font-size: 14px; color: #FFFFFF; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.4); border-radius: 10px; padding: 10px 14px; min-height: 44px">{{menuLabel}} ▾</button><sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}"><div role="menu" style="position: absolute; right: 0; top: calc(100% + 6px); background: #FFFFFF; color: #1F4242; border-radius: 10px; box-shadow: 0 0 0 1px rgba(31,66,66,0.12), 0 18px 40px -20px rgba(0,0,0,0.55); padding: 6px; width: 260px; z-index: 50; display: flex; flex-direction: column; gap: 2px"><sc-for list="{{menuItems}}" as="mi" hint-placeholder-count="3"><button type="button" role="menuitem" onClick="{{mi.pick}}" style="{{mi.style}}">{{mi.label}}</button></sc-for></div></sc-if></div><span aria-label="Rafael Souza" style="width: 40px; height: 40px; border-radius: 999px; background: #BDF567; color: #1F4242; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center">RS</span></div>
+</div>
+</header>
+<main class="pg" style="max-width: 1280px; margin: 0 auto; padding: 32px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap">
+<div>
+<h1 style="margin: 0; font-size: 28px; line-height: 34px; letter-spacing: -0.4px">Pesagens a classificar</h1>
+<p style="margin: 6px 0 0; font-size: 14px; color: rgba(31,66,66,0.8)">Caíram fora dos horários das lixeiras mistas. Enquanto não forem classificadas, ficam fora dos números.</p>
+</div>
+<a href="Cliente-Resumo.dc.html" style="text-decoration: none; font-size: 14px; font-weight: 700; padding: 12px 16px; border-radius: 10px; box-shadow: inset 0 0 0 2px #1F4242">Voltar ao Resumo</a>
+</div>
+
+<section aria-label="Progresso" style="background: #1F4242; color: #FFFFFF; border-radius: 10px; padding: 20px 24px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 18px 40px -20px rgba(0,0,0,0.55)">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap">
+<span style="font-size: 22px; font-weight: 700">Faltam <span style="color: #BDF567">{{pend}}</span> de {{total}}</span>
+<span style="font-size: 14px; color: rgba(255,255,255,0.85)">{{kgPend}} kg ainda fora dos indicadores</span>
+</div>
+<div style="height: 10px; background: rgba(255,255,255,0.15); border-radius: 999px; overflow: hidden"><div style="{{barStyle}}"></div></div>
+</section>
+
+<sc-if value="{{allDone}}" hint-placeholder-val="{{ false }}">
+<div style="background: #EEFCD9; border-radius: 10px; padding: 20px 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap">
+<span style="font-size: 16px"><b>Tudo classificado.</b> {{kgTotal}} kg voltaram para os indicadores.</span>
+<a href="Cliente-Resumo.dc.html" style="text-decoration: none; background: #1F4242; color: #FFFFFF; font-size: 14px; font-weight: 700; padding: 12px 18px; border-radius: 10px">Voltar ao Resumo</a>
+</div>
+</sc-if>
+
+<section style="background: #FFFFFF; border-radius: 10px; box-shadow: 0 0 0 1px rgba(31,66,66,0.12); padding: 24px; display: flex; flex-direction: column; gap: 14px; gap: 0; padding: 8px 24px">
+<sc-for list="{{items}}" as="it" hint-placeholder-count="6">
+<div style="{{it.rowStyle}}">
+<div style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<span style="font-size: 15px"><b style="font-size: 18px">{{it.kg}} kg</b> · {{it.lix}}</span>
+<span style="font-size: 13px; color: rgba(31,66,66,0.8)">{{it.onde}} · {{it.quando}}</span>
+<sc-if value="{{it.open}}" hint-placeholder-val="{{ true }}"><span style="font-size: 13px">Sugestão pelo horário mais próximo: <b>{{it.sug}}</b></span></sc-if>
+</div>
+<sc-if value="{{it.open}}" hint-placeholder-val="{{ true }}">
+<div role="group" aria-label="Tipo do descarte" style="display: flex; gap: 8px; flex-wrap: wrap">
+<sc-for list="{{it.opts}}" as="op" hint-placeholder-count="4"><button type="button" onClick="{{op.pick}}" style="{{op.style}}">{{op.label}}</button></sc-for>
+</div>
+</sc-if>
+<sc-if value="{{it.done}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap">
+<span style="background: #EEFCD9; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; font-size: 13px; padding: 6px 12px">✓ {{it.tipo}}</span>
+<button type="button" onClick="{{it.undo}}" style="font: inherit; font-size: 13px; font-weight: 600; min-height: 40px; padding: 0 10px; border: 0; background: transparent; color: #1F4242; text-decoration: underline">Desfazer</button>
+</div>
+</sc-if>
+</div>
+</sc-for>
+</section>
+<p style="margin: 0; font-size: 13px; color: rgba(31,66,66,0.8)">No Módulo 2 as opções são só pré-preparo e pós-preparo; no Módulo N, as quatro etapas.</p>
+
+<p style="margin: 0; font-size: 13px; color: rgba(31,66,66,0.8)">Dados ilustrativos para a proposta.</p>
+</main>
+
+<sc-if value="{{toastOn}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #1F4242; color: #FFFFFF; font-size: 14px; line-height: 20px; padding: 14px 20px; border-radius: 10px; box-shadow: 0 18px 40px -20px rgba(0,0,0,0.55), 0 0 0 1px rgba(189,245,103,0.6); max-width: min(560px, 90%); z-index: 60">{{toast}}</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1031}}'>
+class Component extends DCLogic {
+toastMsg(m) {
+this.setState({ toast: m });
+clearTimeout(this._tt);
+this._tt = setTimeout(() => this.setState({ toast: '' }), 3800);
+}
+componentWillUnmount() { clearTimeout(this._tt); }
+menuVals(s, key, opts, def, note) {
+const cur = s[key] || def;
+return {
+menuOpen: !!s.menuOpen,
+menuLabel: cur,
+toggleMenu: () => this.setState({ menuOpen: !s.menuOpen }),
+menuItems: opts.map((l) => ({
+label: l,
+style: 'font: inherit; font-size: 14px; text-align: left; border: 0; border-radius: 8px; padding: 10px 12px; min-height: 44px; color: #1F4242; background: ' + (l === cur ? '#EEFCD9' : '#FFFFFF') + '; font-weight: ' + (l === cur ? '700' : '400'),
+pick: () => { this.setState({ [key]: l, menuOpen: false }); if (l !== cur && note) this.toastMsg(note); }
+}))
+};
+}
+renderVals() {
+const s = this.state || {};
+const DATA = [{kg:'4,2',lix:'L06 Retorno de panelas',onde:'Refeitório Fábrica 2',quando:'28/11 17:52',sug:'Pré-preparo'},{kg:'3,0',lix:'L02 Retorno de panelas',onde:'Refeitório Central',quando:'28/11 18:21',sug:'Sobra limpa'},{kg:'2,3',lix:'L06 Retorno de panelas',onde:'Refeitório Fábrica 2',quando:'28/11 19:34',sug:'Sobra limpa'},{kg:'3,6',lix:'L02 Retorno de panelas',onde:'Refeitório Central',quando:'27/11 13:05',sug:'Sobra limpa'},{kg:'2,8',lix:'L06 Retorno de panelas',onde:'Refeitório Fábrica 2',quando:'27/11 11:40',sug:'Pré-preparo'},{kg:'2,1',lix:'L02 Retorno de panelas',onde:'Refeitório Central',quando:'26/11 20:05',sug:'Sobra limpa'}];
+const TIPOS = ['Pré-preparo', 'Sobra limpa', 'Sobra suja', 'Resto-ingesta'];
+const done = s.done || {};
+const num = (k) => Number(k.replace(',', '.'));
+const fmt = (n) => n.toFixed(1).replace('.', ',');
+let kgP = 0, pend = 0, kgT = 0;
+const items = DATA.map((d, i) => {
+const t = done[i];
+kgT += num(d.kg);
+if (!t) { kgP += num(d.kg); pend += 1; }
+return Object.assign({}, d, {
+open: !t, done: !!t, tipo: t || '',
+rowStyle: 'display: flex; gap: 16px; align-items: center; flex-wrap: wrap; padding: 16px 0; border-bottom: 1px solid rgba(31,66,66,0.15)' + (t ? '; opacity: 0.75' : ''),
+undo: () => { const n = Object.assign({}, done); delete n[i]; this.setState({ done: n }); },
+opts: TIPOS.map((tp) => ({
+label: tp,
+style: 'font: inherit; font-size: 13px; font-weight: 600; min-height: 40px; padding: 0 14px; border-radius: 999px; ' + (tp === d.sug ? 'border: 0; background: #1F4242; color: #FFFFFF' : 'border: 1px solid rgba(31,66,66,0.3); background: #FFFFFF; color: #1F4242'),
+pick: () => { const n = Object.assign({}, done); n[i] = tp; this.setState({ done: n }); this.toastMsg(d.kg + ' kg classificados como ' + tp + '. O painel já conta esse peso.'); }
+}))
+});
+});
+return {
+...this.menuVals(s, 'planta', ['Planta Betim · novembro', 'Planta Betim · outubro', 'Planta Contagem · novembro'], 'Planta Betim · novembro', 'No protótipo os números são os mesmos para qualquer unidade ou mês.'),
+items: items, pend: pend, total: DATA.length, kgPend: fmt(kgP), kgTotal: fmt(kgT), allDone: pend === 0,
+barStyle: 'height: 10px; background: #BDF567; border-radius: 999px; width: ' + Math.round((DATA.length - pend) / DATA.length * 100) + '%',
+toastOn: !!s.toast, toast: s.toast || ''
+};
+}
+}
+</script>
+</body>
+</html>

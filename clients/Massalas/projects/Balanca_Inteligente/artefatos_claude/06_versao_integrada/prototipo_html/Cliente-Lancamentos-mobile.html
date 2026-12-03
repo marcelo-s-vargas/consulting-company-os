@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cliente · Lançar refeições no celular</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1F4242}a:hover{color:#000000}
+</style>
+
+</head>
+<body>
+<div id="dc-root"></div>
+<script type="text/x-dc-template" id="dc-tpl">
+
+<div style="width: 390px; height: 920px; position: relative; overflow: hidden; font-family: Sora, ui-sans-serif, system-ui, sans-serif; color: #1F4242; background: #F4F6F6">
+
+<header style="background: #1F4242; color: #FFFFFF; padding: 16px 20px 18px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="font-size: 13px; letter-spacing: 0.3em">MASSALAS</span>
+<span aria-label="Rafael Souza" style="width: 32px; height: 32px; border-radius: 999px; background: #BDF567; color: #1F4242; font-weight: 700; font-size: 12px; display: flex; align-items: center; justify-content: center">RS</span>
+</div>
+<nav aria-label="Trocar de visão" style="display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(255,255,255,0.1); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.18); width: 100%; box-sizing: border-box"><a href="Cliente-Lancamentos-mobile.html" aria-current="page" style="text-decoration: none; background: #BDF567; color: #1F4242; font-weight: 700; border-radius: 999px; display: flex; align-items: center; justify-content: center; box-sizing: border-box; white-space: nowrap; font-size: 13px; min-height: 40px; padding: 0 12px; gap: 6px; flex: 1 1 0"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 999px; background: #1F4242; flex: none"></span>Cliente</a><a href="Mobile-Operacao-Hoje.html" title="Ir para a tela correspondente da operação" style="text-decoration: none; background: transparent; color: #FFFFFF; font-weight: 600; border-radius: 999px; display: flex; align-items: center; justify-content: center; box-sizing: border-box; white-space: nowrap; font-size: 13px; min-height: 40px; padding: 0 12px; gap: 6px; flex: 1 1 0"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 999px; background: #FF6F00; flex: none"></span>Massalas</a></nav>
+<h1 style="margin: 0; font-size: 24px; line-height: 30px; font-weight: 700">Lançamentos</h1>
+<div style="align-self: flex-start"><div style="position: relative"><button type="button" aria-haspopup="menu" aria-expanded="{{menuOpen}}" onClick="{{toggleMenu}}" style="font: inherit; font-size: 13px; color: #FFFFFF; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.4); border-radius: 10px; padding: 0 12px; min-height: 40px">{{menuLabel}} ▾</button><sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}"><div role="menu" style="position: absolute; left: 0; top: calc(100% + 6px); background: #FFFFFF; color: #1F4242; border-radius: 10px; box-shadow: 0 0 0 1px rgba(31,66,66,0.12), 0 18px 40px -20px rgba(0,0,0,0.55); padding: 6px; width: 250px; z-index: 50; display: flex; flex-direction: column; gap: 2px"><sc-for list="{{menuItems}}" as="mi" hint-placeholder-count="3"><button type="button" role="menuitem" onClick="{{mi.pick}}" style="{{mi.style}}">{{mi.label}}</button></sc-for></div></sc-if></div></div>
+</header>
+
+<main style="padding: 16px; display: flex; flex-direction: column; gap: 14px">
+
+<section style="background: #FFFFFF; border-radius: 10px; box-shadow: 0 0 0 1px rgba(31,66,66,0.12); padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><h2 style="margin: 0; font-size: 17px">Refeições servidas</h2><span style="font-size: 12px; color: rgba(31,66,66,0.8)">base do g/refeição</span></div>
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid rgba(31,66,66,0.15)"><span style="font-size: 15px">Café da manhã</span><span style="display: flex; gap: 8px; align-items: center"><b style="font-size: 17px">204</b><span style="background: #EEFCD9; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px">lançado</span></span></div>
+<label style="display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid rgba(31,66,66,0.15)"><span style="font-size: 15px">Almoço</span><input type="number" inputmode="numeric" placeholder="0" value="{{alm}}" onChange="{{setAlm}}" style="font: inherit; font-size: 17px; font-weight: 700; width: 110px; min-height: 44px; border: 2px solid #1F4242; border-radius: 10px; padding: 0 12px; text-align: right; color: #1F4242; box-sizing: border-box"></label>
+<label style="display: flex; justify-content: space-between; align-items: center; padding: 6px 0"><span style="font-size: 15px">Jantar</span><input type="number" inputmode="numeric" placeholder="0" value="{{jan}}" onChange="{{setJan}}" style="font: inherit; font-size: 17px; font-weight: 700; width: 110px; min-height: 44px; border: 1px solid rgba(31,66,66,0.3); border-radius: 10px; padding: 0 12px; text-align: right; color: #1F4242; box-sizing: border-box"></label>
+<sc-if value="{{salvo}}" hint-placeholder-val="{{ false }}"><span style="background: #EEFCD9; font-size: 13px; font-weight: 700; padding: 10px 12px; border-radius: 10px">✓ {{salvoTxt}}</span></sc-if>
+<button type="button" onClick="{{salvar}}" style="font: inherit; font-size: 15px; font-weight: 700; min-height: 48px; border: 0; border-radius: 10px; background: #BDF567; color: #1F4242">Salvar refeições</button>
+</section>
+
+<section style="background: #FFFFFF; border-radius: 10px; box-shadow: 0 0 0 1px rgba(31,66,66,0.12); padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><h2 style="margin: 0; font-size: 17px">Pesagens a classificar</h2><span style="background: #FFE9D9; color: #C0521A; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px">{{pend}}</span></div>
+<sc-for list="{{pes}}" as="p" hint-placeholder-count="2">
+<div style="display: flex; flex-direction: column; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid rgba(31,66,66,0.15)">
+<span style="font-size: 14px"><b>{{p.kg}} kg</b> · {{p.lix}} · {{p.hora}}</span>
+<sc-if value="{{p.open}}" hint-placeholder-val="{{ true }}"><div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{p.opts}}" as="o" hint-placeholder-count="2"><button type="button" onClick="{{o.pick}}" style="{{o.style}}">{{o.label}}</button></sc-for></div></sc-if>
+<sc-if value="{{p.done}}" hint-placeholder-val="{{ false }}"><span style="display: flex; gap: 10px; align-items: center"><span style="background: #EEFCD9; font-size: 12px; font-weight: 700; padding: 6px 10px; border-radius: 999px">✓ {{p.tipo}}</span><button type="button" onClick="{{p.undo}}" style="font: inherit; font-size: 13px; min-height: 40px; border: 0; background: transparent; color: #1F4242; text-decoration: underline">Desfazer</button></span></sc-if>
+</div>
+</sc-for>
+<a href="Cliente-Classificar.html" style="font-size: 14px; font-weight: 700; min-height: 44px; display: flex; align-items: center">Ver as 6 pesagens</a>
+</section>
+
+</main>
+
+<nav aria-label="Principal" style="position: absolute; left: 0; right: 0; bottom: 0; height: 68px; background: #FFFFFF; box-shadow: 0 -1px 0 rgba(31,66,66,0.15); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: center; text-align: center; font-size: 12px; font-weight: 600">
+<a href="Mobile-Cliente-Resumo.html" style="text-decoration: none; padding: 12px 0">Resumo</a>
+<a href="Cliente-Desperdicio.html" style="text-decoration: none; padding: 12px 0">Desperdício</a>
+<a href="Cliente-Coletas.html" style="text-decoration: none; padding: 12px 0">Coletas</a>
+<a href="Cliente-Lancamentos-mobile.html" aria-current="page" style="text-decoration: none; padding: 10px 0; margin: 0 6px; border-radius: 10px; background: #EEFCD9">Lançamentos</a>
+</nav>
+
+<sc-if value="{{toastOn}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #1F4242; color: #FFFFFF; font-size: 14px; line-height: 20px; padding: 14px 20px; border-radius: 10px; box-shadow: 0 18px 40px -20px rgba(0,0,0,0.55), 0 0 0 1px rgba(189,245,103,0.6); max-width: min(560px, 90%); z-index: 60">{{toast}}</div>
+</sc-if>
+</div>
+</script>
+<script>
+/* Mini-runtime do protótipo: lê o modelo da tela, aplica os valores e liga os botões. Funciona offline. */
+(function () {
+  var tpl = document.getElementById('dc-tpl').textContent;
+  var root = document.getElementById('dc-root');
+  var handlers = [];
+  var comp = null;
+  var pending = false;
+
+  function look(path, scope) {
+    path = path.trim();
+    if (path === 'true') return true;
+    if (path === 'false') return false;
+    var cur = scope, parts = path.split('.');
+    for (var i = 0; i < parts.length; i++) {
+      if (cur != null && typeof cur === 'object' && parts[i] in cur) cur = cur[parts[i]];
+      else return undefined;
+    }
+    return cur;
+  }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function holesText(s, scope) {
+    return s.replace(/\{\{\s*([^}]+?)\s*\}\}/g, function (m, p) {
+      var v = look(p, scope);
+      if (v == null || typeof v === 'object' || typeof v === 'function') return '';
+      return esc(v);
+    });
+  }
+  function holesInTag(tag, scope) {
+    tag = tag.replace(/\s(on[A-Z]\w*)="\{\{\s*([^}]+?)\s*\}\}"/g, function (m, ev, p) {
+      var f = look(p, scope);
+      if (typeof f !== 'function') return '';
+      handlers.push(f);
+      return ' data-dcev-' + ev.slice(2).toLowerCase() + '="' + (handlers.length - 1) + '"';
+    });
+    tag = tag.replace(/\svalue="\{\{\s*([^}]+?)\s*\}\}"/g, function (m, p) {
+      var v = look(p, scope); v = v == null ? '' : v;
+      return ' value="' + esc(v) + '" data-dcval="' + esc(v) + '"';
+    });
+    return holesText(tag, scope);
+  }
+  function processChunk(s, scope) {
+    return s.replace(/<!--[\s\S]*?-->|<\/[^>]*>|<[a-zA-Z][^>]*>|[^<]+/g, function (t) {
+      if (t.charAt(0) !== '<') return holesText(t, scope);
+      if (t.charAt(1) === '/' || t.charAt(1) === '!') return t;
+      return holesInTag(t, scope);
+    });
+  }
+  function expand(s, scope) {
+    var out = '', i = 0, re = /<(sc-if|sc-for)\b([^>]*)>/g;
+    while (true) {
+      re.lastIndex = i;
+      var m = re.exec(s);
+      if (!m) return out + processChunk(s.slice(i), scope);
+      out += processChunk(s.slice(i, m.index), scope);
+      var tag = m[1], attrs = m[2], oe = re.lastIndex;
+      var rc = new RegExp('<(/?)' + tag + '\\b[^>]*>', 'g'), depth = 0, cs = s.length, ce = s.length, mm;
+      rc.lastIndex = m.index;
+      while ((mm = rc.exec(s))) {
+        depth += mm[1] ? -1 : 1;
+        if (depth === 0) { cs = mm.index; ce = rc.lastIndex; break; }
+      }
+      var inner = s.slice(oe, cs);
+      if (tag === 'sc-if') {
+        var vm = /value="\{\{([^}]*)\}\}"/.exec(attrs);
+        if (vm && look(vm[1], scope)) out += expand(inner, scope);
+      } else {
+        var lm = /list="\{\{([^}]*)\}\}"/.exec(attrs), am = /as="(\w+)"/.exec(attrs);
+        var lst = (lm && look(lm[1], scope)) || [];
+        for (var k = 0; k < lst.length; k++) {
+          var sc = Object.assign({}, scope); sc[am ? am[1] : 'item'] = lst[k]; sc.$index = k;
+          out += expand(inner, sc);
+        }
+      }
+      i = ce;
+    }
+  }
+  function pathOf(el) {
+    var p = [];
+    while (el && el !== root) { var par = el.parentNode; if (!par) return null; p.unshift(Array.prototype.indexOf.call(par.children, el)); el = par; }
+    return el === root ? p : null;
+  }
+  function render() {
+    pending = false;
+    var a = document.activeElement, fp = null, sel = null;
+    if (a && root.contains(a)) { fp = pathOf(a); try { sel = [a.selectionStart, a.selectionEnd]; } catch (e) { sel = null; } }
+    var vals = comp.renderVals() || {};
+    handlers = [];
+    root.innerHTML = expand(tpl, vals);
+    var all = root.querySelectorAll('*');
+    for (var i = 0; i < all.length; i++) {
+      var el = all[i], at = el.attributes;
+      for (var j = 0; j < at.length; j++) {
+        if (at[j].name.indexOf('data-dcev-') === 0) {
+          (function (el, ev, f) {
+            var type = ev;
+            if (ev === 'change' && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA')) type = 'input';
+            el.addEventListener(type, function (e) { f(e); });
+          })(el, at[j].name.slice(10), handlers[+at[j].value]);
+        }
+      }
+      if (el.hasAttribute('data-dcval')) el.value = el.getAttribute('data-dcval');
+    }
+    if (fp) {
+      var t = root;
+      for (var q = 0; q < fp.length && t; q++) t = t.children[fp[q]];
+      if (t && t.focus) { t.focus(); if (sel) { try { t.setSelectionRange(sel[0], sel[1]); } catch (e) {} } }
+    }
+  }
+  function schedule() { if (!pending) { pending = true; Promise.resolve().then(render); } }
+  window.DCLogic = function () { this.props = {}; this.state = undefined; };
+  window.DCLogic.prototype.setState = function (o) {
+    if (typeof o === 'function') o = o(this.state || {}, this.props);
+    this.state = Object.assign({}, this.state || {}, o);
+    schedule();
+  };
+  window.DCLogic.prototype.forceUpdate = function () { schedule(); };
+  window.__dcStart = function (C) {
+    comp = new C();
+    render();
+    if (comp.componentDidMount) comp.componentDidMount();
+  };
+})();
+
+</script>
+<script>
+
+class Component extends DCLogic {
+toastMsg(m) {
+this.setState({ toast: m });
+clearTimeout(this._tt);
+this._tt = setTimeout(() => this.setState({ toast: '' }), 3800);
+}
+componentWillUnmount() { clearTimeout(this._tt); }
+menuVals(s, key, opts, def, note) {
+const cur = s[key] || def;
+return {
+menuOpen: !!s.menuOpen,
+menuLabel: cur,
+toggleMenu: () => this.setState({ menuOpen: !s.menuOpen }),
+menuItems: opts.map((l) => ({
+label: l,
+style: 'font: inherit; font-size: 14px; text-align: left; border: 0; border-radius: 8px; padding: 10px 12px; min-height: 44px; color: #1F4242; background: ' + (l === cur ? '#EEFCD9' : '#FFFFFF') + '; font-weight: ' + (l === cur ? '700' : '400'),
+pick: () => { this.setState({ [key]: l, menuOpen: false }); if (l !== cur && note) this.toastMsg(note); }
+}))
+};
+}
+renderVals() {
+const s = this.state || {};
+const PES = [{kg: '3,0', lix: 'L02 Retorno de panelas', hora: '18:21', sug: 'Sobra limpa'}, {kg: '2,3', lix: 'L06 Retorno de panelas', hora: '19:34', sug: 'Sobra limpa'}];
+const done = s.done || {};
+let pend = 6;
+const pes = PES.map((p, i) => {
+const t = done[i];
+if (t) pend -= 1;
+return Object.assign({}, p, { open: !t, done: !!t, tipo: t || '',
+undo: () => { const n = Object.assign({}, done); delete n[i]; this.setState({ done: n }); },
+opts: ['Sobra limpa', 'Pré-preparo'].map((o) => ({ label: o,
+style: 'font: inherit; font-size: 13px; min-height: 40px; padding: 0 14px; border-radius: 999px; ' + (o === p.sug ? 'border: 0; background: #1F4242; color: #FFFFFF' : 'border: 1px solid rgba(31,66,66,0.3); background: #FFFFFF; color: #1F4242'),
+pick: () => { const n = Object.assign({}, done); n[i] = o; this.setState({ done: n }); this.toastMsg(p.kg + ' kg classificados como ' + o + '.'); } })) });
+});
+return {
+...this.menuVals(s, 'ref', ['Refeitório Central · sáb, 29/11', 'Refeitório Central · sex, 28/11', 'Refeitório Fábrica 2 · sáb, 29/11'], 'Refeitório Central · sáb, 29/11', ''),
+alm: s.alm || '', jan: s.jan || '',
+setAlm: (e) => this.setState({ alm: e.target.value, salvo: false }), setJan: (e) => this.setState({ jan: e.target.value, salvo: false }),
+salvo: !!s.salvo, salvoTxt: 'Almoço ' + (s.alm || 0) + ' e jantar ' + (s.jan || 0) + ' salvos',
+salvar: () => { if (!s.alm || !s.jan) { this.toastMsg('Preencha almoço e jantar para salvar.'); return; } this.setState({ salvo: true }); this.toastMsg('Refeições salvas. O g por refeição do dia já foi recalculado.'); },
+pes: pes, pend: pend,
+toastOn: !!s.toast, toast: s.toast || ''
+};
+}
+}
+
+window.__dcStart(Component);
+</script>
+</body>
+</html>

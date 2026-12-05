@@ -1,0 +1,100 @@
+%% Mereo · API pública e MCPs — arquitetura por onda (v1, 03/12/2026)
+%% Cores: azul-escuro = Fundação · verde = publicar contrato · azul = reexpor SOAP/WCF · laranja = construção · roxo = MCP · cinza = existente
+flowchart TB
+  SIS["Sistemas dos clientes Mereo<br/>ERP, folha, BI"]
+  AGT["Agentes de IA<br/>agem em nome de uma pessoa"]
+  SUPU["Suporte Mereo"]
+
+  subgraph MCP["CAMADA MCP · fachada fina, só chama a API pública (✎ = escreve com confirmação)"]
+    direction LR
+    M1P["Pessoas · 4<br/>Onda 1"]
+    M1M["Metas · 3 ✎<br/>Onda 1"]
+    M1C["Competências · 3 ✎<br/>Onda 1"]
+    M1A["Atividades · 3 ✎<br/>piloto Onda 1"]
+    M2["Sucessão<br/>a definir · Onda 2"]
+    M3["Rem. variável · 2<br/>Onda 3"]
+    M5O["OKR · 4 ✎<br/>Onda 5"]
+    M5D["Dashboards · 2<br/>Onda 5"]
+    MS["Suporte interno<br/>Fundação"]
+  end
+
+  subgraph F0["FUNDAÇÃO · Fase 1 · construída uma vez, herdada por todas as ondas"]
+    direction LR
+    KC["Keycloak<br/>client credentials + delegação"]
+    KONG["Kong<br/>token, limite, medição, auditoria"]
+    NORMA["Norma T1–T8<br/>pacote .NET + OpenAPI"]
+    MCPB["Servidor MCP<br/>base comum"]
+  end
+
+  subgraph API["API PÚBLICA /api/v1"]
+    direction LR
+    subgraph O1["Onda 1 · Fase 2 · publicar contrato"]
+      A1P["Pessoas e estrutura<br/>13 ops · core-api / core-backend"]
+      A1M["Metas<br/>5 ops · mbo-backend"]
+      A1C["Competências<br/>7 ops · competences-backend"]
+      A1A["Atividades piloto<br/>5 ops · tasks"]
+    end
+    subgraph O2["Onda 2 · construção"]
+      A2["Sucessão<br/>9 capacidades a partir de 84 telas MVC"]
+    end
+    subgraph O3["Onda 3 · reexpor WCF"]
+      A3["Remuneração variável<br/>19 ops · plugin MRV + rv-backend"]
+    end
+    subgraph O4["Onda 4 · reexpor SOAP"]
+      A4["Carga em lote<br/>14 entidades · batch + progress"]
+    end
+    subgraph O5["Onda 5 · publicar e pequenas novas"]
+      A5["OKR · Atividades · Dashboards<br/>Estratégia · QuickMeeting"]
+    end
+  end
+
+  subgraph O6["Onda 6 · EVENTOS DE SAÍDA · construção"]
+    EV["Assinaturas e entrega de webhooks<br/>outbox, retentativa, histórico"]
+  end
+
+  subgraph LEG["PLATAFORMA EXISTENTE · single-tenant, um banco por cliente"]
+    direction LR
+    SVC["Serviços .NET 8"]
+    MONO["Monólito MereoGR<br/>MVC, SOAP/WCF"]
+    DB[("Banco do cliente")]
+    CORP[("Schema corporativo")]
+  end
+
+  SIS -->|"token de aplicação"| KONG
+  AGT -->|"protocolo MCP"| MCP
+  SUPU --> MS
+  MCP -->|"token da pessoa"| KONG
+  MCPB -.->|"base herdada"| MCP
+  KONG -.->|"valida"| KC
+  KONG --> API
+  NORMA -.->|"vale para todas as ondas"| API
+  O1 --> SVC
+  O5 --> SVC
+  O5 --> MONO
+  O2 --> MONO
+  O3 --> MONO
+  O4 --> MONO
+  SVC --> DB
+  MONO --> DB
+  MS -->|"exceção: leitura direta"| CORP
+  A4 -.->|"pré-requisito"| A2
+  A4 -.->|"pré-requisito"| A3
+  A1M -.->|"resultado lançado"| EV
+  A3 -.->|"resultado lançado"| EV
+  EV -->|"avisa"| SIS
+
+  classDef fund fill:#E8EEF9,stroke:#3B5BA9,color:#1B2A4A
+  classDef pub fill:#E6F4EA,stroke:#2E7D4F,color:#1B3A28
+  classDef reexp fill:#E3F1F8,stroke:#2B7BA8,color:#143648
+  classDef build fill:#FDEBD9,stroke:#C26A1A,color:#4A2A0A
+  classDef mcp fill:#F1E9FA,stroke:#7A4BB5,color:#2E1A47
+  classDef leg fill:#F2F2F2,stroke:#888,color:#333
+  classDef ext fill:#FFFFFF,stroke:#555,color:#222
+
+  class KC,KONG,NORMA,MCPB fund
+  class A1P,A1M,A1C,A1A,A5 pub
+  class A3,A4 reexp
+  class A2,EV build
+  class M1P,M1M,M1C,M1A,M2,M3,M5O,M5D,MS mcp
+  class SVC,MONO,DB,CORP leg
+  class SIS,AGT,SUPU ext

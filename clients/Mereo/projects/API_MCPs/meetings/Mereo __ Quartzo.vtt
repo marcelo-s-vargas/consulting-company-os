@@ -1,0 +1,2267 @@
+WEBVTT
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/7-0
+00:00:03.279 --> 00:00:05.242
+<v Marcus Vinicius dos Santos Dias>E aí,
+estou atuando nessa parte de inovação</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/7-1
+00:00:05.242 --> 00:00:05.599
+<v Marcus Vinicius dos Santos Dias>aqui na.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/8-0
+00:00:05.839 --> 00:00:05.879
+<v Marcus Vinicius dos Santos Dias>Oh.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/10-0
+00:00:09.239 --> 00:00:14.041
+<v Marcelo Vargas>Caramba, cara, que legal, show de bola,
+show de bola. É bom, então,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/10-1
+00:00:14.041 --> 00:00:18.278
+<v Marcelo Vargas>começando da proposta, cara,
+o que eu fiquei em dúvida ali?</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/9-0
+00:00:17.239 --> 00:00:17.359
+<v Marcus Vinicius dos Santos Dias>Yes.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/10-2
+00:00:18.278 --> 00:00:23.504
+<v Marcelo Vargas>A gente tem uma parte que eles falam de
+ondas e tem uma parte que fala de</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/10-3
+00:00:23.504 --> 00:00:25.199
+<v Marcelo Vargas>fundação. Essa fundação.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/12-0
+00:00:25.439 --> 00:00:28.741
+<v Marcelo Vargas>É a gente que teria que desenvolver
+dentro do sistema de vocês?</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/12-1
+00:00:28.741 --> 00:00:32.559
+<v Marcelo Vargas>Como que é isso? Você consegue?
+Você tem uma visão? Consegue me explicar?</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/14-0
+00:00:31.999 --> 00:00:35.599
+<v Marcus Vinicius dos Santos Dias>Sim, sim.
+A ideia é que o máximo por segundo</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/14-1
+00:00:35.599 --> 00:00:39.679
+<v Marcus Vinicius dos Santos Dias>projeto seja feito por vocês,
+de como terceirizar.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/14-2
+00:00:39.679 --> 00:00:45.439
+<v Marcus Vinicius dos Santos Dias>Então essa fundação é mais para a gente
+poder percorrer as outras MBAs.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/13-0
+00:00:40.159 --> 00:00:40.399
+<v Marcelo Vargas>Okay.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/14-3
+00:00:45.439 --> 00:00:48.479
+<v Marcus Vinicius dos Santos Dias>Então tem aqui na fundação que são de.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/16-0
+00:00:49.679 --> 00:00:52.979
+<v Marcus Vinicius dos Santos Dias>autenticação,
+principalmente parte de cadastro,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/16-1
+00:00:52.979 --> 00:00:58.135
+<v Marcus Vinicius dos Santos Dias>que é aquela camada externa para a gente
+poder acessar os nossos serviços.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/16-2
+00:00:58.135 --> 00:01:01.984
+<v Marcus Vinicius dos Santos Dias>Hoje a gente tem,
+pode se dizer que a gente tem algumas</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/16-3
+00:01:01.984 --> 00:01:06.659
+<v Marcus Vinicius dos Santos Dias>APIs, mas todas são internas,
+não estão preparadas para lidar com o</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/16-4
+00:01:06.659 --> 00:01:07.759
+<v Marcus Vinicius dos Santos Dias>cliente externo.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/18-0
+00:01:08.159 --> 00:01:10.621
+<v Marcus Vinicius dos Santos Dias>Então,
+algumas que a gente sente essencial para</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/18-1
+00:01:10.621 --> 00:01:13.442
+<v Marcus Vinicius dos Santos Dias>a gente começar é principalmente essa de
+autenticação,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/17-0
+00:01:13.359 --> 00:01:13.959
+<v Marcelo Vargas>Mm-hmm.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/18-2
+00:01:13.442 --> 00:01:17.392
+<v Marcus Vinicius dos Santos Dias>porque qualquer cliente que vai tentar
+entrar e precisa de autenticação para</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/18-3
+00:01:17.392 --> 00:01:19.649
+<v Marcus Vinicius dos Santos Dias>poder fazer os outros as outras etapas,
+né?</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/18-4
+00:01:19.649 --> 00:01:23.599
+<v Marcus Vinicius dos Santos Dias>Então a parte de fundação é mais essa
+parte de autenticação, mas tem outros.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/19-0
+00:01:23.999 --> 00:01:25.679
+<v Marcus Vinicius dos Santos Dias>Ah, algumas outras adequações ali.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/20-0
+00:01:26.559 --> 00:01:29.770
+<v Marcelo Vargas>É,
+acho que a grande que tem ali parece que</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/20-1
+00:01:29.770 --> 00:01:34.586
+<v Marcelo Vargas>é aquela que está em MVC, né?
+Fazer essa conversão de MVC para as</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/20-2
+00:01:34.586 --> 00:01:37.359
+<v Marcelo Vargas>empresas também fica no escopo, certo?</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/22-0
+00:01:37.839 --> 00:01:43.108
+<v Marcus Vinicius dos Santos Dias>Isso. Tem a parte do Kong também,
+que é um levantamento que a gente pode</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/22-1
+00:01:43.108 --> 00:01:47.079
+<v Marcus Vinicius dos Santos Dias>fazer para ele transcrever para as APIs.
+Mas, de novo,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/22-2
+00:01:47.079 --> 00:01:53.070
+<v Marcus Vinicius dos Santos Dias>é um escopo que a gente precisa primeiro
+entender com vocês, porque a gente tem a,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/22-3
+00:01:53.070 --> 00:01:56.679
+<v Marcus Vinicius dos Santos Dias>esse é um projeto que ele é antigo aqui
+na Mereo.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/21-0
+00:01:53.079 --> 00:01:53.439
+<v Marcelo Vargas>Mhm.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/23-0
+00:01:57.199 --> 00:02:02.845
+<v Marcus Vinicius dos Santos Dias>então a ideia era a gente ir fazendo ele
+com o tempo mas tem vários clientes que</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/23-1
+00:02:02.845 --> 00:02:08.353
+<v Marcus Vinicius dos Santos Dias>precisam disso é uma dor que a gente
+sente então é a ideia de trazer isso para</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/23-2
+00:02:08.353 --> 00:02:13.790
+<v Marcus Vinicius dos Santos Dias>fora e tentar agilizar de uma certa forma
+também é meio que um jeito da gente</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/23-3
+00:02:13.790 --> 00:02:16.439
+<v Marcus Vinicius dos Santos Dias>garantir que o cliente tenha acesso um</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/26-0
+00:02:16.559 --> 00:02:21.608
+<v Marcus Vinicius dos Santos Dias>mais rápido e aí é entender até onde
+vocês conseguem ir até onde o nosso</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/24-0
+00:02:18.239 --> 00:02:18.719
+<v Marcelo Vargas>Oh, very bomb.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/26-1
+00:02:21.608 --> 00:02:26.727
+<v Marcus Vinicius dos Santos Dias>orçamento também bate com o que vocês
+propõem e entender o quanto a gente</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/25-0
+00:02:26.079 --> 00:02:26.679
+<v Marcelo Vargas>Mm-hmm.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/26-2
+00:02:26.727 --> 00:02:32.399
+<v Marcus Vinicius dos Santos Dias>consegue aproveitar disso porque às vezes
+que nem a gente fazer só a fundação mas</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/27-0
+00:02:32.559 --> 00:02:35.012
+<v Marcus Vinicius dos Santos Dias>Conseguir continuar para outras ondas,
+enfim,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/27-1
+00:02:35.012 --> 00:02:37.839
+<v Marcus Vinicius dos Santos Dias>entender mais ou menos ali como desenrola
+o projeto.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/29-0
+00:02:39.039 --> 00:02:42.735
+<v Marcelo Vargas>Boa, boa. E me fala uma coisa,
+nesse fluxo,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/29-1
+00:02:42.735 --> 00:02:46.431
+<v Marcelo Vargas>a gente obviamente eu vi lá que tem o
+Kong,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/29-2
+00:02:46.431 --> 00:02:52.143
+<v Marcelo Vargas>tem a parte de autenticação com o
+keycloak, que até eu conheço bem,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/28-0
+00:02:50.319 --> 00:02:50.559
+<v Marcus Vinicius dos Santos Dias>Okay.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/29-3
+00:02:52.143 --> 00:02:54.159
+<v Marcelo Vargas>então tá tranquilaço aí.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/30-0
+00:02:54.719 --> 00:02:58.024
+<v Marcelo Vargas>É,
+tem algumas outras partes que não está</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/30-1
+00:02:58.024 --> 00:03:01.879
+<v Marcelo Vargas>claro,
+ou pelo menos eu não consegui achar de se</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/30-2
+00:03:01.879 --> 00:03:07.229
+<v Marcelo Vargas>você já tem uma padronização, por exemplo,
+criar MCPs, criar tools,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/30-3
+00:03:07.229 --> 00:03:09.039
+<v Marcelo Vargas>repositórios para isso.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/31-0
+00:03:09.519 --> 00:03:15.302
+<v Marcelo Vargas>A gente deveria propor alguma coisa é
+para vocês ou a gente vai ter que seguir</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/31-1
+00:03:15.302 --> 00:03:17.279
+<v Marcelo Vargas>um padrão que vocês já tem?</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/33-0
+00:03:17.839 --> 00:03:21.903
+<v Marcus Vinicius dos Santos Dias>Tem alguns limiares. A parte de MCP,
+em questão de infraestrutura,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/33-1
+00:03:21.903 --> 00:03:26.209
+<v Marcus Vinicius dos Santos Dias>a gente não tem necessariamente um padrão,
+ou seja, onde hospedar ele,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/33-2
+00:03:26.209 --> 00:03:30.212
+<v Marcus Vinicius dos Santos Dias>esse tipo de coisa. Porém,
+a gente tem um projeto que é norteante</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/33-3
+00:03:30.212 --> 00:03:32.942
+<v Marcus Vinicius dos Santos Dias>aqui,
+que é a nossa inteligência artificial,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/33-4
+00:03:32.942 --> 00:03:36.399
+<v Marcus Vinicius dos Santos Dias>que é um para o outro projeto que a gente
+está buscando.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/34-0
+00:03:37.279 --> 00:03:42.298
+<v Marcus Vinicius dos Santos Dias>é um outro projeto que a gente está
+tocando que ele acaba sendo transversal a</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/34-1
+00:03:42.298 --> 00:03:44.808
+<v Marcus Vinicius dos Santos Dias>esse.
+Então parte das MCPs eles seriam</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/34-2
+00:03:44.808 --> 00:03:48.540
+<v Marcus Vinicius dos Santos Dias>consumidos pela Mia,
+que a nossa inteligência artificial,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/34-3
+00:03:48.540 --> 00:03:52.079
+<v Marcus Vinicius dos Santos Dias>para poder ela ter ali as conduções,
+as skills, enfim.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/35-0
+00:03:52.239 --> 00:03:55.584
+<v Marcus Vinicius dos Santos Dias>Conseguir acesso às informações
+necessárias,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/35-1
+00:03:55.584 --> 00:04:01.532
+<v Marcus Vinicius dos Santos Dias>então parte desses seriam norteados na
+necessidade da minha e numa padronização</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/35-2
+00:04:01.532 --> 00:04:05.695
+<v Marcus Vinicius dos Santos Dias>do que a minha pede,
+que seria muito próximo do padrão,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/35-3
+00:04:05.695 --> 00:04:06.959
+<v Marcus Vinicius dos Santos Dias>não teria muitas.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/36-0
+00:04:07.279 --> 00:04:12.529
+<v Marcus Vinicius dos Santos Dias>Não lances não, mas é em tese,
+a gente entende que a gente propõe parte</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/36-1
+00:04:12.529 --> 00:04:18.799
+<v Marcus Vinicius dos Santos Dias>dessa estrutura do MC pela parte da mídia,
+mas a gente também não que vocês proporem.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/37-0
+00:04:23.439 --> 00:04:25.199
+<v Adriano Figueiredo de Sa>Boa tarde pessoal, desculpa o atraso aí</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/38-0
+00:04:25.279 --> 00:04:26.079
+<v Anderson Lopes>Tá bom, Adriano?</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/39-0
+00:04:25.679 --> 00:04:27.279
+<v Marcelo Vargas>Adriano, boa tarde, tudo bom?</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/40-0
+00:04:26.479 --> 00:04:28.239
+<v Adriano Figueiredo de Sa>Joy, beleza.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/41-0
+00:04:27.919 --> 00:04:28.799
+<v Anderson Lopes>Tudo joia.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/44-0
+00:04:29.799 --> 00:04:35.500
+<v Adriano Figueiredo de Sa>só que vocês estão com com a pessoa certa
+aí o Marcos já tá resolvendo aí né as</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/42-0
+00:04:30.239 --> 00:04:30.639
+<v Anderson Lopes>Yeah.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/44-1
+00:04:35.500 --> 00:04:35.999
+<v Adriano Figueiredo de Sa>dúvidas</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/46-0
+00:04:36.799 --> 00:04:40.925
+<v Anderson Lopes>Boa. Oh, estou com o Marcelo aqui,
+com a Flaviane. O Marcelo,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/45-0
+00:04:36.839 --> 00:04:37.719
+<v Marcelo Vargas>Tá, tá sim.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/46-1
+00:04:40.925 --> 00:04:45.584
+<v Anderson Lopes>ele é o cara responsável aqui pelo pela
+nossa área de tecnologia, tá?</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/46-2
+00:04:45.584 --> 00:04:50.708
+<v Anderson Lopes>E aí ele está tirando as dúvidas aqui.
+Enfim, é bom que você já conhece ele.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/46-3
+00:04:50.708 --> 00:04:52.239
+<v Anderson Lopes>O Adriano é o cara que.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/48-0
+00:04:52.319 --> 00:04:55.279
+<v Anderson Lopes>Que assina o cheque lá, viu, Marcelo?
+Então.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/49-0
+00:04:54.559 --> 00:04:57.519
+<v Marcus Vinicius dos Santos Dias>Tem que tratar ele bem cara,
+tem que tratar ele bem</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/47-0
+00:04:54.599 --> 00:04:55.279
+<v Adriano Figueiredo de Sa>Yeah.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/50-0
+00:04:54.839 --> 00:04:58.166
+<v Marcelo Vargas>Oh, esse é o cara bom,
+ainda mais uma sexta-feira,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/50-1
+00:04:58.166 --> 00:05:00.319
+<v Marcelo Vargas>o cara final de ano, sexta-feira.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/51-0
+00:04:59.519 --> 00:05:03.759
+<v Anderson Lopes>ele é o eu quero que assine o cheque
+então assim tá lá em Belo Horizonte</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/53-0
+00:05:02.479 --> 00:05:05.652
+<v Adriano Figueiredo de Sa>De tecnologia eu não entendo nada,
+Marcelo, mas assim,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/53-1
+00:05:05.652 --> 00:05:10.151
+<v Adriano Figueiredo de Sa>vai depender do valor aqui que vocês
+passarem de orçamento para eu liberar ou</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/53-2
+00:05:10.151 --> 00:05:10.959
+<v Adriano Figueiredo de Sa>não o recurso.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/52-0
+00:05:10.879 --> 00:05:11.279
+<v Anderson Lopes>Boy.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/54-0
+00:05:11.279 --> 00:05:16.033
+<v Marcelo Vargas>não cara a gente consegue chegar no
+esquema bom tem certeza esse projeto tá</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/54-1
+00:05:16.033 --> 00:05:21.163
+<v Marcelo Vargas>parecendo bem legal até comentando com o
+Anderson essas coisas mais inovadoras aí</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/54-2
+00:05:21.163 --> 00:05:24.479
+<v Marcelo Vargas>dá dá aquela vontade legal de trabalhar
+show de bola</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/55-0
+00:05:26.239 --> 00:05:29.359
+<v Marcelo Vargas>É bom, podemos voltar então, o Marcos,
+então.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/56-0
+00:05:28.799 --> 00:05:32.256
+<v Marcus Vinicius dos Santos Dias>Podemos,
+é só um ponto também em relação ao MCP,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/56-1
+00:05:32.256 --> 00:05:36.417
+<v Marcus Vinicius dos Santos Dias>o projeto, ele discorre ali que o MCP,
+em nossa concepção,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/56-2
+00:05:36.417 --> 00:05:40.227
+<v Marcus Vinicius dos Santos Dias>ele tem que ser uma camada fina sobre a
+API, ou seja,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/56-3
+00:05:40.227 --> 00:05:43.119
+<v Marcus Vinicius dos Santos Dias>a gente vai trazer API como mapeador ali.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/57-0
+00:05:43.839 --> 00:05:47.593
+<v Marcus Vinicius dos Santos Dias>Também é o fluxo normal, né?
+Trazer a API como forte e o MCP</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/57-1
+00:05:47.593 --> 00:05:51.347
+<v Marcus Vinicius dos Santos Dias>construído em cima da API.
+E aí eu entendo que essas partes,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/57-2
+00:05:51.347 --> 00:05:54.116
+<v Marcus Vinicius dos Santos Dias>por exemplo,
+de orientação de boas práticas,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/57-3
+00:05:54.116 --> 00:05:58.608
+<v Marcus Vinicius dos Santos Dias>a gente chegar a um acordo, por exemplo,
+de talvez hospedagem, etc, etc.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/57-4
+00:05:58.608 --> 00:06:01.439
+<v Marcus Vinicius dos Santos Dias>Eu entendo que a gente pode fazer
+igualzinho.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/58-0
+00:06:02.239 --> 00:06:04.276
+<v Marcus Vinicius dos Santos Dias>É,
+tanto que vocês procuram quando a gente</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/58-1
+00:06:04.276 --> 00:06:05.839
+<v Marcus Vinicius dos Santos Dias>entrando em alguns certos acumos.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/60-0
+00:06:07.919 --> 00:06:12.444
+<v Marcelo Vargas>Fantástico, cara. E uma dúvida,
+esses MCP que você falou,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/60-1
+00:06:12.444 --> 00:06:18.138
+<v Marcelo Vargas>eles entendo que tem então uma tecnologia
+interna de vocês, que é a Bia,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/60-2
+00:06:18.138 --> 00:06:23.599
+<v Marcelo Vargas>e uma a ideia seria também disponibilizar
+ele para clientes de vocês.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/59-0
+00:06:18.399 --> 00:06:18.479
+<v Marcus Vinicius dos Santos Dias>And.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/61-0
+00:06:23.759 --> 00:06:24.959
+<v Marcus Vinicius dos Santos Dias>Sim, say.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/63-0
+00:06:24.799 --> 00:06:30.726
+<v Marcelo Vargas>Nas 2 pontas, e aí os clientes,
+minha dúvida, os clientes,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/63-1
+00:06:30.726 --> 00:06:36.453
+<v Marcelo Vargas>eles acessariam esses MCPs através de
+ferramentas deles,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/63-2
+00:06:36.453 --> 00:06:42.079
+<v Marcelo Vargas>ou vocês vão ter um outro agente ou um
+outro canal que.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/62-0
+00:06:41.839 --> 00:06:42.039
+<v Marcus Vinicius dos Santos Dias>No.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/64-0
+00:06:42.319 --> 00:06:43.959
+<v Marcelo Vargas>Compile esses MCPs.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/65-0
+00:06:45.199 --> 00:06:48.222
+<v Marcus Vinicius dos Santos Dias>De prioridade,
+falando em termos de prioridade,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/65-1
+00:06:48.222 --> 00:06:52.000
+<v Marcus Vinicius dos Santos Dias>a gente prioriza a Mia,
+então os MCPs que a gente vai fazer</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/65-2
+00:06:52.000 --> 00:06:56.472
+<v Marcus Vinicius dos Santos Dias>primeiro são os que a Mia iria utilizar.
+Mas a ideia do projeto em si,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/65-3
+00:06:56.472 --> 00:06:59.557
+<v Marcus Vinicius dos Santos Dias>o projeto Mireo,
+que é um planejamento até 2029,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/65-4
+00:06:59.557 --> 00:07:00.439
+<v Marcus Vinicius dos Santos Dias>é trazer MCPs.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/66-0
+00:07:00.559 --> 00:07:04.123
+<v Marcus Vinicius dos Santos Dias>Para os clientes,
+então o cliente plugar o cloud dele lá,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/66-1
+00:07:04.123 --> 00:07:07.933
+<v Marcus Vinicius dos Santos Dias>plugar o Godex, enfim,
+e conseguir puxar ali da MIRE os dados</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/66-2
+00:07:07.933 --> 00:07:10.882
+<v Marcus Vinicius dos Santos Dias>para ele utilizar em análises.
+Então parte sim,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/66-3
+00:07:10.882 --> 00:07:13.832
+<v Marcus Vinicius dos Santos Dias>a gente usa aqui dentro de casa
+domesticamente,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/66-4
+00:07:13.832 --> 00:07:17.519
+<v Marcus Vinicius dos Santos Dias>e a outra parte seria para inteligência
+artificial de fora.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/67-0
+00:07:17.599 --> 00:07:19.119
+<v Marcus Vinicius dos Santos Dias>Então, integração de conectores mesmo.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/68-0
+00:07:20.399 --> 00:07:26.239
+<v Marcelo Vargas>Boa, entendi. E uma dúvida, o MCP,
+ele é obrigatório nesse contexto ou a</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/68-1
+00:07:26.239 --> 00:07:30.239
+<v Marcelo Vargas>gente poderia fazer, por exemplo, tools?
+A gente,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/68-2
+00:07:30.239 --> 00:07:36.719
+<v Marcelo Vargas>eu falo que eu participei de um projeto
+recente e a gente começou a fazer alguns</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/68-3
+00:07:36.719 --> 00:07:39.599
+<v Marcelo Vargas>testes de consumo de tokens com MCP.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/69-0
+00:07:39.479 --> 00:07:44.159
+<v Marcus Vinicius dos Santos Dias>OMCP come bem mais, né? Sim,
+eu tenho ciência, é.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/70-0
+00:07:41.919 --> 00:07:45.720
+<v Marcelo Vargas>Muito mais.
+A gente acabou fazendo um catálogo de</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/70-1
+00:07:45.720 --> 00:07:51.345
+<v Marcelo Vargas>tools, principalmente para a Bia,
+e como você está propondo uma camada de</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/70-2
+00:07:51.345 --> 00:07:57.046
+<v Marcelo Vargas>MCP fina, que para mim é o ideal,
+a tua encaixa muito bem também nisso e é</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/70-3
+00:07:57.046 --> 00:08:00.999
+<v Marcelo Vargas>relativamente simples de converter um
+para o outro.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/71-0
+00:08:02.719 --> 00:08:08.473
+<v Marcelo Vargas>ou de disponibilizar nas 2 pontas.
+E o consumo de token é relevante, sabe?</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/71-1
+00:08:08.473 --> 00:08:14.765
+<v Marcelo Vargas>Principalmente quando imagino que com a
+Bia aí vocês devem arcar com esse consumo</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/71-2
+00:08:14.765 --> 00:08:15.839
+<v Marcelo Vargas>de tokens LLM.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/72-0
+00:08:16.999 --> 00:08:19.791
+<v Marcus Vinicius dos Santos Dias>Sim,
+eu vejo essa abordagem muito mais como</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/72-1
+00:08:19.791 --> 00:08:24.614
+<v Marcus Vinicius dos Santos Dias>uma estratégia, porque, para o usuário,
+o que vai estar rodando debaixo dos</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/72-2
+00:08:24.614 --> 00:08:29.056
+<v Marcus Vinicius dos Santos Dias>planos é o que bota. Então,
+se ele receber a resposta que ele espera,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/72-3
+00:08:29.056 --> 00:08:32.039
+<v Marcus Vinicius dos Santos Dias>ok. E para a gente,
+em relação a minha também.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/73-0
+00:08:32.479 --> 00:08:35.561
+<v Marcus Vinicius dos Santos Dias>Então,
+aí é mais uma coisa para a gente revisar</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/73-1
+00:08:35.561 --> 00:08:38.515
+<v Marcus Vinicius dos Santos Dias>com a equipe técnica,
+mas eu entendo que sim,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/73-2
+00:08:38.515 --> 00:08:42.689
+<v Marcus Vinicius dos Santos Dias>não teria problema algum fazer uma
+listagem de tools para a Mia,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/73-3
+00:08:42.689 --> 00:08:45.514
+<v Marcus Vinicius dos Santos Dias>mas a parte de MCPs é muito mais
+marketing,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/73-4
+00:08:45.514 --> 00:08:49.046
+<v Marcus Vinicius dos Santos Dias>comércio e mercado do que atender somente
+a Mia, sabe?</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/73-5
+00:08:49.046 --> 00:08:51.679
+<v Marcus Vinicius dos Santos Dias>É a gente poder expor isso para o cliente</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/74-0
+00:08:51.919 --> 00:08:55.000
+<v Marcus Vinicius dos Santos Dias>ele conectar com a PID ou com o vendor
+dele,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/74-1
+00:08:55.000 --> 00:08:58.767
+<v Marcus Vinicius dos Santos Dias>com o que ele usa ali de IA e puxar os
+dados para ele.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/74-2
+00:08:58.767 --> 00:09:03.766
+<v Marcus Vinicius dos Santos Dias>Mas aí eu não vejo problema também da
+gente fazer em fases. Por exemplo,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/74-3
+00:09:03.766 --> 00:09:07.258
+<v Marcus Vinicius dos Santos Dias>fazer primeiro as tools,
+depois parte para o MCTs,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/74-4
+00:09:07.258 --> 00:09:08.559
+<v Marcus Vinicius dos Santos Dias>não teria problema.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/75-0
+00:09:09.999 --> 00:09:15.892
+<v Marcelo Vargas>Fechado era a esse é, inclusive,
+minha última dúvida maior,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/75-1
+00:09:15.892 --> 00:09:19.919
+<v Marcelo Vargas>mais de negócio é nas fases, cara, o que?</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/76-0
+00:09:20.879 --> 00:09:23.705
+<v Marcelo Vargas>O que talvez ficaria um pouco mais
+simples.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/76-1
+00:09:23.705 --> 00:09:28.973
+<v Marcelo Vargas>Eu quero saber se ela é muito dura aquela
+parte de fundação ou se a gente poderia</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/76-2
+00:09:28.973 --> 00:09:34.240
+<v Marcelo Vargas>fazer minha sugestão aqui seria talvez a
+gente pegar alguns fluxos ponta a ponta,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/76-3
+00:09:34.240 --> 00:09:38.159
+<v Marcelo Vargas>ao invés de fazer, por exemplo,
+a migração de todos os MVCs.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/77-0
+00:09:38.199 --> 00:09:41.918
+<v Marcelo Vargas>Por exemplo,
+ou todas as migrações que tem,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/77-1
+00:09:41.918 --> 00:09:48.765
+<v Marcelo Vargas>a gente poderia pegar alguns fluxos ponta
+a ponta e fazer ele sair desde da API,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/77-2
+00:09:48.765 --> 00:09:55.359
+<v Marcelo Vargas>passando pelas autenticações do Cong,
+chegando na Bia ali, seja por MCP, por.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/78-0
+00:09:56.319 --> 00:10:01.599
+<v Marcelo Vargas>A gente cria os padrões,
+poderia criar um grupo de ADRs para isso</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/78-1
+00:10:01.599 --> 00:10:05.679
+<v Marcelo Vargas>entre a gente,
+e depois a gente vem fazendo essas,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/78-2
+00:10:05.679 --> 00:10:11.359
+<v Marcelo Vargas>e aí a gente pode revisar se a gente faz
+num modelo mais de strangler.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/79-0
+00:10:11.839 --> 00:10:16.991
+<v Marcelo Vargas>É por modo que acho que é um pouco do que
+as ondas vinham trazendo,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/79-1
+00:10:16.991 --> 00:10:21.689
+<v Marcelo Vargas>ou se a gente vai fazendo conforme as
+ferramentas forem mais,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/79-2
+00:10:21.689 --> 00:10:27.599
+<v Marcelo Vargas>talvez uma ordem de importância para a
+Bia ou para o cliente das ferramentas.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/81-0
+00:10:27.919 --> 00:10:32.984
+<v Marcelo Vargas>E aí vai estrangulando,
+não por domínio ou eSIM por ferramenta,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/81-1
+00:10:32.984 --> 00:10:38.365
+<v Marcelo Vargas>mas independente. Mas para mim,
+me parece que ficaria um pouco mais</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/81-2
+00:10:38.365 --> 00:10:42.559
+<v Marcelo Vargas>seguro para os 2 lados se a gente
+conseguisse fazer.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/82-0
+00:10:43.039 --> 00:10:49.120
+<v Marcelo Vargas>Uma camada, sei lá, escolher 5 tools,
+poderia pegar uma de cada tipo da onda,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/82-1
+00:10:49.120 --> 00:10:53.408
+<v Marcelo Vargas>por exemplo,
+a gente fecha nessa primeira leva as ADRs</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/82-2
+00:10:53.408 --> 00:10:57.306
+<v Marcelo Vargas>juntas,
+que eu acho que deve ser uma parte pesada</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/82-3
+00:10:57.306 --> 00:10:58.319
+<v Marcelo Vargas>de discussão.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/84-0
+00:10:58.959 --> 00:11:06.216
+<v Marcelo Vargas>de autenticação poque ali Kong a gente
+batendo na DR faz um modelinho que a</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/83-0
+00:11:02.239 --> 00:11:03.439
+<v Marcus Vinicius dos Santos Dias>É bastante regra, né?</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/84-1
+00:11:06.216 --> 00:11:13.759
+<v Marcelo Vargas>gente faz a gente fez recente cara fez a
+gente eu tive um papo com a galera da</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/85-0
+00:11:14.399 --> 00:11:22.533
+<v Marcelo Vargas>há um tempinho atrás e eles fizeram por
+exemplo no próprio pipe de deploy deles</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/85-1
+00:11:22.533 --> 00:11:30.159
+<v Marcelo Vargas>de CI do Github eles conseguiam por
+padrão nenhuma API se tornava uma tool</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/87-0
+00:11:31.439 --> 00:11:36.700
+<v Marcelo Vargas>Só que se ele ia e adicionava um YAMI do
+nesse reto,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/87-1
+00:11:36.700 --> 00:11:44.146
+<v Marcelo Vargas>ele falava quais endpoints tinha,
+colocava 11 descriçãozinha, por exemplo,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/87-2
+00:11:44.146 --> 00:11:45.039
+<v Marcelo Vargas>e soltar.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/86-0
+00:11:44.399 --> 00:11:45.599
+<v Marcus Vinicius dos Santos Dias>Ele traduzia pro.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/88-0
+00:11:46.239 --> 00:11:50.418
+<v Marcelo Vargas>No próprio pipe de deploy,
+rodava um agente que ele conseguia pegar,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/88-1
+00:11:50.418 --> 00:11:54.840
+<v Marcelo Vargas>fazia uma transformação bem leve.
+Era uma skill muito simples e pequena,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/88-2
+00:11:54.840 --> 00:11:58.535
+<v Marcelo Vargas>fácil de validar,
+porque vocês estão no caminho muito certo.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/88-3
+00:11:58.535 --> 00:12:01.079
+<v Marcelo Vargas>Lembrei bastante de vocês por causa disso.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/89-0
+00:12:01.319 --> 00:12:05.309
+<v Marcelo Vargas>Vocês estão no caminho muito certo de ser
+uma camada fina,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/89-1
+00:12:05.309 --> 00:12:09.638
+<v Marcelo Vargas>sem lógica no meio do caminho.
+Então o teste é mínimo de fazer.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/89-2
+00:12:09.638 --> 00:12:12.749
+<v Marcelo Vargas>Então minha sugestão,
+a minha pergunta que é,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/89-3
+00:12:12.749 --> 00:12:18.227
+<v Marcelo Vargas>o que você acha da gente fazer um recorte
+diferente numa primeira etapa cortando</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/89-4
+00:12:18.227 --> 00:12:19.039
+<v Marcelo Vargas>essas ondas?</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/90-0
+00:12:19.599 --> 00:12:25.890
+<v Marcelo Vargas>Chegando nessas ponta a ponta,
+talvez com umas 3 ou 4 tools de tipos</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/90-1
+00:12:25.890 --> 00:12:31.816
+<v Marcelo Vargas>diferentes, por exemplo,
+mesmo que forem um toque ou um ambiente</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/90-2
+00:12:31.816 --> 00:12:35.919
+<v Marcelo Vargas>mais fatiado ali,
+para a gente validar tudo.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/92-0
+00:12:36.319 --> 00:12:41.494
+<v Marcelo Vargas>Escreve todas as ADRs e aí a gente volta
+pegando e fazendo as migrações.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/92-1
+00:12:41.494 --> 00:12:44.684
+<v Marcelo Vargas>A gente tem duas.
+Eu enxergo duas vertentes,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/92-2
+00:12:44.684 --> 00:12:50.142
+<v Marcelo Vargas>ou a gente faz um strangler por modo,
+ou a gente pode fazer um strangler por</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/92-3
+00:12:50.142 --> 00:12:53.119
+<v Marcelo Vargas>prioridade de negócio, vamos chamar assim.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/93-0
+00:12:54.239 --> 00:12:57.839
+<v Marcelo Vargas>É viável isso ou você prefere seguir no
+modelo que está na proposta?</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/91-0
+00:12:54.279 --> 00:12:54.399
+<v Marcus Vinicius dos Santos Dias>Dot.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/94-0
+00:12:58.239 --> 00:13:02.237
+<v Marcus Vinicius dos Santos Dias>Não é viável,
+aí a viabilidade entrava no para em mim,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/94-1
+00:13:02.237 --> 00:13:08.343
+<v Marcus Vinicius dos Santos Dias>para mais Adriana ali que assina o cheque,
+porque eu entendo que é um escopo amplo,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/94-2
+00:13:08.343 --> 00:13:12.923
+<v Marcus Vinicius dos Santos Dias>bem amplo esse projeto,
+então tanto que no inteiro inteiro não</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/94-3
+00:13:12.923 --> 00:13:14.159
+<v Marcus Vinicius dos Santos Dias>está lá, as ondas</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/96-0
+00:13:14.399 --> 00:13:18.431
+<v Marcus Vinicius dos Santos Dias>primeiras e as principais.
+E é um escopo que eu entendo que ele é</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/96-1
+00:13:18.431 --> 00:13:21.607
+<v Marcus Vinicius dos Santos Dias>bem mutável.
+A gente vai trocar as prioridades dele</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/96-2
+00:13:21.607 --> 00:13:24.600
+<v Marcus Vinicius dos Santos Dias>com certeza.
+E aí a gente tem três interessados,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/96-3
+00:13:24.600 --> 00:13:28.082
+<v Marcus Vinicius dos Santos Dias>vamos dizer assim, para esse projeto.
+A gente tem a Mia,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/96-4
+00:13:28.082 --> 00:13:30.159
+<v Marcus Vinicius dos Santos Dias>que é o nosso principal interesse.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/97-0
+00:13:30.479 --> 00:13:33.009
+<v Marcus Vinicius dos Santos Dias>E de casar isso,
+principalmente porque a gente já está</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/97-1
+00:13:33.009 --> 00:13:35.769
+<v Marcus Vinicius dos Santos Dias>executando a minha,
+então a gente está em final de teste de</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/97-2
+00:13:35.769 --> 00:13:37.839
+<v Marcus Vinicius dos Santos Dias>alguns, de algumas cools,
+de alguns módulos.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/98-0
+00:13:38.799 --> 00:13:42.825
+<v Marcus Vinicius dos Santos Dias>E o outro é um cliente específico,
+com uma demanda específica. É assim,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/98-1
+00:13:42.825 --> 00:13:47.130
+<v Marcus Vinicius dos Santos Dias>um pouco até mais simples do que isso.
+Ele é responder as perguntas por voz,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/98-2
+00:13:47.130 --> 00:13:51.826
+<v Marcus Vinicius dos Santos Dias>transcrever e mandar a transcrição para a
+gente incluir no formulário, por exemplo.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/98-3
+00:13:51.826 --> 00:13:53.839
+<v Marcus Vinicius dos Santos Dias>É bem direto, é um fluxo bem linear.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/100-0
+00:13:54.239 --> 00:13:57.900
+<v Marcus Vinicius dos Santos Dias>Então, base assim,
+a gente teria que comportar essas duas</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/100-1
+00:13:57.900 --> 00:14:01.245
+<v Marcus Vinicius dos Santos Dias>necessidades.
+O restante é muito mais necessidade de</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/100-2
+00:14:01.245 --> 00:14:05.032
+<v Marcus Vinicius dos Santos Dias>mercado acumulado,
+então coisas que a gente foi deixando de</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/100-3
+00:14:05.032 --> 00:14:08.882
+<v Marcus Vinicius dos Santos Dias>fazer com o tempo,
+que a gente precisa fazer e por isso está</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/99-0
+00:14:08.799 --> 00:14:08.959
+<v Marcelo Vargas>Okay.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/100-4
+00:14:08.882 --> 00:14:09.639
+<v Marcus Vinicius dos Santos Dias>escopado lá.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/101-0
+00:14:10.719 --> 00:14:13.337
+<v Marcus Vinicius dos Santos Dias>Então,
+por que eu falei que trava na Adriana um</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/101-1
+00:14:13.337 --> 00:14:16.174
+<v Marcus Vinicius dos Santos Dias>pouco mais?
+Porque a gente precisa ver em relação a</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/101-2
+00:14:16.174 --> 00:14:18.901
+<v Marcus Vinicius dos Santos Dias>financeiro,
+quanto que daria diferença fazer essa</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/101-3
+00:14:18.901 --> 00:14:22.392
+<v Marcus Vinicius dos Santos Dias>primeira onda ou não,
+fazer dessa forma que você está propondo,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/101-4
+00:14:22.392 --> 00:14:25.501
+<v Marcus Vinicius dos Santos Dias>como que isso mexeria no escopo de
+questão de pagamento.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/101-5
+00:14:25.501 --> 00:14:28.719
+<v Marcus Vinicius dos Santos Dias>Mas da parte de produto, principalmente,
+a gente atendendo</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/102-0
+00:14:29.199 --> 00:14:32.860
+<v Marcus Vinicius dos Santos Dias>Parte desses 2 ou esses 2 completamente
+ali interessados,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/102-1
+00:14:32.860 --> 00:14:36.079
+<v Marcus Vinicius dos Santos Dias>para mim é a gente conseguiria pivotar
+facilmente.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/103-0
+00:14:36.519 --> 00:14:40.170
+<v Marcelo Vargas>Pô, que legal, cara.
+Você consegue me dar uma ideia?</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/103-1
+00:14:40.170 --> 00:14:43.269
+<v Marcelo Vargas>Pode ser depois,
+se você conseguir levantar,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/103-2
+00:14:43.269 --> 00:14:46.782
+<v Marcelo Vargas>quais seriam esses serviços e onde que
+eles estão,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/103-3
+00:14:46.782 --> 00:14:52.155
+<v Marcelo Vargas>os que o cliente precisaria e quais
+seriam talvez os prioritários para a Bia?</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/103-4
+00:14:52.155 --> 00:14:55.599
+<v Marcelo Vargas>Assim, um primeiro, um quick win,
+talvez ali com.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/105-0
+00:14:56.079 --> 00:15:00.902
+<v Marcelo Vargas>5, 10 tools, por exemplo.
+Eu não sei quantas que a gente acho que</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/105-1
+00:15:00.902 --> 00:15:06.675
+<v Marcelo Vargas>na explicação até fala algumas delas,
+mas acho que seria legal a gente dar uma</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/104-0
+00:15:04.399 --> 00:15:04.879
+<v Marcus Vinicius dos Santos Dias>Mhm.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/105-2
+00:15:06.675 --> 00:15:11.279
+<v Marcelo Vargas>validada ou se você puder me ajudar ou se
+você falar, Marcelo.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/106-0
+00:15:11.359 --> 00:15:14.493
+<v Marcelo Vargas>Tem que ser todas que estão lá,
+não tem problema,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/106-1
+00:15:14.493 --> 00:15:17.753
+<v Marcelo Vargas>mas se a gente conseguisse fazer esse
+escopo menor,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/106-2
+00:15:17.753 --> 00:15:19.759
+<v Marcelo Vargas>porque daria até mais segurança.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/108-0
+00:15:21.119 --> 00:15:25.148
+<v Marcelo Vargas>Na hora de fazer a estimativa,
+quanto mais risco tiver, obviamente,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/108-1
+00:15:25.148 --> 00:15:29.236
+<v Marcelo Vargas>mais a gente vai ter que colocar esse
+risco e transferir para vocês.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/107-0
+00:15:25.359 --> 00:15:26.719
+<v Marcus Vinicius dos Santos Dias>Mais caro tem que ser o projeto.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/108-2
+00:15:29.236 --> 00:15:33.739
+<v Marcelo Vargas>Talvez se a gente faz uma primeira versão,
+consegue entender o escopo dela,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/108-3
+00:15:33.739 --> 00:15:36.879
+<v Marcelo Vargas>a gente tem um risco na primeira que a
+gente coloca.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/109-0
+00:15:37.279 --> 00:15:43.366
+<v Marcelo Vargas>mas para as outras fica bem menos e até a
+gente acho que consegue ter uma</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/109-1
+00:15:43.366 --> 00:15:47.479
+<v Marcelo Vargas>assertividade muito maior do que vai
+fazer, sabe?</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/111-0
+00:15:48.239 --> 00:15:50.748
+<v Marcus Vinicius dos Santos Dias>Não,
+acho que a gente está meio alinhado pra</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/110-0
+00:15:50.479 --> 00:15:50.519
+<v Marcelo Vargas>O.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/111-1
+00:15:50.748 --> 00:15:52.923
+<v Marcus Vinicius dos Santos Dias>isso.
+Eu gosto muito mais do modelo de</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/111-2
+00:15:52.923 --> 00:15:55.489
+<v Marcus Vinicius dos Santos Dias>interação,
+da gente ter um pequeno entregado,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/111-3
+00:15:55.489 --> 00:15:58.779
+<v Marcus Vinicius dos Santos Dias>conseguir entregar ele,
+entender como que ele se concorda.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/111-4
+00:15:58.779 --> 00:16:03.519
+<v Marcus Vinicius dos Santos Dias>E aí interando nele, acho que faz sentido.
+Essa parte em relação às necessidades, eu</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/113-0
+00:16:03.679 --> 00:16:07.537
+<v Marcus Vinicius dos Santos Dias>Tenho aqui documentado,
+mas eu não vou me ater a falar agora, não.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/113-1
+00:16:07.537 --> 00:16:10.935
+<v Marcus Vinicius dos Santos Dias>Eu te mando por e-mail ali.
+E aí eu te mando os 2 escopos,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/113-2
+00:16:10.935 --> 00:16:14.909
+<v Marcus Vinicius dos Santos Dias>tanto esse principalmente da minha.
+E aí eu vou te mandar também uma</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/113-3
+00:16:14.909 --> 00:16:18.019
+<v Marcus Vinicius dos Santos Dias>resistência ali para não se apegar tanto
+ao escopo 2.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/113-4
+00:16:18.019 --> 00:16:19.919
+<v Marcus Vinicius dos Santos Dias>Mas a minha é o escopo principal.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/112-0
+00:16:18.239 --> 00:16:18.479
+<v Marcelo Vargas>Yeah.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/116-0
+00:16:20.079 --> 00:16:24.980
+<v Marcus Vinicius dos Santos Dias>O outro é mais um pouco que a gente
+gostaria de fazer. Talvez o cliente feche,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/116-1
+00:16:24.980 --> 00:16:29.694
+<v Marcus Vinicius dos Santos Dias>talvez não feche essa proposta. Enfim,
+está meio meio móvel ali a situação.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/114-0
+00:16:27.199 --> 00:16:27.479
+<v Marcelo Vargas>Okay.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/116-2
+00:16:29.694 --> 00:16:31.679
+<v Marcus Vinicius dos Santos Dias>Então o principal mesmo é amigo.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/115-0
+00:16:30.159 --> 00:16:30.399
+<v Marcelo Vargas>Which?</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/117-0
+00:16:32.719 --> 00:16:37.167
+<v Marcelo Vargas>Beleza, beleza, aí a gente faz, eu vou,
+eu depois então espero a hora que você me</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/117-1
+00:16:37.167 --> 00:16:39.663
+<v Marcelo Vargas>mandar,
+mas eu já começo a desenhar uma muito</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/117-2
+00:16:39.663 --> 00:16:43.297
+<v Marcelo Vargas>mais para a gente fechar esses pontos
+mais em aberto, por exemplo,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/117-3
+00:16:43.297 --> 00:16:47.040
+<v Marcelo Vargas>um dos pontos que acho que a gente vai
+precisar do teu time técnico,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/117-4
+00:16:47.040 --> 00:16:48.559
+<v Marcelo Vargas>vocês estão falando do Kong.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/118-0
+00:16:49.359 --> 00:16:53.473
+<v Marcelo Vargas>Kong em janeiro desse ano,
+ele virou é pago o suporte dele,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/118-1
+00:16:53.473 --> 00:16:58.205
+<v Marcelo Vargas>mas o que acontece com o Java.
+Não sei se vocês já estão utilizando,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/118-2
+00:16:58.205 --> 00:16:59.919
+<v Marcelo Vargas>vocês utilizam já o Kong.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/119-0
+00:17:00.719 --> 00:17:03.199
+<v Marcus Vinicius dos Santos Dias>Não, era um planejamento para utilizar.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/120-0
+00:17:03.759 --> 00:17:09.403
+<v Marcelo Vargas>É o Kong. E agora, cara,
+ele está numa licença Enterprise que não</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/120-1
+00:17:09.403 --> 00:17:11.199
+<v Marcelo Vargas>está muito barato, é?</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/121-0
+00:17:11.119 --> 00:17:14.714
+<v Marcus Vinicius dos Santos Dias>na verdade falar que eu acho que a gente
+utiliza mas não porque ele é feito para</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/121-1
+00:17:14.714 --> 00:17:17.199
+<v Marcus Vinicius dos Santos Dias>utilizar que a gente utiliza para outra
+coisa mas enfim</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/123-0
+00:17:18.399 --> 00:17:24.656
+<v Marcelo Vargas>Até nem tem problema utilizar se forem as
+versões antes dessa enterprise eles estão</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/123-1
+00:17:24.656 --> 00:17:30.167
+<v Marcelo Vargas>dando suporte não tem assim tá no período
+ali mas é você não vai mais ter</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/122-0
+00:17:28.959 --> 00:17:29.119
+<v Marcus Vinicius dos Santos Dias>Okay.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/123-2
+00:17:30.167 --> 00:17:33.519
+<v Marcelo Vargas>atualizações e novas features na versão
+free</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/124-0
+00:17:35.039 --> 00:17:39.679
+<v Marcelo Vargas>Então é um ponto para a gente discutir e
+ver, é o.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/125-0
+00:17:41.599 --> 00:17:42.199
+<v Marcus Vinicius dos Santos Dias>Size.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/126-0
+00:17:41.839 --> 00:17:46.609
+<v Marcelo Vargas>Sem problema nenhum, vamos para cima,
+mas é importante vocês entenderem que</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/126-1
+00:17:46.609 --> 00:17:51.629
+<v Marcelo Vargas>vocês vão ter um custo de licenciamento
+com a quantidade de APIs que eu vi ali.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/126-2
+00:17:51.629 --> 00:17:56.399
+<v Marcelo Vargas>Não acredito que seja um custo baixo.
+Seria bom aí trazer alguém da equipe.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/127-0
+00:17:56.799 --> 00:18:01.213
+<v Marcelo Vargas>De enterprise do Kong para ajudar a gente
+a fazer isso, tal.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/127-1
+00:18:01.213 --> 00:18:06.060
+<v Marcelo Vargas>Então esse tipo de discussão daria para a
+gente matar nesse ponto.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/127-2
+00:18:06.060 --> 00:18:10.981
+<v Marcelo Vargas>É OA parte de nuvem hoje.
+Como que vocês estão, cara? Vocês é hoje.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/127-3
+00:18:10.981 --> 00:18:13.079
+<v Marcelo Vargas>Vocês estão num sistema SaaS?</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/128-0
+00:18:13.679 --> 00:18:16.769
+<v Marcelo Vargas>Mas é multi-tenant,
+vocês tem deploy para cada um dos</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/128-1
+00:18:16.769 --> 00:18:20.889
+<v Marcelo Vargas>clientes ou é uma base para todos os
+clientes? Isso fica em qual cloud?</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/128-2
+00:18:20.889 --> 00:18:21.919
+<v Marcelo Vargas>Como que funciona?</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/130-0
+00:18:23.279 --> 00:18:27.332
+<v Marcus Vinicius dos Santos Dias>Tá, é, é single.
+Aí eu ainda não me achou daí, tá?</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/130-1
+00:18:27.332 --> 00:18:31.783
+<v Marcus Vinicius dos Santos Dias>É mais técnico, mas aí é.
+Eu entendo que é single test.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/129-0
+00:18:30.319 --> 00:18:30.799
+<v Adriano Figueiredo de Sa>Yeah.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/130-2
+00:18:31.783 --> 00:18:35.359
+<v Marcus Vinicius dos Santos Dias>Então cada cliente tem um ambiente, é,
+e aí?</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/132-0
+00:18:36.319 --> 00:18:39.888
+<v Marcus Vinicius dos Santos Dias>A gente é multicloud,
+eu sei que a gente tem Oracle, certo?</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/131-0
+00:18:38.279 --> 00:18:38.719
+<v Adriano Figueiredo de Sa>Yes.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/132-1
+00:18:39.888 --> 00:18:43.279
+<v Marcus Vinicius dos Santos Dias>E tem algumas coisas na WMS também,
+se eu não me engano.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/135-0
+00:18:42.319 --> 00:18:47.159
+<v Adriano Figueiredo de Sa>É, temos algumas coisas, imagens,
+por exemplo, na AWS,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/135-1
+00:18:47.159 --> 00:18:54.463
+<v Adriano Figueiredo de Sa>que anexos ali da plataforma fica na AWS,
+mas hoje a gente tem alguns créditos ali</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/135-2
+00:18:54.463 --> 00:18:58.159
+<v Adriano Figueiredo de Sa>do da GCP, então a gente hoje está na GCP.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/134-0
+00:18:58.639 --> 00:18:58.799
+<v Marcelo Vargas>Okay.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/136-0
+00:18:58.719 --> 00:19:02.285
+<v Adriano Figueiredo de Sa>Mas esses créditos estão para terminar já
+em março,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/136-1
+00:19:02.285 --> 00:19:07.428
+<v Adriano Figueiredo de Sa>então a gente vai migrar novamente os
+recursos para OCI a partir do mês de</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/136-2
+00:19:07.428 --> 00:19:10.239
+<v Adriano Figueiredo de Sa>março do ano que vem. Está é, mas hoje o.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/137-0
+00:19:11.879 --> 00:19:16.667
+<v Adriano Figueiredo de Sa>Grosso assim da infraestrutura da está no
+na GCP,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/137-1
+00:19:16.667 --> 00:19:21.839
+<v Adriano Figueiredo de Sa>com previsão de imigração para OCI a
+partir de março.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/138-0
+00:19:23.359 --> 00:19:27.448
+<v Marcelo Vargas>Pô, legal, show de bola.
+Eles estão com os preços agressivos, né,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/138-1
+00:19:27.448 --> 00:19:28.439
+<v Marcelo Vargas>cara? Eles estão</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/139-0
+00:19:27.999 --> 00:19:30.890
+<v Adriano Figueiredo de Sa>Sim, e assim,
+a gente foi a uma luta aqui até para</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/139-1
+00:19:30.890 --> 00:19:35.141
+<v Adriano Figueiredo de Sa>fechar o orçamento, sabe? Negociação.
+O pessoal lá da GCP infelizmente não</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/139-2
+00:19:35.141 --> 00:19:38.201
+<v Adriano Figueiredo de Sa>concederam mais crédito para a gente.
+Aí falou, poxa,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/139-3
+00:19:38.201 --> 00:19:41.999
+<v Adriano Figueiredo de Sa>vamos migrar lá para o Ceará que os
+serviços lá são mais em conta.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/140-0
+00:19:42.879 --> 00:19:49.488
+<v Marcelo Vargas>Certo, não é legal? É, não tá bom.
+Vamos fazer o seguinte então, Marcos, é,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/140-1
+00:19:49.488 --> 00:19:54.270
+<v Marcelo Vargas>eu espero essa.
+Eu vou começar a desenhar uma proposta</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/140-2
+00:19:54.270 --> 00:19:58.096
+<v Marcelo Vargas>aqui.
+É seguindo isso com essa outra fatia,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/140-3
+00:19:58.096 --> 00:19:58.879
+<v Marcelo Vargas>com foco.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/141-0
+00:19:59.519 --> 00:20:07.563
+<v Marcelo Vargas>em reduzir o custo para tentar reduzir o
+orçamento ou o custo total para vocês.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/141-1
+00:20:07.563 --> 00:20:13.999
+<v Marcelo Vargas>E aí eu espero essa instrução tua de
+quais seriam os principais</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/142-0
+00:20:14.039 --> 00:20:19.461
+<v Marcelo Vargas>pais, quais seriam uma entrega relevante.
+Aí a gente faz uma primeira entrega,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/142-1
+00:20:19.461 --> 00:20:23.167
+<v Marcelo Vargas>cria todas as ADRs,
+os Architecture Decision Records,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/142-2
+00:20:23.167 --> 00:20:28.177
+<v Marcelo Vargas>que aí seriam esses pontos onde a gente
+passa, nós vamos manter no cong,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/142-3
+00:20:28.177 --> 00:20:33.119
+<v Marcelo Vargas>qual infra a gente sobe MCP,
+como que a gente vai fazer pipe de deploy?</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/144-0
+00:20:33.519 --> 00:20:37.033
+<v Marcelo Vargas>De tool,
+como que a gente faz pipe de deploy do</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/144-1
+00:20:37.033 --> 00:20:42.085
+<v Marcelo Vargas>próprio MCP, que a gente deveria,
+como que a gente transforma de uma</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/144-2
+00:20:42.085 --> 00:20:46.185
+<v Marcelo Vargas>maneira fácil?
+Ali a gente deixa tudo escritinho em ADS</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/144-3
+00:20:46.185 --> 00:20:49.919
+<v Marcelo Vargas>para vocês. Nessa proposta,
+ela contemplaria isso.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/145-0
+00:20:50.639 --> 00:20:58.124
+<v Marcelo Vargas>E aí a gente iniciando esse trabalho,
+a gente começa a escrever a proposta para</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/145-1
+00:20:58.124 --> 00:21:02.615
+<v Marcelo Vargas>o restante do projeto,
+mas aí com mais certeza,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/145-2
+00:21:02.615 --> 00:21:07.199
+<v Marcelo Vargas>tendo menos risco e automaticamente
+conseguindo.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/146-0
+00:21:07.679 --> 00:21:11.859
+<v Marcelo Vargas>É fazer uma um trabalho mais justo até
+para vocês, sabe?</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/146-1
+00:21:11.859 --> 00:21:16.552
+<v Marcelo Vargas>Porque num projeto desse tamanho,
+se a gente meter um risco lá,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/146-2
+00:21:16.552 --> 00:21:20.732
+<v Marcelo Vargas>uma margem de qualquer percentual nesse
+meio do caminho,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/146-3
+00:21:20.732 --> 00:21:22.639
+<v Marcelo Vargas>vai virar uma porrada que.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/147-0
+00:21:23.119 --> 00:21:28.434
+<v Marcelo Vargas>Não faz muito sentido, é aí nesse jeito,
+acho que fica muito mais,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/147-1
+00:21:28.434 --> 00:21:32.479
+<v Marcelo Vargas>é muito mais honesto para fazer com vocês,
+tá bom?</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/148-0
+00:21:32.119 --> 00:21:35.359
+<v Adriano Figueiredo de Sa>Quantos dias aí, Marcelo,
+você estima para entregar essa proposta?</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/149-0
+00:21:35.839 --> 00:21:38.485
+<v Marcelo Vargas>Oh, cara,
+semana que vem a gente consegue mandar</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/149-1
+00:21:38.485 --> 00:21:40.159
+<v Marcelo Vargas>para vocês, eu consigo fazer o.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/151-0
+00:21:39.439 --> 00:21:43.343
+<v Adriano Figueiredo de Sa>Sim,
+mas o Marcos enviando aí segunda-feira</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/151-1
+00:21:43.343 --> 00:21:44.319
+<v Adriano Figueiredo de Sa>pela manhã.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/153-0
+00:21:44.639 --> 00:21:47.039
+<v Marcus Vinicius dos Santos Dias>não tem segunda-feira não vou enviar hoje
+ainda</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/155-0
+00:21:45.199 --> 00:21:51.559
+<v Marcelo Vargas>na quarta ou na quinta na quarta ou na
+quinta eu mando para você isso</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/152-0
+00:21:45.359 --> 00:21:45.479
+<v Adriano Figueiredo de Sa>But</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/154-0
+00:21:47.359 --> 00:21:47.759
+<v Adriano Figueiredo de Sa>Boy.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/156-0
+00:21:49.719 --> 00:21:53.344
+<v Adriano Figueiredo de Sa>Quarta, quarta ou quinta? Não, beleza,
+só para alinhar a expectativa aqui,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/156-1
+00:21:53.344 --> 00:21:55.519
+<v Adriano Figueiredo de Sa>porque a diretoria também cobra, né,
+Marcos?</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/159-0
+00:21:56.559 --> 00:21:59.835
+<v Marcelo Vargas>Não, cara, se precisar,
+eu vou tanto fazer alguma,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/159-1
+00:21:59.835 --> 00:22:04.589
+<v Marcelo Vargas>dou uma acelerada nela aqui e mando o
+mais rápido possível aí para vocês,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/159-2
+00:22:04.589 --> 00:22:05.039
+<v Marcelo Vargas>tá bom?</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/158-0
+00:22:05.479 --> 00:22:06.639
+<v Adriano Figueiredo de Sa>Perfeito, combinado.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/157-0
+00:22:05.799 --> 00:22:05.959
+<v Marcus Vinicius dos Santos Dias>Okay.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/160-0
+00:22:07.599 --> 00:22:11.462
+<v Marcelo Vargas>Beleza,
+aí depois acho que vale a pena a gente</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/160-1
+00:22:11.462 --> 00:22:15.079
+<v Marcelo Vargas>fazer.
+Provavelmente eu vou precisar de uma</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/160-2
+00:22:15.079 --> 00:22:21.408
+<v Marcelo Vargas>rodadinha de conversa com a galera mais
+tech para tirar um pouquinho mais de</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/160-3
+00:22:21.408 --> 00:22:22.559
+<v Marcelo Vargas>dúvida. Mas é.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/163-0
+00:22:23.279 --> 00:22:27.854
+<v Marcelo Vargas>mas eu vou te mando por e-mail também
+depois eu vou tentar pegar aqui nesses</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/163-1
+00:22:27.854 --> 00:22:32.726
+<v Marcelo Vargas>itens e mando a gente consegue ver se faz
+assim que até para onerar menos o tempo</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/161-0
+00:22:31.919 --> 00:22:32.559
+<v Marcus Vinicius dos Santos Dias>Eu.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/163-2
+00:22:32.726 --> 00:22:33.439
+<v Marcelo Vargas>da galera né</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/168-0
+00:22:33.839 --> 00:22:36.386
+<v Marcus Vinicius dos Santos Dias>Eu vou te mandar,
+eu vou te mandar no e-mail que eu te</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/162-0
+00:22:34.159 --> 00:22:36.079
+<v Adriano Figueiredo de Sa>Eu até prefiro, Marcelo.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/168-1
+00:22:36.386 --> 00:22:39.536
+<v Marcus Vinicius dos Santos Dias>mandar para com esse escopo,
+eu vou te mandar o e-mail do Henrique,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/168-2
+00:22:39.536 --> 00:22:42.500
+<v Marcus Vinicius dos Santos Dias>que é o nosso tech lead.
+E aí tu pode reportar direto para ele.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/165-0
+00:22:40.479 --> 00:22:40.799
+<v Marcelo Vargas>Yeah.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/166-0
+00:22:42.079 --> 00:22:42.199
+<v Marcelo Vargas>Boa.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/168-3
+00:22:42.500 --> 00:22:44.584
+<v Marcus Vinicius dos Santos Dias>Aí tu só me coloca em copo para ter
+ciência,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/168-4
+00:22:44.584 --> 00:22:46.159
+<v Marcus Vinicius dos Santos Dias>mas pode reportar direto para ele.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/167-0
+00:22:45.119 --> 00:22:47.439
+<v Adriano Figueiredo de Sa>É, facilita a comunicação ali.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/169-0
+00:22:47.959 --> 00:22:52.224
+<v Marcelo Vargas>beleza fechadíssimo que eu acho que o
+mínimo que eu vou precisar ali só para</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/169-1
+00:22:52.224 --> 00:22:56.324
+<v Marcelo Vargas>fechar ela vai ser essa visão e mais ou
+menos de onde viriam cada uma das</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/169-2
+00:22:56.324 --> 00:23:00.201
+<v Marcelo Vargas>informações em um diagrama de
+arquiteturazinha básico né para saber ó</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/169-3
+00:23:00.201 --> 00:23:04.633
+<v Marcelo Vargas>esse daqui tá pelo que eu vi a stack de
+vocês é bastante dotnet também que para</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/169-4
+00:23:04.633 --> 00:23:04.799
+<v Marcelo Vargas>mim</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/170-0
+00:23:05.039 --> 00:23:10.623
+<v Marcelo Vargas>É bem o dia a dia também.
+Aí a gente é a esse daqui vai sair,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/170-1
+00:23:10.623 --> 00:23:16.296
+<v Marcelo Vargas>essa tu vai sair desse determinado que
+está num controle NMVC.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/170-2
+00:23:16.296 --> 00:23:20.799
+<v Marcelo Vargas>Essa outra já está no meu API aqui,
+sairia daqui.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/171-0
+00:23:21.279 --> 00:23:26.107
+<v Marcelo Vargas>Ficaria bem simples a gente fazer uma
+dúvida, última dúvida,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/171-1
+00:23:26.107 --> 00:23:32.518
+<v Marcelo Vargas>vocês tem alguma coisa de anonimização de
+dados hoje por causa de LGPD ou camada</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/171-2
+00:23:32.518 --> 00:23:36.159
+<v Marcelo Vargas>que faz isso já na API ou criptografia
+disso?</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/172-0
+00:23:36.799 --> 00:23:38.799
+<v Marcelo Vargas>É, por exemplo.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/174-0
+00:23:39.999 --> 00:23:46.213
+<v Marcelo Vargas>Se tiver uma das APIs que expõem um
+determinado CPF, por exemplo, esse CPF,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/173-0
+00:23:45.759 --> 00:23:45.799
+<v Marcus Vinicius dos Santos Dias>O.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/174-1
+00:23:46.213 --> 00:23:51.528
+<v Marcelo Vargas>ele já viria com, sei lá,
+2 números e o restante tudo asterisco,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/174-2
+00:23:51.528 --> 00:23:54.799
+<v Marcelo Vargas>ou vem com tudo normal, vem tudo aberto.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/175-0
+00:23:55.279 --> 00:23:57.279
+<v Marcelo Vargas>Como que funciona isso para vocês hoje?</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/176-0
+00:23:58.159 --> 00:23:58.319
+<v Marcus Vinicius dos Santos Dias>Okay.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/177-0
+00:23:59.759 --> 00:24:00.639
+<v Adriano Figueiredo de Sa>Vai falar, Marcos?</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/178-0
+00:24:00.879 --> 00:24:03.220
+<v Marcus Vinicius dos Santos Dias>É,
+eu ia eu ia falar que eu não tenho ideia,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/178-1
+00:24:03.220 --> 00:24:05.509
+<v Marcus Vinicius dos Santos Dias>tá?
+Eu entendo que a gente tem uma proteção</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/178-2
+00:24:05.509 --> 00:24:09.046
+<v Marcus Vinicius dos Santos Dias>por conta do setor de infra,
+mas eu não sei até que nível ou quanto</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/178-3
+00:24:09.046 --> 00:24:11.439
+<v Marcus Vinicius dos Santos Dias>ela está pronta para receber uma API
+externa.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/179-0
+00:24:12.399 --> 00:24:12.719
+<v Marcelo Vargas>Hey.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/180-0
+00:24:12.559 --> 00:24:16.826
+<v Adriano Figueiredo de Sa>Até pouco tempo atrás,
+o pessoal falou que fazia scramble no</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/180-1
+00:24:16.826 --> 00:24:22.423
+<v Adriano Figueiredo de Sa>banco de dados ali, enfim. Mas obviamente,
+a gente formalizando um contrato com</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/180-2
+00:24:22.423 --> 00:24:25.851
+<v Adriano Figueiredo de Sa>vocês ali,
+a gente vai ter cláusulas de LGPD com</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/180-3
+00:24:25.851 --> 00:24:29.839
+<v Adriano Figueiredo de Sa>vocês, enfim,
+até para o processamento desses dados, tá?</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/181-0
+00:24:30.199 --> 00:24:32.399
+<v Marcelo Vargas>Não, com certeza é minha dúvida é mais.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/184-0
+00:24:31.759 --> 00:24:34.492
+<v Marcus Vinicius dos Santos Dias>Não,
+mas a dúvida dele é mais porque assim,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/184-1
+00:24:34.492 --> 00:24:39.276
+<v Marcus Vinicius dos Santos Dias>se a gente envia os dados já tratados,
+você precisaria criar uma camada para</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/184-2
+00:24:39.276 --> 00:24:42.133
+<v Marcus Vinicius dos Santos Dias>tratar. Eu entendo que sim,
+a gente já trata,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/182-0
+00:24:39.759 --> 00:24:40.079
+<v Marcelo Vargas>Yes.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/184-3
+00:24:42.133 --> 00:24:46.420
+<v Marcus Vinicius dos Santos Dias>mas eu não bato esse martelo,
+porque assim, a gente tem essa camada,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/183-0
+00:24:43.079 --> 00:24:43.439
+<v Adriano Figueiredo de Sa>Yeah.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/184-4
+00:24:46.420 --> 00:24:48.159
+<v Marcus Vinicius dos Santos Dias>a gente tem um time só para.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/186-0
+00:24:48.319 --> 00:24:51.286
+<v Marcus Vinicius dos Santos Dias>Para DevOps,
+que faz essa parte de segurança e etc.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/186-1
+00:24:51.286 --> 00:24:54.937
+<v Marcus Vinicius dos Santos Dias>E eles são bem rigorosos,
+tanto que é até chato lidar com eles,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/185-0
+00:24:54.799 --> 00:24:55.519
+<v Adriano Figueiredo de Sa>Realmente.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/186-2
+00:24:54.937 --> 00:24:55.279
+<v Marcus Vinicius dos Santos Dias>então.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/187-0
+00:24:55.199 --> 00:24:56.799
+<v Marcelo Vargas>Sempre era sempre.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/188-0
+00:24:56.479 --> 00:24:58.736
+<v Marcus Vinicius dos Santos Dias>É,
+então eu entendo que a gente tem sim essa</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/188-1
+00:24:58.736 --> 00:25:01.595
+<v Marcus Vinicius dos Santos Dias>camada pronta.
+Eu só não sei o quão pronta ela está para</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/188-2
+00:25:01.595 --> 00:25:02.799
+<v Marcus Vinicius dos Santos Dias>exteriorizar isso, sabe?</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/189-0
+00:25:03.359 --> 00:25:07.430
+<v Marcelo Vargas>Ah, tá bom, beleza.
+Esses caras seria legal, porque assim,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/189-1
+00:25:07.430 --> 00:25:12.675
+<v Marcelo Vargas>um dos grandes problemas que eu tenho
+visto nos últimos projetos de MCP tem</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/189-2
+00:25:12.675 --> 00:25:17.919
+<v Marcelo Vargas>sido justamente qual o nível de controle
+de acesso a dados que a gente tem.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/190-0
+00:25:18.639 --> 00:25:21.920
+<v Marcelo Vargas>Então é times que estão um pouco mais
+maduros,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/190-1
+00:25:21.920 --> 00:25:25.271
+<v Marcelo Vargas>estão sofrendo muito mais para lidar com
+o MCP,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/190-2
+00:25:25.271 --> 00:25:30.158
+<v Marcelo Vargas>inclusive é porque você vai pedir um
+cliente, um determinado cliente,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/190-3
+00:25:30.158 --> 00:25:33.439
+<v Marcelo Vargas>mas várias vezes o dado dele está
+anonimizado.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/192-0
+00:25:34.719 --> 00:25:38.340
+<v Marcelo Vargas>Então,
+como que está ou quais os contratos que</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/192-1
+00:25:38.340 --> 00:25:43.040
+<v Marcelo Vargas>eu tenho para o CPF tal, tal, tal?
+Só que o CPF, na verdade,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/192-2
+00:25:43.040 --> 00:25:49.282
+<v Marcelo Vargas>ele está anonimizado na hora que retorna,
+e aí o LLM não consegue entender essas</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/192-3
+00:25:49.282 --> 00:25:51.439
+<v Marcelo Vargas>informações no meio do papo.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/193-0
+00:25:51.919 --> 00:25:55.988
+<v Marcelo Vargas>E aí precisa de uma camada extra nesse
+MCP. Isso, cara,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/191-0
+00:25:52.079 --> 00:25:52.439
+<v Marcus Vinicius dos Santos Dias>Okay.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/193-1
+00:25:55.988 --> 00:26:01.146
+<v Marcelo Vargas>isso é bucha que eu não achei até hoje
+uma maneira bonita de resolver,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/193-2
+00:26:01.146 --> 00:26:05.361
+<v Marcelo Vargas>padronizada ali.
+Então era mais para saber se a gente vai</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/193-3
+00:26:05.361 --> 00:26:06.959
+<v Marcelo Vargas>esbarrar nisso ou não.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/194-0
+00:26:07.279 --> 00:26:11.615
+<v Marcelo Vargas>Mas depois, se quiser também,
+a gente pode puxar ou se quiser colocar</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/194-1
+00:26:11.615 --> 00:26:15.209
+<v Marcelo Vargas>um deles no e-mail ali para eles
+explicarem para a gente,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/194-2
+00:26:15.209 --> 00:26:19.669
+<v Marcelo Vargas>principalmente aqueles casos para o
+cliente, eu imagino que você tenha,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/194-3
+00:26:19.669 --> 00:26:23.510
+<v Marcelo Vargas>então imagina assim,
+a gente retornou uma camada com, sei lá,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/194-4
+00:26:23.510 --> 00:26:24.439
+<v Marcelo Vargas>50 informações.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/196-0
+00:26:24.639 --> 00:26:30.727
+<v Marcelo Vargas>do MCP para a memória do LLM.
+Se o cara tenta interagir com esses dados,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/196-1
+00:26:30.727 --> 00:26:36.816
+<v Marcelo Vargas>mas os dados estão anonimizados,
+a experiência de quem está interagindo,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/196-2
+00:26:36.816 --> 00:26:40.319
+<v Marcelo Vargas>quem está utilizando o LLM, seria péssimo.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/198-0
+00:26:40.959 --> 00:26:45.157
+<v Marcelo Vargas>Porque o dado está lá e se eu tiro isso
+na camada de API,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/195-0
+00:26:41.159 --> 00:26:41.279
+<v Marcus Vinicius dos Santos Dias>Yeah.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/197-0
+00:26:43.919 --> 00:26:45.159
+<v Marcus Vinicius dos Santos Dias>Yes, in which was dance.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/198-1
+00:26:45.157 --> 00:26:50.007
+<v Marcelo Vargas>eu jogo fora boa parte do ótimo serviço
+que a galera fez lá atrás.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/198-2
+00:26:50.007 --> 00:26:54.639
+<v Marcelo Vargas>Então é uma briga grande que inclusive o
+LGPD hoje não tem uma.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/199-0
+00:26:55.839 --> 00:27:00.639
+<v Marcelo Vargas>Não tem padrão para isso que eu não sei
+nem falar como que ficaria, então.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/200-0
+00:27:02.319 --> 00:27:03.759
+<v Marcelo Vargas>Mas aí, se vocês puder me ajudar?</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/201-0
+00:27:02.479 --> 00:27:06.479
+<v Marcus Vinicius dos Santos Dias>É uma dúvida, é uma dúvida,
+porque a gente tem, é.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/202-0
+00:27:07.759 --> 00:27:12.220
+<v Marcus Vinicius dos Santos Dias>Outros serviços, não é?
+Então tem um produto que, por exemplo,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/202-1
+00:27:12.220 --> 00:27:12.999
+<v Marcus Vinicius dos Santos Dias>você usa o.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/204-0
+00:27:14.079 --> 00:27:19.005
+<v Marcus Vinicius dos Santos Dias>CPE, parte do log, se eu não me engano,
+ou ir começar a usar, enfim. Então,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/204-1
+00:27:19.005 --> 00:27:22.764
+<v Marcus Vinicius dos Santos Dias>não sei te responder de fato,
+se a gente tem, se não tem,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/204-2
+00:27:22.764 --> 00:27:26.977
+<v Marcus Vinicius dos Santos Dias>ou como isso está tratado para
+exteriorizar. Mas eu coloco isso,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/203-0
+00:27:26.799 --> 00:27:27.159
+<v Marcelo Vargas>Believe.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/204-3
+00:27:26.977 --> 00:27:30.217
+<v Marcus Vinicius dos Santos Dias>a dúvida,
+levanto lá como pauta para o pessoal de</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/204-4
+00:27:30.217 --> 00:27:31.319
+<v Marcus Vinicius dos Santos Dias>DevOps responder.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/205-0
+00:27:31.839 --> 00:27:36.544
+<v Marcelo Vargas>Beleza, fechado. Se tiver para dentro,
+fica mais simples. Se tiver para fora,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/205-1
+00:27:36.544 --> 00:27:41.309
+<v Marcelo Vargas>também a gente vai precisar de uma boa
+ajuda aí para pensar numa solução e até</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/205-2
+00:27:41.309 --> 00:27:45.833
+<v Marcelo Vargas>como que a gente interage com ele.
+Mas fechado, beleza. Obrigadão, Marcos.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/205-3
+00:27:45.833 --> 00:27:46.919
+<v Marcelo Vargas>Obrigado, Adriano.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/206-0
+00:27:48.479 --> 00:27:49.519
+<v Adriano Figueiredo de Sa>I got that.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/207-0
+00:27:48.559 --> 00:27:50.319
+<v Marcus Vinicius dos Santos Dias>Fechou, a gente vai se falando.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/208-0
+00:27:51.519 --> 00:27:51.639
+<v Flaviane>Yeah.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/209-0
+00:27:51.719 --> 00:27:53.079
+<v Marcelo Vargas>Você está bom fim de semana?</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/210-0
+00:27:51.719 --> 00:27:56.099
+<v Anderson Lopes>Oh, compartilhei aqui os e-mails, tá?
+O preço do Marcelo, da Flaviane,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/210-1
+00:27:56.099 --> 00:28:00.664
+<v Anderson Lopes>o meu e-mail. E aí, qual que é, Adriano?
+Se precisar de algum contato aí,</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/210-2
+00:28:00.664 --> 00:28:04.119
+<v Anderson Lopes>tudo por parte do Marcos com o Vargas,
+eu posso passar.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/217-0
+00:28:04.919 --> 00:28:09.005
+<v Adriano Figueiredo de Sa>Combinado. Deixou. Obrigado, pessoal.
+Valeu, gente. Tchau, tchau.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/211-0
+00:28:05.919 --> 00:28:08.439
+<v Anderson Lopes>Abonage, I got more final semant.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/215-0
+00:28:08.199 --> 00:28:10.199
+<v Marcus Vinicius dos Santos Dias>Valeu pessoal, tchau.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/217-1
+00:28:09.005 --> 00:28:10.119
+<v Adriano Figueiredo de Sa>Bom fim de semana.</v>
+
+6d1973da-a4d3-4c50-9479-5f223e552d55/218-0
+00:28:10.199 --> 00:28:11.319
+<v Anderson Lopes>Bye. Tchau.</v>

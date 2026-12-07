@@ -1,0 +1,47 @@
+%% Mereo · UML de sequência: chamada de tool com delegação e troca de token
+%% v1 · 06/12/2026 · Arquiteto de Soluções (Quartzo)
+%% Regra central: nenhum token passa adiante sem troca. Cada salto recebe um token com o público (aud) dele.
+sequenceDiagram
+  autonumber
+  actor P as Pessoa
+  participant MIA as MIA (agente)
+  participant KC as Keycloak
+  participant GW as MCP Gateway (agentgateway)
+  participant MCP as Servidor MCP (.NET)
+  participant API as API pública (Pacote A/B)
+
+  P->>MIA: "Quais metas da minha equipe estão atrasadas?"
+  Note over MIA,KC: Login da pessoa já feito (SSO da plataforma,<br/>código de autorização + PKCE)
+  MIA->>KC: pede token para o recurso MCP (resource = https://mcp.mereo/...)
+  KC-->>MIA: token T1 · aud=mcp · sub=pessoa · azp=mia · tenant=cliente-x · scope=metas:read
+  MIA->>GW: tools/call metas_atrasadas_da_equipe · Bearer T1
+  GW->>GW: valida assinatura, emissor, validade e aud=mcp
+  GW->>GW: regra da tool (CEL): scope contém metas:read?
+  alt sem permissão
+    GW-->>MIA: 403 · erro com código estável (nada é chamado)
+  end
+  GW->>KC: troca de token (RFC 8693) · subject_token=T1 · audience=api-publica
+  KC-->>GW: token T2 · aud=api-publica · sub=pessoa · act={client_id: mia} · tenant=cliente-x · validade curta
+  GW->>MCP: tools/call · Bearer T2 (T1 nunca chega ao servidor MCP)
+  MCP->>MCP: cliente = claim tenant de T2 (nunca argumento da tool)
+  MCP->>API: GET /api/v1/metas?equipe=... · Bearer T2 · traceparent
+  API->>API: valida aud=api-publica · papel da pessoa · cliente · linha
+  API-->>MCP: 200 · dados na norma (envelope, paginação)
+  MCP->>MCP: mascara dado pessoal conforme ADR-09 · resposta enxuta para o modelo
+  MCP-->>GW: resultado da tool
+  GW-->>MIA: resultado
+  Note over GW,API: Auditoria: quem pediu (sub) · quem agiu (act) · tool · cliente · resultado · duração<br/>sem argumentos nem respostas (LGPD), salvo decisão da Mereo
+
+  rect rgb(253, 235, 217)
+  Note over P,API: Tool de escrita (no máximo 1 na Etapa 1, reversível)
+  MIA->>GW: tools/call reabrir_atividade · Bearer T1 (scope atividades:write)
+  GW->>KC: troca de token · audience=api-publica
+  KC-->>GW: T2'
+  GW->>MCP: tools/call · Bearer T2'
+  MCP-->>MIA: pedido de confirmação (elicitation): "Reabrir a atividade X?"
+  MIA->>P: mostra a confirmação
+  P-->>MIA: confirma
+  MIA-->>MCP: confirmação
+  MCP->>API: POST /api/v1/atividades/X/reabrir · Idempotency-Key · Bearer T2'
+  API-->>MCP: 200 (ou o mesmo resultado se repetido)
+  end

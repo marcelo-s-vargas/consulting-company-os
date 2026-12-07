@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Mereo · Proposta técnica · One page</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+.lb{font-family:'JetBrains Mono',monospace;font-weight:500;font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+.t{font-size:12px;line-height:1.45;color:#10131A;margin:0}
+.m{font-size:12px;line-height:1.45;color:#5B6270;margin:0}
+.ly{display:grid;grid-template-columns:112px 1fr;gap:10px;align-items:center}
+.ch{border:1px solid #CDD1DA;border-radius:6px;padding:6px 10px;font-size:12px;font-weight:600;background:#FFFFFF;line-height:1.35}
+.ad{display:flex;gap:8px;align-items:baseline;padding:6px 10px;border:1px solid #E6E8EE;border-radius:6px}
+a{color:#4B33C8;text-decoration:none}a:hover{color:#251A6B}
+</style>
+</helmet>
+<div style="width:794px;height:1123px;box-sizing:border-box;padding:40px 52px 32px;display:flex;flex-direction:column;gap:12px;font-family:Manrope,Inter,Arial,sans-serif;color:#10131A;background:#FFFFFF">
+
+<div style="display:flex;justify-content:space-between;align-items:center">
+<img src="/_blob/3b320c8ff5d56e6e757eb36bfd72447a" alt="Quartzo" style="height:24px;width:auto">
+<span class="lb" style="color:#4B33C8">Proposta técnica · Mereo · Dezembro de 2026</span>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:8px">
+<span class="lb" style="color:#5B6270">API pública e camada de agentes</span>
+<h1 style="margin:0;font-size:27px;line-height:1.15;font-weight:700;letter-spacing:-0.022em;text-wrap:balance">Decidir primeiro, escalar depois: padrões e primeiras tools para a MIA</h1>
+<p class="m" style="font-size:13px">Em vez de cotar todas as ondas no escuro, a Etapa 1 decide a arquitetura com a Mereo e prova cada decisão em produção, com a MIA usando tools reais.</p>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">
+<div style="background:#10131A;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;color:#F5F6F8"><span class="lb" style="color:#A99BFF">Etapa 1 · escopo fechado</span><strong style="font-size:14px">Padrões e MIA</strong><span style="font-size:12px;line-height:1.4;color:#9BA1AE">ADRs, fundação mínima e tools em produção</span></div>
+<div style="background:#F5F6F8;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px"><span class="lb" style="color:#4B33C8">Etapa 2 · com as ADRs</span><strong style="font-size:14px">Ondas com API pronta</strong><span class="m">Onda 1 completa, OKR, Dashboards, MCP aos clientes</span></div>
+<div style="background:#F5F6F8;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px"><span class="lb" style="color:#5B6270">Etapa 3 · após validação</span><strong style="font-size:14px">Ondas complexas</strong><span class="m">Sucessão, Remuneração variável, Carga em lote</span></div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:8px">
+<span class="lb" style="color:#4B33C8">01 · Arquitetura proposta</span>
+<div style="display:flex;flex-direction:column;gap:6px;background:#F5F6F8;border-radius:12px;padding:12px">
+<div class="ly"><span class="lb" style="color:#5B6270">Consumidores</span><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px"><span class="ch">MIA, agente interno da Mereo</span><span class="ch">Claude, ChatGPT e outros agentes</span></div></div>
+<div class="ly"><span class="lb" style="color:#4B33C8">Camada de agentes</span><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px"><span class="ch" style="border-color:#7B61FF">Catálogo de tools</span><span class="ch" style="border-color:#7B61FF">Servidor MCP</span><span class="ch" style="border-color:#7B61FF">Uso, erros e tokens</span></div></div>
+<div class="ly"><span class="lb" style="color:#4B33C8">Acesso</span><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px"><span class="ch">Keycloak: em nome da pessoa</span><span class="ch">Gateway: Kong ou alternativa</span></div></div>
+<div class="ly"><span class="lb" style="color:#5B6270">APIs</span><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px"><span class="ch">API pronta, na norma</span><span class="ch">Fachada sobre WCF</span><span class="ch" style="border-style:dashed;font-weight:500">Tela MVC (opcional)</span></div></div>
+<div class="ly"><span class="lb" style="color:#5B6270">Plataforma</span><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px"><span class="ch" style="background:#E6E8EE;border-color:#E6E8EE">Um ambiente e um banco por cliente</span><span class="ch" style="background:#E6E8EE;border-color:#E6E8EE">Nuvem agnóstica: GCP, OCI e AWS</span></div></div>
+</div>
+<p class="m" style="font-size:11px">Nenhuma tool acessa banco ou serviço interno: todas passam pela API pública, com a permissão de quem está usando.</p>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px">
+<div style="display:flex;flex-direction:column;gap:6px">
+<span class="lb" style="color:#4B33C8">02 · Por que fatiar assim</span>
+<p class="t"><strong>Gateway em aberto.</strong> O Kong está em planejamento e a versão aberta parou na 3.9.</p>
+<p class="t"><strong>Nuvem em transição.</strong> GCP hoje, OCI a partir de março: a base nasce agnóstica.</p>
+<p class="t"><strong>Autorização sem mapa.</strong> Só 3 de 261 endpoints a declaram hoje.</p>
+<p class="t"><strong>Custo de tokens.</strong> Tools, MCP ou os dois decididos com medição.</p>
+<p class="t"><strong>Preço justo.</strong> Etapas seguintes estimadas sobre decisões, não sobre suposições.</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:6px">
+<span class="lb" style="color:#1F9D6B">03 · O que a Mereo recebe na Etapa 1</span>
+<p class="t">• MIA com 5 a 9 tools em produção</p>
+<p class="t">• Servidor MCP pronto para abrir aos clientes</p>
+<p class="t">• Acesso em nome da pessoa e isolamento por cliente</p>
+<p class="t">• Gateway definido e de pé</p>
+<p class="t">• Painéis de uso, erro e custo de tokens por tool</p>
+<p class="t">• Medição: tool nativa × MCP × modo código</p>
+<p class="t">• Demonstração com Claude e ChatGPT</p>
+<p class="t">• Plano da Etapa 2 com estimativa mais estreita</p>
+</div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:8px">
+<span class="lb" style="color:#4B33C8">04 · As 9 decisões registradas (ADRs)</span>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px">
+<div class="ad"><span class="lb" style="color:#4B33C8">01</span><span class="t">Autenticação</span></div>
+<div class="ad"><span class="lb" style="color:#4B33C8">02</span><span class="t">Gateway de API</span></div>
+<div class="ad"><span class="lb" style="color:#4B33C8">03</span><span class="t">Hospedagem e topologia</span></div>
+<div class="ad"><span class="lb" style="color:#4B33C8">04</span><span class="t">Esteira de publicação</span></div>
+<div class="ad"><span class="lb" style="color:#4B33C8">05</span><span class="t">Tools, MCP ou os dois</span></div>
+<div class="ad"><span class="lb" style="color:#4B33C8">06</span><span class="t">Norma de contrato</span></div>
+<div class="ad"><span class="lb" style="color:#4B33C8">07</span><span class="t">Fachada sobre legado</span></div>
+<div class="ad"><span class="lb" style="color:#4B33C8">08</span><span class="t">Observabilidade e auditoria</span></div>
+<div class="ad"><span class="lb" style="color:#4B33C8">09</span><span class="t">Dados pessoais (LGPD)</span></div>
+</div>
+</div>
+
+<div style="margin-top:auto;display:flex;flex-direction:column;gap:8px;padding-top:12px;border-top:1px solid #CDD1DA">
+<span class="lb" style="color:#5B6270">O mercado de RH já conecta IA à plataforma</span>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px">
+<p class="m" style="font-size:11px"><a href="https://www.baguete.com.br/noticias/senior-conecta-rh-com-ias">Senior</a> · MCP no HCM com ChatGPT, Claude e Copilot (2026)</p>
+<p class="m" style="font-size:11px"><a href="https://thenewstack.io/workday-headless-mcp-agents/">Workday</a> · servidor MCP disponível desde outubro de 2026</p>
+<p class="m" style="font-size:11px"><a href="https://www.hibob.com/?p=916898">HiBob</a> · primeira grande plataforma de RH com MCP</p>
+</div>
+<div style="display:flex;justify-content:space-between;padding-top:6px"><span class="lb" style="color:#5B6270">Quartzo · Tecnologia sob medida</span><span class="lb" style="color:#5B6270">quartzo.tec.br · 01</span></div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":794,"height":1123}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

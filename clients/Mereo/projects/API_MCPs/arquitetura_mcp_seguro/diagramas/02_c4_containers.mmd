@@ -1,0 +1,51 @@
+%% Mereo · Camada segura de tools e MCP · C4 nível 2 (Contêineres)
+%% v1 · 06/12/2026 · Arquiteto de Soluções (Quartzo)
+%% Roxo = novo nesta proposta · azul = existente na Mereo · cinza = externo · tracejado = Etapa 2 ou opcional
+flowchart LR
+  MIA["🤖 MIA<br/><i>[agente interno]</i>"]
+  AGC["🤖 Agentes dos clientes<br/><i>[Etapa 2]</i>"]
+
+  subgraph CAMADA["Camada segura de tools e MCP"]
+    direction TB
+    GW["MCP Gateway<br/><i>[Contêiner · agentgateway]</i><br/>• servidor de recurso OAuth (RFC 9728)<br/>• valida aud = mcp<br/>• regra por tool lendo o token (CEL)<br/>• troca de token no Keycloak (RFC 8693)<br/>• limite de uso, telemetria"]
+    MCPS["Servidor MCP Mereo<br/><i>[Contêiner · .NET 8 + SDK oficial MCP C# v2]</i><br/>• tools geradas no CI a partir de OpenAPI + x-mcp<br/>• cliente sai só do token<br/>• confirmação da pessoa antes de escrever<br/>• chave de idempotência<br/>• máscara de dado pessoal na resposta<br/>• sem estado (spec 2026-07-28)"]
+    REG["Catálogo de tools aprovadas<br/><i>[Contêiner · ToolHive Registry ou registro MCP · opcional]</i><br/>versão fixada, descrição revisada"]
+  end
+
+  subgraph IDENT["Identidade"]
+    KC["Keycloak<br/><i>[Contêiner · existente, versão a confirmar]</i><br/>clients: mia, mcp-gateway, api-publica<br/>troca de token padrão · CIMD (experimental)"]
+  end
+
+  subgraph APIS["API pública /api/v1"]
+    direction TB
+    APIGW["Gateway de API<br/><i>[ADR-02 · mesmo agentgateway ou Kong]</i><br/>valida aud = api-publica"]
+    PA["Pacote A · API pronta<br/><i>[.NET 8 · mbo-backend ou competences-backend]</i><br/>+ middleware de autorização<br/>(papel + cliente + linha)"]
+    PB["Pacote B · fachada REST<br/><i>[.NET 8 · nova]</i><br/>sobre 1 serviço WCF, só leitura"]
+  end
+
+  WCF["Serviço WCF<br/><i>[monólito MereoGR]</i>"]
+  DB[("Banco do cliente")]
+  OTEL["Coletor OpenTelemetry<br/>→ stack da Mereo"]
+
+  MIA -->|"tools/call · Bearer aud=mcp"| GW
+  AGC -.->|"tools/call · OAuth + CIMD"| GW
+  GW -->|"valida e troca token"| KC
+  GW -->|"token aud=api-publica<br/>sub=pessoa · act=mia"| MCPS
+  MCPS -.->|"lista de tools permitidas"| REG
+  MCPS -->|"HTTPS + Idempotency-Key"| APIGW
+  APIGW -.->|"JWKS"| KC
+  APIGW --> PA
+  APIGW --> PB
+  PB --> WCF
+  PA --> DB
+  WCF --> DB
+  GW -.-> OTEL
+  MCPS -.-> OTEL
+  APIGW -.-> OTEL
+
+  classDef novo fill:#F1E9FA,stroke:#7A4BB5,color:#2E1A47
+  classDef exist fill:#E8EEF9,stroke:#3B5BA9,color:#1B2A4A
+  classDef ext fill:#F2F2F2,stroke:#888,color:#333
+  class GW,MCPS,REG,PB,APIGW novo
+  class KC,PA,WCF,DB,OTEL exist
+  class MIA,AGC ext

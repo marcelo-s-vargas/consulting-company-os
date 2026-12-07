@@ -1,0 +1,45 @@
+%% Mereo · C4 de implantação (Deployment) · alvo: Kubernetes agnóstico de nuvem
+%% v1 · 06/12/2026 · Arquiteto de Soluções (Quartzo)
+%% Etapa 1 pode rodar em GCP (Cloud Run ou GKE pequeno); a partir de mar/2027, OCI (OKE). Mesmo chart Helm.
+flowchart TB
+  subgraph NUVEM["Nuvem · GCP hoje → OCI (OKE) a partir de mar/2027"]
+    subgraph K8S["Cluster Kubernetes"]
+      subgraph NSCOMUM["namespace: mcp-plataforma"]
+        GW["agentgateway<br/><i>Deployment · 2+ réplicas · Gateway API</i>"]
+        OP["Operador ToolHive<br/><i>gerencia recursos MCPServer</i>"]
+        REG["Catálogo de tools<br/><i>ToolHive Registry · opcional</i>"]
+        OTEL["Coletor OpenTelemetry"]
+      end
+      subgraph NSA["namespace: cliente-a"]
+        MA["MCPServer cliente-a<br/><i>imagem assinada · sem estado · HPA</i>"]
+      end
+      subgraph NSB["namespace: cliente-b"]
+        MB["MCPServer cliente-b"]
+      end
+    end
+    KC["Keycloak<br/><i>existente</i>"]
+  end
+
+  subgraph AMB["Ambientes single-tenant da Mereo"]
+    APIA["API + banco · cliente A"]
+    APIB["API + banco · cliente B"]
+  end
+
+  CI["Esteira CI/CD<br/>(Azure DevOps ou GitHub, a confirmar)"]
+
+  GW -->|"roteia pelo claim tenant"| MA
+  GW -->|"roteia pelo claim tenant"| MB
+  GW --> KC
+  OP -. "cria e atualiza" .-> MA
+  OP -. "cria e atualiza" .-> MB
+  MA --> APIA
+  MB --> APIB
+  CI -->|"helm upgrade · imagem assinada"| OP
+  CI --> REG
+  MA -.-> OTEL
+  GW -.-> OTEL
+
+  classDef novo fill:#F1E9FA,stroke:#7A4BB5,color:#2E1A47
+  classDef exist fill:#E8EEF9,stroke:#3B5BA9,color:#1B2A4A
+  class GW,OP,REG,MA,MB,OTEL novo
+  class KC,APIA,APIB,CI exist

@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Fluxo de desenvolvimento Quartzo</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --onix:#10131A; --onix7:#1F2533; --fume:#5B6270; --fume4:#9BA1AE; --linha:#CDD1DA; --nevoa:#E6E8EE;
+    --quartzo:#F5F6F8; --branco:#FFFFFF; --am:#7B61FF; --am2:#CBC1FF; --am1:#E5DFFF; --am7:#4B33C8; --am50:#F3F0FF;
+    --citrino:#F4B740;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{width:1920px;height:1104px;background:var(--quartzo);color:var(--onix);font-family:Manrope,Inter,Arial,sans-serif;padding:44px 48px}
+  .mono{font-family:"JetBrains Mono",monospace;font-weight:500;text-transform:uppercase;letter-spacing:.14em}
+  header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:26px}
+  header .lbl{font-size:13px;color:var(--fume)}
+  header h1{font-size:40px;font-weight:700;letter-spacing:-.022em;line-height:1.1;margin-top:6px}
+  header p{font-size:17px;color:var(--fume);margin-top:6px}
+  header .right{text-align:right;font-size:12px;color:var(--fume);line-height:1.9}
+  .tag{display:inline-block;font-family:"JetBrains Mono",monospace;font-weight:500;font-size:10.5px;letter-spacing:.08em;padding:1px 6px;border-radius:4px;vertical-align:1px}
+  .tA{background:var(--onix);color:#fff}
+  .tP{border:1px dashed var(--am7);color:var(--am7)}
+  .tR{background:var(--nevoa);color:var(--onix)}
+  .tAp{background:var(--am1);color:var(--am7)}
+
+  .grid{display:grid;grid-template-columns:150px repeat(5,1fr);column-gap:14px;row-gap:10px}
+  .phase{position:relative;background:var(--onix);color:#fff;border-radius:10px;padding:14px 16px 13px}
+  .phase .n{font-size:12px;color:var(--am2)}
+  .phase h2{font-size:24px;font-weight:700;letter-spacing:-.01em;margin-top:2px}
+  .phase .s{font-size:13px;color:var(--fume4);margin-top:2px}
+  .phase:not(:last-child)::after{content:"";position:absolute;right:-13px;top:50%;transform:translateY(-50%);border:7px solid transparent;border-left:9px solid var(--onix);z-index:2}
+
+  .gates{grid-column:2 / span 5;display:grid;grid-template-columns:repeat(5,1fr);column-gap:14px;margin:-2px 0 2px}
+  .gate{position:relative;height:30px}
+  .gate span{position:absolute;right:-7px;transform:translateX(50%);top:4px;white-space:nowrap;font-size:11.5px;font-weight:600;color:var(--am7);background:var(--am50);border:1px solid var(--am2);border-radius:999px;padding:3px 10px}
+  .gate span::before{content:"◆ ";color:var(--am)}
+
+  .rowlbl{display:flex;flex-direction:column;justify-content:center;padding-right:6px;border-right:2px solid var(--onix)}
+  .rowlbl b{font-family:"JetBrains Mono",monospace;font-weight:500;font-size:13px;letter-spacing:.14em}
+  .rowlbl i{font-style:normal;font-size:12px;color:var(--fume);margin-top:4px;line-height:1.35}
+  .cell{background:var(--branco);border:1px solid var(--linha);border-radius:10px;padding:12px 14px}
+  .cell ul{list-style:none}
+  .cell li{font-size:13.5px;line-height:1.38;padding:3px 0 3px 12px;position:relative}
+  .cell li::before{content:"";position:absolute;left:0;top:10px;width:5px;height:5px;border-radius:1px;background:var(--fume4)}
+  .cell code{font-family:"JetBrains Mono",monospace;font-size:12px;background:var(--quartzo);border:1px solid var(--nevoa);padding:0 4px;border-radius:3px}
+  .loopnote{grid-column:4 / span 2;margin-top:-6px;text-align:center;font-size:12px;color:var(--am7);font-weight:600}
+
+  .bottom{display:grid;grid-template-columns:1.55fr 1fr;gap:16px;margin-top:22px}
+  .box{background:var(--branco);border:1px solid var(--linha);border-radius:12px;padding:16px 18px}
+  .box h3{font-size:13px;margin-bottom:12px}
+  .cycle{display:flex;align-items:stretch;gap:0}
+  .step{flex:1;background:var(--quartzo);border:1px solid var(--nevoa);border-radius:9px;padding:10px 12px;position:relative}
+  .step + .step{margin-left:26px}
+  .step + .step::before{content:"→";position:absolute;left:-21px;top:50%;transform:translateY(-50%);color:var(--am);font-weight:800;font-size:18px}
+  .step b{font-size:15px;display:block}
+  .step .w{font-size:11px;color:var(--fume)}
+  .step p{font-size:12.5px;line-height:1.38;margin-top:4px;color:var(--onix7)}
+  .back{margin-top:10px;font-size:12.5px;color:var(--am7);font-weight:600;text-align:center;border-top:1px dashed var(--am2);padding-top:8px}
+  .roles{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px}
+  .roles div{font-size:12.5px;line-height:1.35}
+  .roles b{font-weight:700}
+  .legend{margin-top:10px;padding-top:9px;border-top:1px solid var(--nevoa);font-size:12px;color:var(--fume);display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="lbl mono">Padrão Quartzo · Fluxo de desenvolvimento · v1</div>
+    <h1>Do problema à solução em produção</h1>
+    <p>As cinco fases do Método Quartzo, com os artefatos, os responsáveis, os ritos e as ferramentas de cada uma.</p>
+  </div>
+  <div class="right mono">06/12/2026<br>standards/implementacao/<br>Piloto: LifeLink · ADA+</div>
+</header>
+
+<div class="grid">
+  <div></div>
+  <div class="phase"><div class="n mono">01</div><h2>Entender</h2><div class="s">o processo e o problema</div></div>
+  <div class="phase"><div class="n mono">02</div><h2>Lapidar</h2><div class="s">escopo, riscos e preço fechados</div></div>
+  <div class="phase"><div class="n mono">03</div><h2>Construir</h2><div class="s">FDEs junto do time do cliente</div></div>
+  <div class="phase"><div class="n mono">04</div><h2>Verificar</h2><div class="s">testes, segurança e revisão humana</div></div>
+  <div class="phase"><div class="n mono">05</div><h2>Entregar</h2><div class="s">e acompanhar, com relatório aberto</div></div>
+
+  <div></div>
+  <div class="gates">
+    <div class="gate"><span>Perguntas críticas respondidas</span></div>
+    <div class="gate"><span>Proposta aceita · spec aprovada</span></div>
+    <div class="gate"><span>PR com verificação · ciclo por PR ↺</span></div>
+    <div class="gate"><span>Homologação aceita</span></div>
+    <div class="gate"></div>
+  </div>
+
+  <!-- ARTEFATOS -->
+  <div class="rowlbl"><b>ARTEFATOS</b><i>o que fica registrado no repositório</i></div>
+  <div class="cell"><ul>
+    <li>Transcrições em <code>meetings/</code></li>
+    <li>Briefing e inventário do protótipo</li>
+    <li><code>perguntas_e_riscos.md</code></li>
+    <li>Diagramas C4 e de stakeholders</li>
+  </ul></div>
+  <div class="cell"><ul>
+    <li><code>analise_estimativa_vN.md</code> pela régua</li>
+    <li>Estimativa fatiada (interna, reserva separada)</li>
+    <li><code>proposta_vN.md</code> + one page</li>
+    <li>Threat model e ADRs iniciais</li>
+  </ul></div>
+  <div class="cell"><ul>
+    <li><code>AGENTS.md</code> do repositório (kit)</li>
+    <li>Specs em <code>docs/specs/</code> <span class="tag tP">PILOTO</span></li>
+    <li>ADRs em <code>docs/adr/</code></li>
+    <li>PR com template: risco e como verificar</li>
+  </ul></div>
+  <div class="cell"><ul>
+    <li>CI verde: lint, arquitetura, segredos, mutation</li>
+    <li>Achados do Code Review por severidade</li>
+    <li>Política <code>.claude/approvals.yml</code> <span class="tag tA">A</span></li>
+    <li>Relatório de homologação</li>
+  </ul></div>
+  <div class="cell"><ul>
+    <li>Relatório de entrega ao cliente</li>
+    <li>Horas reais por item na régua</li>
+    <li>Retro → mudanças no <code>AGENTS.md</code> e nas skills</li>
+    <li><code>ARTEFATO.md</code> e exportações</li>
+  </ul></div>
+
+  <!-- RESPONSÁVEIS -->
+  <div class="rowlbl"><b>PAPÉIS</b><i><span class="tag tR">R</span> responsável<br><span class="tag tAp">A</span> aprova</i></div>
+  <div class="cell"><ul>
+    <li><span class="tag tR">R</span> Tech lead e Comercial</li>
+    <li>Agente sintetiza reuniões e protótipo</li>
+    <li>Cliente libera acessos e responde</li>
+  </ul></div>
+  <div class="cell"><ul>
+    <li><span class="tag tR">R</span> Tech lead pontua pela régua</li>
+    <li><span class="tag tAp">A</span> Marcelo: preço e escopo</li>
+    <li><span class="tag tAp">A</span> Cliente: proposta</li>
+  </ul></div>
+  <div class="cell"><ul>
+    <li><span class="tag tR">R</span> Dev FDE com agente gerador</li>
+    <li>Champion mantém o <code>AGENTS.md</code></li>
+    <li><span class="tag tAp">A</span> Tech lead: spec de cada módulo</li>
+  </ul></div>
+  <div class="cell"><ul>
+    <li><span class="tag tR">R</span> Revisores: 2 humanos no alto risco</li>
+    <li>QA e agentes avaliador e revisor</li>
+    <li><span class="tag tAp">A</span> Cliente: homologação</li>
+  </ul></div>
+  <div class="cell"><ul>
+    <li><span class="tag tR">R</span> Tech lead</li>
+    <li><span class="tag tAp">A</span> Marcelo: régua e padrão</li>
+    <li>Cliente recebe o relatório</li>
+  </ul></div>
+
+  <!-- RITOS -->
+  <div class="rowlbl"><b>RITOS</b><i>encontros e portões</i></div>
+  <div class="cell"><ul>
+    <li>Reunião de discovery com o cliente</li>
+    <li>Grilling: agente entrevista o time <span class="tag tP">PILOTO</span></li>
+  </ul></div>
+  <div class="cell"><ul>
+    <li>Revisão interna da pontuação</li>
+    <li>Workshop com o cliente</li>
+    <li>Aprovação da proposta</li>
+  </ul></div>
+  <div class="cell"><ul>
+    <li>Kickoff técnico: kit e threat model</li>
+    <li>Daily de 15 min</li>
+    <li>Portão de aprovação da spec</li>
+  </ul></div>
+  <div class="cell"><ul>
+    <li>Revisão de PR proporcional ao risco</li>
+    <li>Demo semanal ao cliente</li>
+    <li>Homologação assistida</li>
+  </ul></div>
+  <div class="cell"><ul>
+    <li>Retro de 30 min por fase</li>
+    <li>Registro de calibração da régua</li>
+    <li>Acompanhamento da 1ª semana</li>
+  </ul></div>
+
+  <!-- FERRAMENTAS -->
+  <div class="rowlbl"><b>FERRAMENTAS</b><i><span class="tag tA">A</span> só na versão A</i></div>
+  <div class="cell"><ul>
+    <li>Claude Code e skills da Quartzo</li>
+    <li>Transcrição de reuniões</li>
+    <li>Artefatos do claude.ai</li>
+  </ul></div>
+  <div class="cell"><ul>
+    <li>Skill <code>estimar-projeto</code> + régua v1</li>
+    <li>Slides e Docs com a marca</li>
+    <li>OWASP Agentic (threat model)</li>
+  </ul></div>
+  <div class="cell"><ul>
+    <li>Claude Code · Codex · Cursor</li>
+    <li>Spec Kit <span class="tag tP">PILOTO</span></li>
+    <li>Pre-commit com varredura de segredos</li>
+  </ul></div>
+  <div class="cell"><ul>
+    <li>GitHub Actions (CI)</li>
+    <li>Claude Ship <span class="tag tA">A</span> · Playwright</li>
+    <li>Ambiente efêmero por PR <span class="tag tP">PILOTO</span></li>
+  </ul></div>
+  <div class="cell"><ul>
+    <li>Observabilidade do produto</li>
+    <li>Telemetria de uso e custo <span class="tag tA">A</span></li>
+    <li><code>standards/estimativas.md</code></li>
+  </ul></div>
+</div>
+
+<div class="bottom">
+  <div class="box">
+    <h3 class="mono">Melhoria contínua · alimenta todas as fases</h3>
+    <div class="cycle">
+      <div class="step"><span class="w mono">semanal</span><b>Radar</b><p>Big techs, papers, GitHub e comunidade em <code>standards/radar/</code></p></div>
+      <div class="step"><span class="w mono">por projeto</span><b>Experimento</b><p>Cartão com hipótese e métrica. Piloto: LifeLink, EXP-01 a 05</p></div>
+      <div class="step"><span class="w mono">sempre</span><b>Medição</b><p>Horas por ponto, retrabalho, tempo de revisão, reverts, defeitos</p></div>
+      <div class="step"><span class="w mono">trimestral</span><b>Padrão</b><p>Passou no teste: <code>standards/</code>, skills e kit. Marcelo aprova</p></div>
+    </div>
+    <div class="back">↺ O padrão novo volta para as cinco fases e o kit de todos os projetos</div>
+  </div>
+  <div class="box">
+    <h3 class="mono">Papéis</h3>
+    <div class="roles">
+      <div><b>Marcelo</b> · dono do padrão, preço e régua</div>
+      <div><b>Tech lead</b> · estimativa, specs, entrega</div>
+      <div><b>Champion</b> · kit e <code>AGENTS.md</code> do projeto</div>
+      <div><b>Dev FDE</b> · constrói junto do cliente</div>
+      <div><b>Revisores e QA</b> · verificação humana</div>
+      <div><b>Guardiões</b> <span class="tag tA">A</span> · revisam o padrão por área</div>
+      <div><b>Agentes</b> · gerador, avaliador, revisor</div>
+      <div><b>Cliente</b> · acessos, aprovação, homologação</div>
+    </div>
+    <div class="legend">
+      <span><span class="tag tA">A</span> só versão A (Claude Team)</span>
+      <span><span class="tag tP">PILOTO</span> em teste na LifeLink</span>
+      <span style="color:var(--am7)">◆ portão entre fases</span>
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,26 @@
+%% Mereo · UML de atividade: esteira que transforma uma operação da API em tool MCP
+%% v1 · 06/12/2026 · Arquiteto de Soluções (Quartzo)
+%% Nada vira tool por padrão: só operações marcadas com x-mcp e aprovadas por uma pessoa.
+flowchart TB
+  S((início)) --> A["Dev altera a API e a OpenAPI<br/>(norma T1–T8)"]
+  A --> B{"A operação tem<br/>extensão x-mcp?"}
+  B -->|"não"| Z1["Fica só na API<br/>(não vira tool)"]
+  B -->|"sim"| C["Lint da OpenAPI (Spectral)<br/>regras da norma + regras x-mcp:<br/>intenção, scope, leitura/escrita,<br/>confirmação, campos com dado pessoal"]
+  C --> D{"Passou?"}
+  D -->|"não"| F1["Falha no PR"]
+  D -->|"sim"| E["Gerador Quartzo (.NET)<br/>OpenAPI + x-mcp → classes de tool<br/>do SDK oficial MCP C#"]
+  E --> G["Testes gerados<br/>• contrato da tool<br/>• negativo de autorização (sem scope = 403)<br/>• isolamento entre 2 clientes<br/>• escrita: confirmação + idempotência"]
+  G --> H["Varredura de segurança<br/>• descrição da tool sem instrução oculta<br/>• diff do manifesto de tools<br/>• SAST e dependências"]
+  H --> I{"Tudo verde?"}
+  I -->|"não"| F1
+  I -->|"sim"| J["Revisão humana obrigatória<br/>(Arquitetura Mereo) do manifesto de tools"]
+  J --> K["Imagem de contêiner assinada (cosign)<br/>+ SBOM + manifesto versionado"]
+  K --> L["Publica no catálogo de tools<br/>(versão fixada)"]
+  L --> M["Deploy via Helm<br/>homologação → produção"]
+  M --> N["Regras do gateway por tool<br/>geradas do mesmo manifesto"]
+  N --> E2((fim))
+
+  classDef gate fill:#FDEBD9,stroke:#C26A1A,color:#4A2A0A
+  classDef ok fill:#E6F4EA,stroke:#2E7D4F,color:#1B3A28
+  class C,G,H,J gate
+  class K,L,M,N ok

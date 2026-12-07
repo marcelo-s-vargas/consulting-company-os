@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Etapa 1 · Itens e horas</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+.lb{font-family:'JetBrains Mono',monospace;font-weight:500;font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+.t{font-size:12px;line-height:1.4;color:#10131A;margin:0}
+.m{font-size:12px;line-height:1.45;color:#5B6270;margin:0}
+.r{display:grid;grid-template-columns:44px 1fr 60px 52px;gap:10px;padding:3px 0;border-bottom:1px solid #E6E8EE;align-items:baseline}
+.g{display:grid;grid-template-columns:1fr;padding:6px 0 2px;border-bottom:1px solid #CDD1DA}
+.h{font-family:'JetBrains Mono',monospace;font-weight:500;font-size:12px;text-align:right}
+</style>
+</helmet>
+<div style="width:794px;height:1123px;box-sizing:border-box;padding:40px 52px 32px;display:flex;flex-direction:column;gap:14px;font-family:Manrope,Inter,Arial,sans-serif;color:#10131A;background:#FFFFFF">
+
+<div style="display:flex;justify-content:space-between;align-items:center">
+<img src="/_blob/3b320c8ff5d56e6e757eb36bfd72447a" alt="Quartzo" style="height:22px;width:auto">
+<span class="lb" style="color:#4B33C8">03 · Etapa 1 em detalhe</span>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:6px">
+<h2 style="margin:0;font-size:24px;line-height:1.2;font-weight:700;letter-spacing:-0.02em">Itens e horas, com API e tools em linhas separadas</h2>
+<p class="m">As horas incluem desenvolvimento, testes, revisão de código, publicação, reuniões e gestão, e já consideram os riscos listados no one page.</p>
+</div>
+
+<div style="display:flex;flex-direction:column;border-top:2px solid #10131A">
+<div class="r" style="border-bottom:1px solid #CDD1DA;padding:7px 0"><span class="lb" style="color:#5B6270">#</span><span class="lb" style="color:#5B6270">Item</span><span class="lb" style="color:#5B6270">Linha</span><span class="lb" style="color:#5B6270;text-align:right">Horas</span></div>
+<div class="g"><span class="lb" style="color:#4B33C8">Entendimento e decisões</span></div>
+<div class="r"><span class="lb" style="color:#5B6270">E1.1</span><p class="t">Imersão: acessos, repositórios escolhidos, Keycloak, gateway e MIA</p><span class="lb" style="color:#5B6270">Projeto</span><span class="h">67</span></div>
+<div class="r"><span class="lb" style="color:#5B6270">E1.2</span><p class="t">Mapa de autorização e do caminho até o banco de cada cliente</p><span class="lb" style="color:#5B6270">Projeto</span><span class="h">42</span></div>
+<div class="r"><span class="lb" style="color:#5B6270">E1.3</span><p class="t">Nove ADRs, incluindo a medição de tokens: tools, MCP e modo código</p><span class="lb" style="color:#5B6270">Decisão</span><span class="h">210</span></div>
+<div class="g"><span class="lb" style="color:#4B33C8">Fundação mínima</span></div>
+<div class="r"><span class="lb" style="color:#5B6270">E1.4</span><p class="t">Credencial da MIA e atuação em nome da pessoa, com registro de quem agiu</p><span class="lb" style="color:#5B6270">API</span><span class="h">67</span></div>
+<div class="r"><span class="lb" style="color:#5B6270">E1.5</span><p class="t">Isolamento por cliente, com teste automatizado entre dois clientes</p><span class="lb" style="color:#5B6270">API</span><span class="h">42</span></div>
+<div class="r"><span class="lb" style="color:#5B6270">E1.6</span><p class="t">Gateway mínimo conforme a ADR-02</p><span class="lb" style="color:#5B6270">API</span><span class="h">42</span></div>
+<div class="r"><span class="lb" style="color:#5B6270">E1.7</span><p class="t">Norma em código: pacote .NET com envelope, erro, versão e reenvio seguro</p><span class="lb" style="color:#5B6270">Norma</span><span class="h">42</span></div>
+<div class="g"><span class="lb" style="color:#4B33C8">Camada de agentes</span></div>
+<div class="r"><span class="lb" style="color:#5B6270">E1.8</span><p class="t">Base do servidor de tools e MCP: identidade, isolamento e versão</p><span class="lb" style="color:#5B6270">Tools</span><span class="h">68</span></div>
+<div class="r"><span class="lb" style="color:#5B6270">E1.9</span><p class="t">Infraestrutura agnóstica e esteira de publicação (homologação e produção)</p><span class="lb" style="color:#5B6270">Tools</span><span class="h">42</span></div>
+<div class="r"><span class="lb" style="color:#5B6270">E1.10</span><p class="t">Observabilidade: rastreio, erros e tokens por tool e por cliente</p><span class="lb" style="color:#5B6270">Tools</span><span class="h">25</span></div>
+<div class="g"><span class="lb" style="color:#4B33C8">Pacote A · sobre API pronta</span></div>
+<div class="r"><span class="lb" style="color:#5B6270">E1.11</span><p class="t">Ajuste das operações escolhidas à norma de contrato</p><span class="lb" style="color:#5B6270">API</span><span class="h">42</span></div>
+<div class="r"><span class="lb" style="color:#5B6270">E1.12</span><p class="t">Até 6 tools (no máximo 1 de escrita, reversível e com confirmação)</p><span class="lb" style="color:#5B6270">Tools</span><span class="h">42</span></div>
+<div class="g"><span class="lb" style="color:#4B33C8">Pacote B · sobre WCF</span></div>
+<div class="r"><span class="lb" style="color:#5B6270">E1.13</span><p class="t">Fachada REST nova sobre um serviço WCF, só leitura</p><span class="lb" style="color:#5B6270">API</span><span class="h">67</span></div>
+<div class="r"><span class="lb" style="color:#5B6270">E1.14</span><p class="t">Até 3 tools</p><span class="lb" style="color:#5B6270">Tools</span><span class="h">25</span></div>
+<div class="g"><span class="lb" style="color:#4B33C8">Fechamento</span></div>
+<div class="r"><span class="lb" style="color:#5B6270">E1.15</span><p class="t">Integração com a MIA, testes e homologação</p><span class="lb" style="color:#5B6270">Projeto</span><span class="h">68</span></div>
+<div class="r"><span class="lb" style="color:#5B6270">E1.16</span><p class="t">Demonstração com Claude e ChatGPT conectados em homologação</p><span class="lb" style="color:#5B6270">Projeto</span><span class="h">25</span></div>
+<div class="r"><span class="lb" style="color:#5B6270">E1.17</span><p class="t">Plano de evolução: Etapa 2 reestimada a partir das ADRs</p><span class="lb" style="color:#5B6270">Projeto</span><span class="h">25</span></div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;padding:10px 0;border-bottom:2px solid #10131A"><strong style="font-size:15px">Total da Etapa 1</strong><span style="font-size:24px;font-weight:800;letter-spacing:-0.03em">941 h</span></div>
+<div class="r" style="border-bottom:none;padding-top:8px"><span class="lb" style="color:#5B6270">Opc.</span><p class="m">Pacote C · API nova extraída de uma tela MVC, só leitura, com 1 tool. Prova o padrão de Sucessão, a maior onda</p><span class="lb" style="color:#5B6270">API e Tools</span><span class="h" style="color:#5B6270">+84</span></div>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px">
+<div style="display:flex;flex-direction:column;gap:5px"><span class="lb" style="color:#1F9D6B">Critérios de aceite</span>
+<p class="t">• A MIA entra sem senha, age pela pessoa, só no seu cliente.</p>
+<p class="t">• As tools respondem em homologação e produção, na norma.</p>
+<p class="t">• Cada chamada num rastreio único, com métricas e alertas.</p>
+<p class="t">• Nove ADRs aprovadas pela Arquitetura da Mereo.</p></div>
+<div style="display:flex;flex-direction:column;gap:5px"><span class="lb" style="color:#5B6270">Fora da Etapa 1</span>
+<p class="t">• Credenciais e MCP para sistemas dos clientes.</p>
+<p class="t">• Escrita em Metas ou Competências.</p>
+<p class="t">• Migração dos chamadores internos do WCF.</p>
+<p class="t">• Mudanças na MIA, custos de nuvem e licenças.</p></div>
+</div>
+
+<div style="margin-top:auto;display:flex;justify-content:space-between;padding-top:10px;border-top:1px solid #CDD1DA"><span class="lb" style="color:#5B6270">Quartzo · Tecnologia sob medida</span><span class="lb" style="color:#5B6270">quartzo.tec.br · 03</span></div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":794,"height":1123}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

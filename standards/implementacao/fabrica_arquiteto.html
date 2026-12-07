@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Fábrica do arquiteto</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{--onix:#10131A;--onix8:#171B25;--onix7:#1F2533;--onix6:#2C3345;--fume:#5B6270;--fume4:#9BA1AE;--linha:#CDD1DA;--nevoa:#E6E8EE;--quartzo:#F5F6F8;--branco:#FFF;--am:#7B61FF;--am2:#CBC1FF;--am1:#E5DFFF;--am7:#4B33C8;--am50:#F3F0FF;--ok:#1F9D6B;--citrino:#F4B740}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{width:1920px;height:1030px;background:var(--quartzo);color:var(--onix);font-family:Manrope,Inter,Arial,sans-serif;padding:40px 48px}
+  .mono{font-family:"JetBrains Mono",monospace;font-weight:500;text-transform:uppercase;letter-spacing:.14em}
+  header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:20px}
+  header .lbl{font-size:13px;color:var(--fume)}
+  header h1{font-size:38px;font-weight:700;letter-spacing:-.022em;margin-top:6px}
+  header p{font-size:16px;color:var(--fume);margin-top:4px}
+  .kpi{display:flex;gap:26px;align-items:flex-end}
+  .kpi div{text-align:right}
+  .kpi b{display:block;font-size:44px;font-weight:800;letter-spacing:-.04em;line-height:1}
+  .kpi b.am{color:var(--am)}
+  .kpi span{font-size:11px;color:var(--fume)}
+
+  .tag{display:inline-block;font-family:"JetBrains Mono",monospace;font-weight:500;font-size:10px;letter-spacing:.06em;padding:1px 6px;border-radius:4px;vertical-align:1px;white-space:nowrap}
+  .bot{background:var(--onix);color:#fff}
+  .bot::before{content:"● ";color:var(--am2)}
+  .novo{border:1px dashed var(--fume4);color:var(--fume)}
+  .ok{background:#E3F4EC;color:var(--ok)}
+  .q{background:#FDF3DC;color:#9A6B00}
+  .fid{font-family:"JetBrains Mono",monospace;font-weight:500;font-size:10.5px;color:var(--am7);margin-right:3px}
+
+  /* cockpit */
+  .cockpit{display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr;gap:12px;background:var(--onix);color:#fff;border-radius:12px;padding:14px 16px;margin-bottom:10px}
+  .cockpit .who .n{font-size:11px;color:var(--am2)}
+  .cockpit .who h2{font-size:21px;font-weight:700;margin-top:2px}
+  .cockpit .who p{font-size:12.5px;color:var(--fume4);margin-top:3px;line-height:1.35}
+  .cockpit .c{background:var(--onix7);border:1px solid var(--onix6);border-radius:9px;padding:9px 11px}
+  .cockpit .c b{font-size:13.5px;display:block}
+  .cockpit .c p{font-size:12px;color:var(--fume4);margin-top:3px;line-height:1.35}
+  .cockpit .fid{color:var(--am2)}
+
+  .gates{display:grid;grid-template-columns:230px repeat(6,1fr);column-gap:12px;margin:2px 0 6px}
+  .gates div{position:relative;height:22px}
+  .gates span{position:absolute;right:-6px;transform:translateX(50%);top:0;white-space:nowrap;font-size:11px;font-weight:600;color:var(--am7);background:var(--am50);border:1px solid var(--am2);border-radius:999px;padding:2px 9px}
+  .gates span::before{content:"◆ ";color:var(--am)}
+
+  .flow{display:grid;grid-template-columns:230px repeat(6,1fr);column-gap:12px;align-items:stretch}
+  .client{background:var(--branco);border:2px solid var(--onix);border-radius:12px;padding:12px 13px;display:flex;flex-direction:column;gap:9px}
+  .client h3,.stage h3{font-size:17px;font-weight:700}
+  .client .sub,.stage .sub{font-size:11px;color:var(--fume);margin-top:1px}
+  .inter{background:var(--am50);border:1px solid var(--am2);border-radius:9px;padding:9px 10px}
+  .inter b{font-size:13px;color:var(--am7)}
+  .inter p{font-size:11.8px;line-height:1.35;margin-top:3px}
+  .client ul li{font-size:12px;line-height:1.35}
+  .loop{font-size:11.5px;color:var(--am7);font-weight:600;border-top:1px dashed var(--am2);padding-top:7px;line-height:1.35}
+
+  .stage{position:relative;background:var(--branco);border:1px solid var(--linha);border-radius:12px;padding:11px 12px;display:flex;flex-direction:column}
+  .stage .hd{border-bottom:1px solid var(--nevoa);padding-bottom:7px;margin-bottom:7px}
+  .stage .num{font-size:10.5px;color:var(--fume)}
+  .stage ul{list-style:none;flex:1}
+  .stage li{font-size:12.2px;line-height:1.32;padding:3.5px 0}
+  .stage .bots{border-top:1px solid var(--nevoa);padding-top:7px;margin-top:6px;display:flex;flex-wrap:wrap;gap:4px}
+  .stage:not(:last-child)::after{content:"";position:absolute;right:-12px;top:30px;border:6px solid transparent;border-left:8px solid var(--onix);z-index:2}
+  .crit{border:2px solid var(--onix)}
+  .crit .num{color:var(--am7)}
+
+  .bottom{display:grid;grid-template-columns:1.25fr 1fr 0.95fr;gap:14px;margin-top:16px}
+  .box{background:var(--branco);border:1px solid var(--linha);border-radius:12px;padding:13px 15px}
+  .box h4{font-size:12px;margin-bottom:10px}
+  .waves{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .wave{background:var(--quartzo);border:1px solid var(--nevoa);border-radius:8px;padding:8px 9px}
+  .wave .w{font-size:10px;color:var(--fume)}
+  .wave b{font-size:13.5px;display:block;margin-top:1px}
+  .wave .m{font-size:20px;font-weight:800;letter-spacing:-.03em;margin-top:4px}
+  .wave .m small{font-size:10.5px;font-weight:600;color:var(--fume);letter-spacing:0}
+  .wave p{font-size:11px;color:var(--onix7);line-height:1.3;margin-top:3px}
+  .wave.last{border-color:var(--am2);background:var(--am50)}
+  .wave.last .m{color:var(--am7)}
+  .bar{display:flex;height:26px;border-radius:6px;overflow:hidden;margin:4px 0 8px}
+  .bar div{display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:700;color:#fff}
+  .lg{display:grid;grid-template-columns:1fr 1fr;gap:3px 10px;font-size:11.5px}
+  .lg i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:0}
+  .meas li{font-size:12px;line-height:1.4;list-style:none;padding:2px 0}
+  .legend{margin-top:9px;padding-top:8px;border-top:1px solid var(--nevoa);display:flex;flex-wrap:wrap;gap:8px 12px;font-size:11px;color:var(--fume);align-items:center}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="lbl mono">Plano · um arquiteto, 3.000 h por mês · v1 · 06/12/2026</div>
+    <h1>A fábrica em volta do arquiteto</h1>
+    <p>O arquiteto decide e lê evidências. Agentes e bots fazem o resto, com verificação independente em cada etapa.</p>
+  </div>
+  <div class="kpi">
+    <div><b>430</b><span class="mono">pontos / mês</span></div>
+    <div><b>160 h</b><span class="mono">do arquiteto</span></div>
+    <div><b class="am">≤ 22 min</b><span class="mono">humanos por ponto</span></div>
+  </div>
+</header>
+
+<div class="cockpit">
+  <div class="who"><div class="n mono">Humano</div><h2>Arquiteto</h2><p>Intenção, ADRs, aprovação nos portões ◆ e revisão de evidências do alto risco. Também faz o upstream comercial.</p></div>
+  <div class="c"><b><span class="fid">F01</span>Painel do arquiteto <span class="tag novo">a construir</span></b><p>Uma caixa para tudo que espera por ele, em todos os projetos, ordenada pelo que mais trava. Resumo 2× por dia, aprovação pelo celular.</p></div>
+  <div class="c"><b><span class="fid">F02</span>Decisão em uma página <span class="tag novo">a construir</span></b><p>Opções, recomendação, reversibilidade. O aceite vira ADR com autor e autoridade.</p></div>
+  <div class="c"><b><span class="fid">F03</span>Autonomia N0–N4 <span class="tag novo">a construir</span></b><p>O reversível e de baixo risco fica com o agente. Só o irreversível sobe para o arquiteto.</p></div>
+</div>
+
+<div class="gates">
+  <div></div>
+  <div><span>Proposta aceita</span></div>
+  <div><span>Spec aprovada</span></div>
+  <div></div>
+  <div><span>Pacote de evidências</span></div>
+  <div><span>Aceite do cliente</span></div>
+  <div></div>
+</div>
+
+<div class="flow">
+  <div class="client">
+    <div><h3>Cliente</h3><div class="sub">PO, central 24 h, acessos e aparelhos</div></div>
+    <div class="inter"><b><span class="fid">F11</span>Interlocutor</b> <span class="tag novo">a construir</span>
+      <p>Bot que conversa direto com o PO (Slack, Teams, depois WhatsApp): perguntas em lote com print do protótipo, decisão registrada com fonte, cobrança de pré-requisitos. Começa em modo sombra.</p></div>
+    <div class="inter"><b><span class="fid">F12</span>Demo assíncrona</b> <span class="tag novo">a construir</span>
+      <p>Vídeo narrado de cada funcionalidade, com "aceito" ou "não é isso". Homologação contínua.</p></div>
+    <div class="loop">↺ As divergências do oráculo do protótipo e das N-versões voltam como perguntas ao cliente (F08, F18)</div>
+  </div>
+
+  <div class="stage">
+    <div class="hd"><div class="num mono">01</div><h3>Upstream</h3><div class="sub">reunião, protótipo, proposta</div></div>
+    <ul>
+      <li><span class="fid">F04</span>Skill <b>upstream-reuniao</b> <span class="tag ok">✓ pronta</span></li>
+      <li><span class="fid">F05</span>Inventário do protótipo com rastreabilidade</li>
+      <li><span class="fid">F10</span>Skill <b>proposta</b> + distribuição da reserva <span class="tag ok">✓ pronta</span></li>
+      <li>Skill estimar-projeto + régua v1 <span class="tag ok">✓</span></li>
+    </ul>
+    <div class="bots"><span class="tag bot">ProductManager</span><span class="tag bot">Propostas Comerciais</span><span class="tag bot">Benchmarks</span></div>
+  </div>
+
+  <div class="stage">
+    <div class="hd"><div class="num mono">02</div><h3>Spec e contratos</h3><div class="sub">antes de paralelizar</div></div>
+    <ul>
+      <li><span class="fid">F06</span>Spec por módulo com critérios verificáveis</li>
+      <li><span class="fid">F07</span>Matriz de perfis → testes de permissão</li>
+      <li><span class="fid">F13</span>Planejador: contratos OpenAPI/AsyncAPI, dono por arquivo, WIP limitado</li>
+      <li><span class="fid">F18</span>N-versões no núcleo crítico revelam ambiguidade</li>
+    </ul>
+    <div class="bots"><span class="tag bot">Arquiteto de Soluções</span><span class="tag bot">ProductManager</span></div>
+  </div>
+
+  <div class="stage">
+    <div class="hd"><div class="num mono">03</div><h3>Construção paralela</h3><div class="sub">geradores por módulo</div></div>
+    <ul>
+      <li>Workers no Orca: worktree e sandbox por módulo</li>
+      <li>Claude Code · Codex · dados sintéticos</li>
+      <li><span class="fid">F14</span>Fitness functions com catraca</li>
+      <li><span class="fid">F23</span>Checagens protegidas: agente não altera teste nem CI</li>
+    </ul>
+    <div class="bots"><span class="tag novo">workers do Orca</span></div>
+  </div>
+
+  <div class="stage crit">
+    <div class="hd"><div class="num mono">04 · maior trava</div><h3>Verificação independente</h3><div class="sub">quem gera nunca avalia</div></div>
+    <ul>
+      <li><span class="fid">F19</span>Ambiente efêmero por PR · <span class="fid">F20</span>simuladores</li>
+      <li><span class="fid">F08</span>Oráculo do protótipo · <span class="fid">F09</span>avaliador Playwright</li>
+      <li><span class="fid">F15</span>Testes como dados + property-based · <span class="fid">F16</span>mutation</li>
+      <li><span class="fid">F17</span>Revisão cruzada Claude ↔ Codex</li>
+      <li><span class="fid">F21</span>Bancada com hardware real <span class="tag q">?</span></li>
+    </ul>
+    <div class="bots"><span class="tag novo">bot Verificador · a criar</span></div>
+  </div>
+
+  <div class="stage">
+    <div class="hd"><div class="num mono">05</div><h3>Integração e entrega</h3><div class="sub">o arquiteto lê evidência, não diff</div></div>
+    <ul>
+      <li><span class="fid">F22</span>Pacote de evidências por PR</li>
+      <li>Claude Ship: Code Review, Steward, Approvals por risco</li>
+      <li>2º revisor humano só onde há vida ou dinheiro</li>
+      <li>Deploy em homologação → demo ao cliente</li>
+    </ul>
+    <div class="bots"><span class="tag novo">Claude Ship</span></div>
+  </div>
+
+  <div class="stage">
+    <div class="hd"><div class="num mono">06</div><h3>Operação</h3><div class="sub">plantão vira contrato</div></div>
+    <ul>
+      <li><span class="fid">F24</span>Agente de triagem só leitura + runbooks</li>
+      <li>1ª linha humana: central 24 h do cliente ou NOC parceiro</li>
+      <li>Incidente → retro → harness</li>
+    </ul>
+    <div class="bots"><span class="tag novo">bot Operação · a criar</span></div>
+  </div>
+</div>
+
+<div class="bottom">
+  <div class="box">
+    <h4 class="mono">Ondas · cada uma só avança se bater o critério</h4>
+    <div class="waves">
+      <div class="wave"><span class="w mono">07–20/12/2026</span><b>0 · Medir e upstream</b><div class="m">base <small>min/ponto</small></div><p>F04 e F10 prontas · F25 mínimo · F02, F03, F23, F27</p></div>
+      <div class="wave"><span class="w mono">jan/2027 · LifeLink</span><b>1 · Verificação</b><div class="m">≤ 60 <small>~1.000 h/mês</small></div><p>F19, F20, F22, F16, F15, F17, F09, F07, F06, F13</p></div>
+      <div class="wave"><span class="w mono">fev/2027</span><b>2 · Cliente e paralelo</b><div class="m">≤ 35 <small>~2.000 h/mês</small></div><p>F11, F12, F01, F08, F18, F14 · Approvals no baixo risco</p></div>
+      <div class="wave last"><span class="w mono">mar/2027</span><b>3 · Escala</b><div class="m">≤ 22 <small>~3.000 h/mês</small></div><p>2º projeto em paralelo · F24, F26 · F11b e F21 após discovery</p></div>
+    </div>
+  </div>
+  <div class="box">
+    <h4 class="mono">Orçamento de atenção · 160 h/mês</h4>
+    <div class="bar">
+      <div style="flex:40;background:var(--am)">40</div>
+      <div style="flex:45;background:var(--onix)">45</div>
+      <div style="flex:40;background:var(--onix6)">40</div>
+      <div style="flex:20;background:var(--fume)">20</div>
+      <div style="flex:15;background:var(--fume4)">15</div>
+    </div>
+    <div class="lg">
+      <span><i style="background:var(--am)"></i>Decisões e specs (F01–F03)</span>
+      <span><i style="background:var(--onix)"></i>Evidências do alto risco (F22)</span>
+      <span><i style="background:var(--onix6)"></i>Upstream e cliente (F04–F12)</span>
+      <span><i style="background:var(--fume)"></i>Melhorar o harness (F26)</span>
+      <span><i style="background:var(--fume4)"></i>Folga</span>
+    </div>
+  </div>
+  <div class="box">
+    <h4 class="mono">Medição e melhoria contínua</h4>
+    <ul class="meas">
+      <li><span class="fid">F25</span>Painel de fluxo: minutos por ponto, espera em cada portão, retrabalho, tokens</li>
+      <li><span class="fid">F26</span>Avaliação do harness e melhorador (o humano aprova)</li>
+      <li><span class="fid">F27</span>Radar semanal <span class="tag bot">Benchmarks</span></li>
+      <li>A régua só muda com horas reais medidas</li>
+    </ul>
+    <div class="legend">
+      <span><span class="tag bot">bot</span> bot do Orca</span>
+      <span><span class="tag ok">✓ pronta</span> já existe</span>
+      <span><span class="tag novo">a construir</span></span>
+      <span><span class="tag q">?</span> discovery</span>
+    </div>
+  </div>
+</div>
+</body>
+</html>

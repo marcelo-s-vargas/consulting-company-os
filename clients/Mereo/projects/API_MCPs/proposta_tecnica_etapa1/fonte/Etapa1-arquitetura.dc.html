@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Etapa 1 · Decisões e riscos</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+.lb{font-family:'JetBrains Mono',monospace;font-weight:500;font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+.t{font-size:12px;line-height:1.45;color:#10131A;margin:0}
+.m{font-size:12px;line-height:1.45;color:#5B6270;margin:0}
+.bx{border:1px solid #CDD1DA;border-radius:6px;padding:8px 10px;display:flex;flex-direction:column;gap:2px;background:#FFFFFF}
+.ly{display:grid;grid-template-columns:128px 1fr;gap:12px;align-items:stretch}
+</style>
+</helmet>
+<div style="width:794px;height:1123px;box-sizing:border-box;padding:40px 52px 32px;display:flex;flex-direction:column;gap:16px;font-family:Manrope,Inter,Arial,sans-serif;color:#10131A;background:#FFFFFF">
+
+<div style="display:flex;justify-content:space-between;align-items:center">
+<img src="/_blob/3b320c8ff5d56e6e757eb36bfd72447a" alt="Quartzo" style="height:22px;width:auto">
+<span class="lb" style="color:#4B33C8">02 · Etapa 1 em detalhe</span>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:6px">
+<h2 style="margin:0;font-size:24px;line-height:1.2;font-weight:700;letter-spacing:-0.02em">Decisões, riscos e contrapartidas</h2>
+<p class="m">Quais riscos a Etapa 1 trata, o que a Mereo ganha e cede ao fatiar, e o que cada uma das nove ADRs responde.</p>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px">
+<div style="display:flex;flex-direction:column;gap:8px">
+<span class="lb" style="color:#4B33C8">Riscos e o que a Etapa 1 trata</span>
+<div style="display:flex;flex-direction:column">
+<div style="display:grid;grid-template-columns:1fr 78px;gap:10px;padding:6px 0;border-bottom:1px solid #E6E8EE"><p class="t">Gateway indefinido e licença do Kong</p><span class="lb" style="color:#1F9D6B;text-align:right">Tratado</span></div>
+<div style="display:grid;grid-template-columns:1fr 78px;gap:10px;padding:6px 0;border-bottom:1px solid #E6E8EE"><p class="t">Credencial vendo dado de outro cliente</p><span class="lb" style="color:#1F9D6B;text-align:right">Tratado</span></div>
+<div style="display:grid;grid-template-columns:1fr 78px;gap:10px;padding:6px 0;border-bottom:1px solid #E6E8EE"><p class="t">Retrabalho com a migração para a OCI</p><span class="lb" style="color:#1F9D6B;text-align:right">Tratado</span></div>
+<div style="display:grid;grid-template-columns:1fr 78px;gap:10px;padding:6px 0;border-bottom:1px solid #E6E8EE"><p class="t">Custo de tokens da MIA crescendo</p><span class="lb" style="color:#1F9D6B;text-align:right">Tratado</span></div>
+<div style="display:grid;grid-template-columns:1fr 78px;gap:10px;padding:6px 0;border-bottom:1px solid #E6E8EE"><p class="t">Dado pessoal exposto a modelos de IA</p><span class="lb" style="color:#4B33C8;text-align:right">Decidido</span></div>
+<div style="display:grid;grid-template-columns:1fr 78px;gap:10px;padding:6px 0;border-bottom:1px solid #E6E8EE"><p class="t">Prioridades das ondas mudando</p><span class="lb" style="color:#4B33C8;text-align:right">Reduzido</span></div>
+<div style="display:grid;grid-template-columns:1fr 78px;gap:10px;padding:6px 0;border-bottom:1px solid #E6E8EE"><p class="t">Legado MVC de Sucessão, a maior onda</p><span class="lb" style="color:#5B6270;text-align:right">Etapa 3</span></div>
+</div>
+<p class="m" style="font-size:11px">Decidido: a ADR define a regra; a implementação depende do DevOps da Mereo.</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:6px">
+<span class="lb" style="color:#1F9D6B">Vantagens do fatiamento</span>
+<p class="t">• Próximas etapas com menos risco embutido no preço.</p>
+<p class="t">• MIA com tools reais em produção desde a Etapa 1.</p>
+<p class="t">• Padrão provado em API pronta e em WCF.</p>
+<p class="t">• Base agnóstica de nuvem, pronta para a OCI.</p>
+<p class="t">• Custo de tokens medido antes da escolha.</p>
+<span class="lb" style="color:#D9483B;padding-top:8px">Contrapartidas</span>
+<p class="t">• As etapas seguintes só fecham preço depois das ADRs.</p>
+<p class="t">• Decidir e provar somam trabalho antes de escalar.</p>
+<p class="t">• MCP aberto aos clientes só na Etapa 2.</p>
+<p class="t">• Pede ADRs aprovadas em até 5 dias úteis.</p>
+</div>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px">
+<div style="display:flex;flex-direction:column;gap:4px"><span class="lb" style="color:#4B33C8">Quem participa</span>
+<p class="t">Produto Mereo escolhe as tools · Arquitetura e DevOps aprovam as ADRs · time da MIA integra · Quartzo constrói</p></div>
+<div style="display:flex;flex-direction:column;gap:4px"><span class="lb" style="color:#4B33C8">Casos de uso</span>
+<p class="t">MIA consulta dados por API pronta e por legado · age em nome da pessoa · uso, erro e custo acompanhados por tool</p></div>
+<div style="display:flex;flex-direction:column;gap:4px"><span class="lb" style="color:#4B33C8">Canais</span>
+<p class="t">Tools da MIA · servidor MCP (clientes a partir da Etapa 2) · ADRs e norma · painéis de observabilidade</p></div>
+</div>
+
+<div style="display:flex;flex-direction:column;border-top:2px solid #10131A">
+<div style="display:grid;grid-template-columns:62px 200px 1fr;gap:12px;padding:7px 0;border-bottom:1px solid #CDD1DA"><span class="lb" style="color:#5B6270">ADR</span><span class="lb" style="color:#5B6270">Decisão</span><span class="lb" style="color:#5B6270">O que responde</span></div>
+<div style="display:grid;grid-template-columns:62px 200px 1fr;gap:12px;padding:6px 0;border-bottom:1px solid #E6E8EE"><span class="lb" style="color:#4B33C8">01</span><strong style="font-size:12px">Autenticação</strong><p class="t">Entrada sem senha da MIA e, depois, dos agentes dos clientes</p></div>
+<div style="display:grid;grid-template-columns:62px 200px 1fr;gap:12px;padding:6px 0;border-bottom:1px solid #E6E8EE"><span class="lb" style="color:#4B33C8">02</span><strong style="font-size:12px">Gateway de API</strong><p class="t">Kong aberto, Kong Enterprise ou alternativa aberta, com custos</p></div>
+<div style="display:grid;grid-template-columns:62px 200px 1fr;gap:12px;padding:6px 0;border-bottom:1px solid #E6E8EE"><span class="lb" style="color:#4B33C8">03</span><strong style="font-size:12px">Hospedagem e topologia</strong><p class="t">Contêineres entre GCP e OCI; servidor por cliente ou central</p></div>
+<div style="display:grid;grid-template-columns:62px 200px 1fr;gap:12px;padding:6px 0;border-bottom:1px solid #E6E8EE"><span class="lb" style="color:#4B33C8">04</span><strong style="font-size:12px">Esteira de publicação</strong><p class="t">Como uma API vira tool e MCP na esteira de CI, com revisão</p></div>
+<div style="display:grid;grid-template-columns:62px 200px 1fr;gap:12px;padding:6px 0;border-bottom:1px solid #E6E8EE"><span class="lb" style="color:#4B33C8">05</span><strong style="font-size:12px">Tools, MCP ou os dois</strong><p class="t">Medição de tokens e latência, incluindo o modo código</p></div>
+<div style="display:grid;grid-template-columns:62px 200px 1fr;gap:12px;padding:6px 0;border-bottom:1px solid #E6E8EE"><span class="lb" style="color:#4B33C8">06</span><strong style="font-size:12px">Norma de contrato</strong><p class="t">Rota, versão, paginação, erro e reenvio (T1 a T8 do escopo)</p></div>
+<div style="display:grid;grid-template-columns:62px 200px 1fr;gap:12px;padding:6px 0;border-bottom:1px solid #E6E8EE"><span class="lb" style="color:#4B33C8">07</span><strong style="font-size:12px">Fachada sobre legado</strong><p class="t">Expor WCF e MVC sem duplicar regra, trocando o legado aos poucos</p></div>
+<div style="display:grid;grid-template-columns:62px 200px 1fr;gap:12px;padding:6px 0;border-bottom:1px solid #E6E8EE"><span class="lb" style="color:#4B33C8">08</span><strong style="font-size:12px">Observabilidade e auditoria</strong><p class="t">Rastreio por tool, custo por conversa, quem agiu por quem</p></div>
+<div style="display:grid;grid-template-columns:62px 200px 1fr;gap:12px;padding:6px 0;border-bottom:1px solid #E6E8EE"><span class="lb" style="color:#4B33C8">09</span><strong style="font-size:12px">Dados pessoais (LGPD)</strong><p class="t">O que chega a um modelo: aberto, mascarado ou token reversível</p></div>
+</div>
+
+<div style="margin-top:auto;display:flex;justify-content:space-between;padding-top:10px;border-top:1px solid #CDD1DA"><span class="lb" style="color:#5B6270">Quartzo · Tecnologia sob medida</span><span class="lb" style="color:#5B6270">quartzo.tec.br · 02</span></div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":794,"height":1123}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

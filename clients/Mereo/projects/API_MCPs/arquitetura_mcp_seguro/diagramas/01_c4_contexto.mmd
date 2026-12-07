@@ -1,0 +1,34 @@
+%% Mereo · Camada segura de tools e MCP · C4 nível 1 (Contexto)
+%% v1 · 06/12/2026 · Arquiteto de Soluções (Quartzo)
+%% Notação C4 desenhada em flowchart (o modo C4 do Mermaid ainda é experimental e desenha mal).
+flowchart TB
+  P["👤 Pessoa usuária<br/><i>[Pessoa]</i><br/>Colaborador, gestor ou RH de um cliente da Mereo"]
+  AGC["🤖 Agentes dos clientes<br/><i>[Sistema externo · Etapa 2]</i><br/>Claude, ChatGPT, Copilot, agentes próprios"]
+  MIA["🤖 MIA<br/><i>[Sistema · Mereo]</i><br/>Agente interno, age em nome da pessoa"]
+
+  subgraph MEREO["Plataforma Mereo"]
+    CAMADA["Camada segura de tools e MCP<br/><i>[Sistema · escopo desta proposta]</i><br/>Expõe a API pública como tools, autentica,<br/>autoriza por tool, troca o token, audita"]
+    IDP["Keycloak<br/><i>[Sistema · existente]</i><br/>Identidade, OAuth 2.1 e troca de token"]
+    API["API pública /api/v1<br/><i>[Sistema · existente + fachadas novas]</i><br/>Serviços .NET 8 e fachada REST sobre WCF"]
+    OBS["Observabilidade da Mereo<br/><i>[Sistema · existente, a confirmar]</i>"]
+  end
+
+  DB[("Banco de cada cliente<br/><i>[single-tenant]</i>")]
+
+  P -->|"conversa"| MIA
+  MIA -->|"MCP sobre HTTP + OAuth<br/>(token emitido para a camada)"| CAMADA
+  AGC -.->|"MCP + OAuth · Etapa 2"| CAMADA
+  MIA -->|"login da pessoa (SSO)"| IDP
+  CAMADA -->|"valida token e troca<br/>(RFC 8693)"| IDP
+  CAMADA -->|"HTTPS com token da API<br/>(pessoa + quem agiu)"| API
+  API --> DB
+  CAMADA -.->|"OpenTelemetry"| OBS
+
+  classDef person fill:#08427B,stroke:#052E56,color:#fff
+  classDef sys fill:#1168BD,stroke:#0B4884,color:#fff
+  classDef ext fill:#999999,stroke:#6B6B6B,color:#fff
+  classDef focus fill:#7A4BB5,stroke:#4E2C7A,color:#fff
+  class P person
+  class MIA,IDP,API,OBS sys
+  class AGC ext
+  class CAMADA focus
